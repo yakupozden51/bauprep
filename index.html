@@ -69,6 +69,72 @@ button{cursor:pointer}
 [dir=rtl] .setc .nm{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700}
 .setc .ds{font-size:14px;color:var(--mut)}
 .setc .go{margin-top:10px;font-size:14px;font-weight:600;color:var(--pri)}
+
+/* writing */
+.wcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:44px;padding:24px 26px;border-radius:14px;background:var(--ink);color:var(--bg);text-decoration:none}
+.wcard .k{font-size:13px;font-weight:600;opacity:.75}.wcard b{display:block;font:600 26px/1.15 Newsreader,Georgia,serif;margin:4px 0}.wcard span.d{font-size:15px;opacity:.85}
+.wcard .go{border:1px solid currentColor;border-radius:8px;padding:10px 16px;font-weight:600;white-space:nowrap}
+[dir=rtl] .wcard b{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700}
+.whero{padding:14px 0 18px}
+.wtabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:22px;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
+.wtabs a{flex:none;display:flex;gap:6px;align-items:center;padding:0 12px;min-height:48px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.wtabs a small{font-size:11px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.wtabs a.on{color:var(--ink);border-color:var(--pri)}.wtabs a.on small{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.wsec{max-width:860px;padding-bottom:60px}
+.wsec h3{margin:30px 0 10px;font-size:21px}.wsec h4{margin:20px 0 8px;font-size:17px}
+.wsec p{margin:8px 0}
+.lead2{font-size:17.5px;color:var(--mut)}
+.wsec .note{font-size:14.5px;color:var(--mut);border-inline-start:3px solid var(--line);padding-inline-start:12px}
+.eplan{display:grid;gap:8px}.ep{border-radius:12px;padding:14px 18px;border:1px solid var(--line)}.ep ul{margin:6px 0 0;padding-inline-start:20px}
+.ep-i{background:light-dark(#eef1fd,#1a2040)}.ep-b{background:light-dark(#f2f7ee,#17261a)}.ep-c{background:light-dark(#fdf3e7,#2e2416)}
+.proc{padding-inline-start:20px}.proc li{margin:6px 0}
+.tplan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tplan div{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14.5px}.tplan b{display:block;font:600 22px Newsreader,Georgia,serif;color:var(--pri)}
+.tbl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.tbl3>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}.tbl3 b{display:block;margin:6px 0 2px}
+.tag{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:11px;font-size:12px;font-weight:700}
+.model.sm{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:Newsreader,Georgia,serif;font-size:17.5px;line-height:1.7;margin:8px 0 14px}
+.pt{border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pt.HK,.tag.hk{background:light-dark(#fff1b8,#4a4210)}.pt.OV,.tag.ov{background:light-dark(#e3f2d9,#203a17)}.pt.TH,.tag.th{background:light-dark(#ffd9d2,#4a201a)}
+.pt.TS,.tag.ts{background:light-dark(#dbe4ff,#1d2b55)}.pt.MS,.tag.ms{background:light-dark(#e9e3ff,#2c2350)}.pt.EX,.tag.ex{background:light-dark(#d8f3ef,#123631)}
+.pt.CS,.tag.cs{background:light-dark(#ffe3c7,#4a2d12)}.pt.SM,.tag.sm2{background:light-dark(#e6ecef,#26313a)}.pt.FC,.tag.fc{background:light-dark(#f7dcef,#47203c)}
+.wsec.plain .pt{background:none!important}
+.legendw{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;margin:6px 0}.legendw .pt{padding:2px 8px;border-radius:12px}
+.legend2{font-size:13px}.legend2 .tag{padding:0 10px;margin-inline-end:4px}
+.ph2{display:grid;gap:6px}.ph2 div{display:grid;grid-template-columns:13em minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}.ph2 span{font-style:italic}
+.funnel{display:grid;justify-items:center;gap:4px;margin:12px 0}.funnel div{width:var(--w);text-align:center;padding:8px;border-radius:8px;background:var(--card);font-size:14px;font-weight:600}.funnel .fth{background:light-dark(#ffd9d2,#4a201a)}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two2 .box{border-radius:12px;padding:12px 16px;border:1px solid var(--line)}.two2 ul{margin:6px 0 0;padding-inline-start:20px}
+.okb{border-color:var(--ok)!important}.nob{border-color:var(--bad)!important}
+.tst{display:grid;gap:6px}.tst div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.7}.tst .alt{background:var(--card);border-radius:6px;padding:1px 6px;margin:0 3px;font-style:italic}
+.box.warn2{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:14px;background:var(--card)}.wf{width:auto;min-width:300px}
+.tsx{display:grid;gap:10px}.tsx>div{border-radius:12px;padding:14px 16px;border:1px solid var(--line)}.tsx1{border-top:4px solid #e8836b!important}.tsx2{border-top:4px solid #8f7ad6!important}.tsx3{border-top:4px solid #6fae7a!important}
+.ex2{font-family:Newsreader,Georgia,serif;font-size:16.5px;border-inline-start:3px solid var(--line);padding-inline-start:10px}
+.w5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.w5 span{text-align:center;padding:12px 4px;border-radius:10px;background:var(--card);font-weight:700}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}.chips2 span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-style:italic}
+.endings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.endings div{border-radius:12px;padding:12px 14px;background:light-dark(#f7dcef,#47203c);font-size:15px}.endings p{font-family:Newsreader,Georgia,serif;font-size:16px}
+table.lk td{font-size:14.5px}.no2{background:var(--badbg);text-decoration:line-through;padding:0 4px;border-radius:4px}.ok2{background:var(--okbg);padding:0 4px;border-radius:4px}
+.wact{border:1.5px solid var(--pri);border-radius:14px;padding:16px 18px;margin:24px 0 10px}.wact h3{margin:0 0 4px;font-size:19px}
+.wq{border-top:1px solid var(--line);padding:12px 0}.wstem{font:500 17.5px/1.5 Newsreader,Georgia,serif;margin:0 0 8px}.wstem u{display:inline-block;min-width:70px;border-bottom:1.5px solid var(--ink);text-decoration:none}
+.wopts{display:flex;flex-wrap:wrap;gap:6px}.wopt{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 14px;min-height:44px;font-size:15.5px}
+.wopt.okk{border-color:var(--ok);background:var(--okbg);font-weight:600}.wopt.bad{border-color:var(--bad);background:var(--badbg)}
+.wwhy{font-size:14.5px;margin-top:6px}.wwhy:empty{display:none}.wsc{font-weight:700;color:var(--pri)}
+.oslots{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}.oslots li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;min-height:46px;border:1px dashed var(--line);border-radius:10px;padding:6px 12px;cursor:pointer}
+.oslots .ol{font-size:13px;font-weight:600;color:var(--mut)}.oslots .ov{font-family:Newsreader,Georgia,serif;font-size:16px}
+.oslots li.fill{border-style:solid}.oslots li.ok{border-color:var(--ok);background:var(--okbg)}.oslots li.no{border-color:var(--bad);background:var(--badbg)}
+.opool{display:grid;gap:6px}.osent{text-align:start;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;font-family:Newsreader,Georgia,serif;font-size:16px}
+.omsg{font-size:14.5px}.okc{color:var(--ok)}
+.essay{border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0;font-family:Newsreader,Georgia,serif;font-size:17.5px;line-height:1.75}.essay h3{margin:6px 0 10px;font-size:19px}
+.essay p{text-indent:1.5em}.emeta{display:flex;justify-content:space-between;gap:8px;font-family:Inter,sans-serif;font-size:13px}
+.pill2{background:var(--prib);color:var(--pri);border-radius:12px;padding:2px 10px;font-weight:600}
+.wbox{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.frow2{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.frow2 label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);flex:1 1 150px}
+.frow2 select,.wplan input{border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:46px;font-size:16px;background:var(--bg);color:var(--ink);width:100%}
+.wph{display:flex;justify-content:space-between;align-items:center}.wtimer{font:600 26px Newsreader,Georgia,serif}.wtimer.low{color:var(--bad)}
+.wprompt{font:500 19px/1.45 Newsreader,Georgia,serif}
+.wplan{background:var(--card);border-radius:12px;padding:10px 14px}.wplan summary{cursor:pointer;font-weight:600;color:var(--pri)}.wplan label{display:block;font-size:13px;color:var(--mut);margin-top:10px}.wplan label.sub{margin-inline-start:18px}
+#wta{width:100%;min-height:340px;border:1px solid var(--line);border-radius:12px;padding:14px;font:17px/1.65 Newsreader,Georgia,serif;background:var(--bg);color:var(--ink);resize:vertical}
+.wcount{display:flex;gap:14px;font-size:14px;color:var(--mut);margin-top:6px}
+.wfb{list-style:none;padding:0}.wfb li{padding:8px 12px;border-radius:8px;margin:6px 0;font-size:14.5px}.wfb li.w{background:var(--badbg)}.wfb li.g{background:var(--okbg)}
+.wnext{margin-top:30px}
+@media(max-width:700px){.tbl3,.endings,.tplan,.two2{grid-template-columns:minmax(0,1fr)}.ph2 div{grid-template-columns:minmax(0,1fr);gap:2px}.w5{grid-template-columns:repeat(3,minmax(0,1fr))}.oslots li{grid-template-columns:minmax(0,1fr);gap:2px}.wcard{grid-template-columns:minmax(0,1fr)}.wtabs{top:0}}
 /* pack */
 .crumb{padding:22px 0 0;font-size:14px;color:var(--mut)}
 .crumb button{border:0;background:none;padding:0;color:var(--pri);font-weight:600;min-height:32px}
@@ -215,6 +281,7 @@ table.stack thead{display:none}table.stack tr{display:grid;padding:12px 0;border
 <div class="intro"><div><div class="eyebrow" id="h-kick"></div><h1 id="h-h1"></h1><p class="lead" id="h-lead"></p></div><div class="side" id="h-side"></div></div>
 <h2 id="h-tl" style="font-size:20px;margin-top:10px"></h2>
 <ol class="tl" id="tl"></ol>
+<a class="wcard" href="#writing" id="wcard"></a>
 <div class="sets"><h2 id="h-sets" style="font-size:20px"></h2><p class="muted" id="h-setsl" style="margin:4px 0 0"></p><div class="setgrid" id="sets"></div></div>
 <div class="sets"><div class="setgrid"><a class="setc" href="life/"><span class="ty">Özel sayfa · şifreli</span><span class="nm">Zeynep için hazırlık sayfası</span><span class="ds">Life konu anlatımı, A2 portfolyo rehberi ve etkinlikler</span><span class="go">Sayfayı aç</span></a></div></div>
 <div class="feat" id="feat"></div>
@@ -239,6 +306,7 @@ table.stack thead{display:none}table.stack tr{display:grid;padding:12px 0;border
 <section class="pane" id="p-mist" hidden><div id="mb"></div></section>
 </div>
 </main>
+<main id="wrv" hidden><div class="frame" id="wrbody"></div></main>
 <footer><div class="frame"><span id="foot"></span><span id="foot2"></span></div></footer>
 <script>
 {
@@ -669,7 +737,7 @@ EXTRA.forEach(p=>{p.V=p.V.map(a=>({ch:a[0],w:a[1],pos:a[2],tr:a[3],ar:a[4],en:a[
 
 /* ---------- INTERFACE TEXT ---------- */
 const UI={
-tr:{synOf:"şunun eş anlamlısı:",antOf:"şunun zıt anlamlısı:",pk4:"Artificial Intelligence · The Future · 21 kelime",setsH:"Kelime setleri",setsL:"Ünite ünite kelime çalışması: kartlar, kelime listesi, alıştırma ve deneme sınavı.",tySet:"Kelime seti",pk3:"Social Issues · 23 kelime · slayt alıştırmaları",exV:"25 soru: kelime, kelime formu, kalıplar ve slayt alıştırmaları",tagline:"Sınav hazırlık portalı",hkick:"B2 modülü · Hazırlık programı",hh1:"Modüldeki her sınav için ayrı bir hazırlık paketi",hlead:"Kelime çalışması, gerçek formatta süreli deneme sınavı ve her şıkkın ayrı ayrı açıklandığı alıştırmalar. Türkçe, İngilizce ve Arapça.",hside:["Nasıl kullanılır","Sınavını seç, önce kelimeleri çalış, sonra alıştırma yap ve süreli deneme sınavıyla kendini ölç. Yanlışların otomatik olarak Hatalarım listesine kaydedilir."],htl:"Modül sınavları",types:{pt:"Progress test",eom:"Modül sonu sınavı",prof:"Yeterlik sınavı"},avail:"Hazır",soon:"Hazırlanıyor",open:"Pakete git",soonBtn:"Yakında",pk1:"Unit 1–2 · Relative clauses",addw:"Ek kelime listesi dahil",feat:[["Kelime çalışması","Kartlar, aranabilir kelime listesi ve sesli telaffuz."],["Alıştırma","Anında geri bildirim ve her şık için ayrı açıklama."],["Deneme sınavı","25 soru, 30 dakika, sınav sonunda cevap anahtarı."],["Hatalarım","Yanlış yaptığın sorular kaydedilir, sadece onları tekrar çöz."]],
+tr:{wrK:"Yeni · Writing",wrT:"B2 Writing: Opinion essay",wrD:"Giriş, thesis statement, topic sentence, sonuç ve linker kuralları; örnek essay'ler, alıştırmalar, süreli yazma odası ve Gemini değerlendirmesi.",wrGo:"Writing'e git",synOf:"şunun eş anlamlısı:",antOf:"şunun zıt anlamlısı:",pk4:"Artificial Intelligence · The Future · 21 kelime",setsH:"Kelime setleri",setsL:"Ünite ünite kelime çalışması: kartlar, kelime listesi, alıştırma ve deneme sınavı.",tySet:"Kelime seti",pk3:"Social Issues · 23 kelime · slayt alıştırmaları",exV:"25 soru: kelime, kelime formu, kalıplar ve slayt alıştırmaları",tagline:"Sınav hazırlık portalı",hkick:"B2 modülü · Hazırlık programı",hh1:"Modüldeki her sınav için ayrı bir hazırlık paketi",hlead:"Kelime çalışması, gerçek formatta süreli deneme sınavı ve her şıkkın ayrı ayrı açıklandığı alıştırmalar. Türkçe, İngilizce ve Arapça.",hside:["Nasıl kullanılır","Sınavını seç, önce kelimeleri çalış, sonra alıştırma yap ve süreli deneme sınavıyla kendini ölç. Yanlışların otomatik olarak Hatalarım listesine kaydedilir."],htl:"Modül sınavları",types:{pt:"Progress test",eom:"Modül sonu sınavı",prof:"Yeterlik sınavı"},avail:"Hazır",soon:"Hazırlanıyor",open:"Pakete git",soonBtn:"Yakında",pk1:"Unit 1–2 · Relative clauses",addw:"Ek kelime listesi dahil",feat:[["Kelime çalışması","Kartlar, aranabilir kelime listesi ve sesli telaffuz."],["Alıştırma","Anında geri bildirim ve her şık için ayrı açıklama."],["Deneme sınavı","25 soru, 30 dakika, sınav sonunda cevap anahtarı."],["Hatalarım","Yanlış yaptığın sorular kaydedilir, sadece onları tekrar çöz."]],
 crumb:"Sınavlar",kick:"Progress Test 1 · Hazırlık paketi",h1:"Progress Test 1",lead:"Mentora English B2, Unit 1 (Sport) ve Unit 2 (Psychology), Chapter 1–2. Sınav yüz yüze yapılır.",facts:[["25","soru"],["×4","puan çarpanı"],["30","dakika"],["Yok","telafi sınavı"]],scope:[["Reading","Temaya bağlı, ayrıntılı okuma"],["Vocabulary","Unit 1 Sport · Unit 2 Psychology, Chapter 1–2"],["Grammar","Defining ve non-defining relative clauses, pronoun'un atılması, durumu anlatan which"]],progT:"İlerlemen",words:"kelime",kKnown:"Bilinen kelime",kPrac:"En iyi alıştırma",kExam:"En iyi deneme",
 tabs:{cards:"Kartlar",list:"Kelime listesi",practice:"Alıştırma",exam:"Deneme sınavı",gram:"Gramer",mist:"Hatalarım"},
 all:"Hepsi",learn:"Bilmediklerim",tap:"Anlamı için dokun",forms:"Formlar",prev:"Geri",flip:"Çevir",next:"İleri",shuf:"Karıştır",know:"Biliyorum",unknow:"Bilmiyorum",say:"Dinle",knownMark:"Biliniyor",done:"Bu filtrede çalışılacak kelime kalmadı.",flipLabel:"Kartı çevir",kbd1:"Klavye: <kbd>Boşluk</kbd> çevir · <kbd>←</kbd><kbd>→</kbd> gezin · <kbd>K</kbd> biliyorum",
@@ -679,7 +747,7 @@ msg:[[80,"Sınava hazırsın. Yanlışlarını bir kez daha gözden geçir."],[6
 exH:"Deneme sınavı",exList:["25 soru: kelime, kelime formu, kalıplar ve gramer","30 dakika süre; süre bitince sınav otomatik teslim edilir","Sınav bitene kadar doğru cevaplar gösterilmez","Sorular arasında gezinebilir, cevabını değiştirebilirsin","Puan 100 üzerinden hesaplanır"],start:"Sınavı başlat",left:"Kalan süre",answered:"Cevaplanan",finish:"Sınavı bitir",sure:"boş soru var. Yine de bitirmek istiyor musun?",yes:"Evet, bitir",no:"Sınava dön",timeup:"Süre doldu, sınav teslim edildi.",key:"Cevap anahtarı",outOf:"/ 100",
 mH:"Hatalarım",mEmpty:"Henüz kayıtlı hatan yok. Alıştırmada veya deneme sınavında yanlış yaptığın sorular burada toplanır.",mCount:"soru tekrar bekliyor",mRetry:"Hatalarımı çöz",mClear:"Listeyi temizle",mNote:"Bir soruyu doğru çözdüğünde listeden çıkar.",mMode:"Hatalarım",
 foot:"B2 Prep · Modül sınavlarına hazırlık için bağımsız çalışma portalı. İçerik B2 kelime listesine ve programdaki gramer konularına göre hazırlanır.",foot2:"Öğrenci projesidir; herhangi bir üniversiteyle resmî bağlantısı yoktur. İlerlemen yalnızca bu cihazda saklanır."},
-en:{synOf:"a synonym of",antOf:"the opposite of",pk4:"Artificial Intelligence · The Future · 21 words",setsH:"Vocabulary sets",setsL:"Unit-by-unit vocabulary study: flashcards, word list, practice and a mock exam.",tySet:"Vocabulary set",pk3:"Social Issues · 23 words · slide exercises",exV:"25 questions: vocabulary, word forms, collocations and slide exercises",tagline:"Exam preparation portal",hkick:"B2 module · Preparation programme",hh1:"A preparation pack for every exam in the module",hlead:"Vocabulary study, timed mock exams in the real format, and practice where every option is explained. In Turkish, English and Arabic.",hside:["How to use it","Choose your exam, study the words first, then practise and test yourself with a timed mock exam. Your mistakes are saved automatically to My mistakes."],htl:"Module assessments",types:{pt:"Progress test",eom:"End-of-module exam",prof:"Proficiency exam"},avail:"Available",soon:"In preparation",open:"Open pack",soonBtn:"Coming soon",pk1:"Units 1–2 · Relative clauses",addw:"Includes the additional word list",feat:[["Vocabulary","Flashcards, a searchable word list and audio pronunciation."],["Practice","Instant feedback and an explanation for every option."],["Mock exam","25 questions, 30 minutes, answer key at the end."],["My mistakes","Questions you got wrong are saved so you can retry only those."]],
+en:{wrK:"New · Writing",wrT:"B2 Writing: Opinion essay",wrD:"Introductions, thesis statements, topic sentences, conclusions and linkers; model essays, exercises, a timed writing room and Gemini feedback.",wrGo:"Open Writing",synOf:"a synonym of",antOf:"the opposite of",pk4:"Artificial Intelligence · The Future · 21 words",setsH:"Vocabulary sets",setsL:"Unit-by-unit vocabulary study: flashcards, word list, practice and a mock exam.",tySet:"Vocabulary set",pk3:"Social Issues · 23 words · slide exercises",exV:"25 questions: vocabulary, word forms, collocations and slide exercises",tagline:"Exam preparation portal",hkick:"B2 module · Preparation programme",hh1:"A preparation pack for every exam in the module",hlead:"Vocabulary study, timed mock exams in the real format, and practice where every option is explained. In Turkish, English and Arabic.",hside:["How to use it","Choose your exam, study the words first, then practise and test yourself with a timed mock exam. Your mistakes are saved automatically to My mistakes."],htl:"Module assessments",types:{pt:"Progress test",eom:"End-of-module exam",prof:"Proficiency exam"},avail:"Available",soon:"In preparation",open:"Open pack",soonBtn:"Coming soon",pk1:"Units 1–2 · Relative clauses",addw:"Includes the additional word list",feat:[["Vocabulary","Flashcards, a searchable word list and audio pronunciation."],["Practice","Instant feedback and an explanation for every option."],["Mock exam","25 questions, 30 minutes, answer key at the end."],["My mistakes","Questions you got wrong are saved so you can retry only those."]],
 crumb:"Exams",kick:"Progress Test 1 · Preparation pack",h1:"Progress Test 1",lead:"Mentora English B2, Unit 1 (Sport) and Unit 2 (Psychology), Chapters 1–2. The test is face-to-face.",facts:[["25","questions"],["×4","score multiplier"],["30","minutes"],["None","make-up exams"]],scope:[["Reading","A theme-related, detailed reading"],["Vocabulary","Unit 1 Sport · Unit 2 Psychology, Chapters 1–2"],["Grammar","Defining and non-defining relative clauses, omitting the pronoun, which referring to a situation"]],progT:"Your progress",words:"words",kKnown:"Words known",kPrac:"Best practice",kExam:"Best mock exam",
 tabs:{cards:"Flashcards",list:"Word list",practice:"Practice",exam:"Mock exam",gram:"Grammar",mist:"My mistakes"},
 all:"All",learn:"Still learning",tap:"Tap to reveal",forms:"Word forms",prev:"Back",flip:"Flip",next:"Next",shuf:"Shuffle",know:"I know it",unknow:"Not yet",say:"Listen",knownMark:"Known",done:"No words left to study in this filter.",flipLabel:"Flip card",kbd1:"Keyboard: <kbd>Space</kbd> flip · <kbd>←</kbd><kbd>→</kbd> move · <kbd>K</kbd> I know it",
@@ -689,7 +757,7 @@ msg:[[80,"You are ready for the test. Have one more look at your mistakes."],[60
 exH:"Mock exam",exList:["25 questions: vocabulary, word forms, collocations and grammar","30 minutes; the exam is submitted automatically when time runs out","Correct answers are hidden until you finish","You can move between questions and change your answers","Your score is calculated out of 100"],start:"Start the exam",left:"Time left",answered:"Answered",finish:"Finish exam",sure:"questions are blank. Finish anyway?",yes:"Yes, finish",no:"Back to the exam",timeup:"Time is up. Your exam has been submitted.",key:"Answer key",outOf:"/ 100",
 mH:"My mistakes",mEmpty:"No saved mistakes yet. Questions you get wrong in practice or in the mock exam will appear here.",mCount:"questions to review",mRetry:"Retry my mistakes",mClear:"Clear the list",mNote:"A question leaves the list once you answer it correctly.",mMode:"My mistakes",
 foot:"B2 Prep · An independent study portal for the B2 module exams. Content follows the B2 word list and the grammar points in the syllabus.",foot2:"A student project, not affiliated with any university. Your progress is stored on this device only."},
-ar:{synOf:"مرادف لـ",antOf:"عكس",pk4:"الذكاء الاصطناعي · المستقبل · 21 كلمة",setsH:"مجموعات المفردات",setsL:"دراسة المفردات وحدةً وحدة: بطاقات، قائمة كلمات، تمارين واختبار تجريبي.",tySet:"مجموعة مفردات",pk3:"القضايا الاجتماعية · 23 كلمة · تمارين الشرائح",exV:"25 سؤالًا: مفردات، صيغ الكلمات، متلازمات وتمارين الشرائح",tagline:"بوابة التحضير للاختبارات",hkick:"وحدة B2 · برنامج التحضير",hh1:"حزمة تحضير لكل اختبار في الوحدة",hlead:"دراسة المفردات، واختبارات تجريبية مؤقّتة بنفس صيغة الامتحان، وتمارين يُشرح فيها كل خيار على حدة. بالتركية والإنجليزية والعربية.",hside:["طريقة الاستخدام","اختر اختبارك، وادرس الكلمات أولًا، ثم تدرّب وقِس مستواك باختبار تجريبي مؤقّت. تُحفظ أخطاؤك تلقائيًا في قائمة أخطائي."],htl:"اختبارات الوحدة",types:{pt:"اختبار تقدّم",eom:"اختبار نهاية الوحدة",prof:"اختبار الكفاءة"},avail:"متاح",soon:"قيد الإعداد",open:"افتح الحزمة",soonBtn:"قريبًا",pk1:"الوحدتان 1–2 · جمل الصلة",addw:"تشمل قائمة الكلمات الإضافية",feat:[["المفردات","بطاقات، وقائمة كلمات قابلة للبحث، ونطق صوتي."],["التمارين","تصحيح فوري وشرح لكل خيار."],["اختبار تجريبي","25 سؤالًا، 30 دقيقة، ومفتاح الإجابات في النهاية."],["أخطائي","تُحفظ الأسئلة التي أخطأت فيها لتعيد حلّها وحدها."]],
+ar:{wrK:"جديد · الكتابة",wrT:"كتابة B2: مقال الرأي",wrD:"المقدمة، جملة الأطروحة، الجمل الرئيسية، الخاتمة وأدوات الربط؛ مقالات نموذجية، تمارين، غرفة كتابة مؤقّتة وتقييم Gemini.",wrGo:"افتح قسم الكتابة",synOf:"مرادف لـ",antOf:"عكس",pk4:"الذكاء الاصطناعي · المستقبل · 21 كلمة",setsH:"مجموعات المفردات",setsL:"دراسة المفردات وحدةً وحدة: بطاقات، قائمة كلمات، تمارين واختبار تجريبي.",tySet:"مجموعة مفردات",pk3:"القضايا الاجتماعية · 23 كلمة · تمارين الشرائح",exV:"25 سؤالًا: مفردات، صيغ الكلمات، متلازمات وتمارين الشرائح",tagline:"بوابة التحضير للاختبارات",hkick:"وحدة B2 · برنامج التحضير",hh1:"حزمة تحضير لكل اختبار في الوحدة",hlead:"دراسة المفردات، واختبارات تجريبية مؤقّتة بنفس صيغة الامتحان، وتمارين يُشرح فيها كل خيار على حدة. بالتركية والإنجليزية والعربية.",hside:["طريقة الاستخدام","اختر اختبارك، وادرس الكلمات أولًا، ثم تدرّب وقِس مستواك باختبار تجريبي مؤقّت. تُحفظ أخطاؤك تلقائيًا في قائمة أخطائي."],htl:"اختبارات الوحدة",types:{pt:"اختبار تقدّم",eom:"اختبار نهاية الوحدة",prof:"اختبار الكفاءة"},avail:"متاح",soon:"قيد الإعداد",open:"افتح الحزمة",soonBtn:"قريبًا",pk1:"الوحدتان 1–2 · جمل الصلة",addw:"تشمل قائمة الكلمات الإضافية",feat:[["المفردات","بطاقات، وقائمة كلمات قابلة للبحث، ونطق صوتي."],["التمارين","تصحيح فوري وشرح لكل خيار."],["اختبار تجريبي","25 سؤالًا، 30 دقيقة، ومفتاح الإجابات في النهاية."],["أخطائي","تُحفظ الأسئلة التي أخطأت فيها لتعيد حلّها وحدها."]],
 crumb:"الاختبارات",kick:"اختبار التقدّم 1 · حزمة التحضير",h1:"اختبار التقدّم 1",lead:"Mentora English B2، الوحدة 1 (الرياضة) والوحدة 2 (علم النفس)، الفصلان 1–2. يُجرى الاختبار حضوريًا.",facts:[["25","سؤالًا"],["×4","مضاعف الدرجة"],["30","دقيقة"],["لا","امتحان تعويضي"]],scope:[["Reading","نص قراءة مفصّل مرتبط بموضوع الوحدة"],["Vocabulary","الوحدة 1 الرياضة · الوحدة 2 علم النفس، الفصلان 1–2"],["Grammar","جمل الصلة التعريفية وغير التعريفية، حذف الضمير، which للإشارة إلى موقف"]],progT:"تقدّمك",words:"كلمة",kKnown:"كلمات محفوظة",kPrac:"أفضل تمرين",kExam:"أفضل اختبار تجريبي",
 tabs:{cards:"البطاقات",list:"قائمة الكلمات",practice:"التمارين",exam:"اختبار تجريبي",gram:"القواعد",mist:"أخطائي"},
 all:"الكل",learn:"قيد التعلّم",tap:"اضغط لإظهار المعنى",forms:"صيغ الكلمة",prev:"السابق",flip:"اقلب",next:"التالي",shuf:"خلط",know:"أعرفها",unknow:"ليس بعد",say:"استمع",knownMark:"محفوظة",done:"لا توجد كلمات متبقية في هذا التصنيف.",flipLabel:"اقلب البطاقة",kbd1:"لوحة المفاتيح: <kbd>Space</kbd> قلب · <kbd>←</kbd><kbd>→</kbd> تنقّل · <kbd>K</kbd> أعرفها",
@@ -736,6 +804,7 @@ function renderHome(){
 $('#h-kick').textContent=t('hkick');$('#h-h1').textContent=t('hh1');$('#h-lead').textContent=t('hlead');
 $('#h-side').innerHTML=`<b>${t('hside')[0]}</b>${t('hside')[1]}`;$('#h-tl').textContent=t('htl');
 $('#tl').innerHTML=PACKS.filter(p=>p.type!=='set').map(p=>`<li class="${p.soon?'':'on'}"><span class="dot"></span><span class="st">${p.soon?t('soon'):t('avail')}</span><span class="nm">${esc(p.name[lang])}</span><span class="ty">${t('types')[p.type]}</span>${p.desc?`<span class="sc">${t(p.desc)}</span>`:p.note?`<span class="sc">${t(p.note)}</span>`:''}${p.soon?`<span class="ghost">${t('soonBtn')}</span>`:`<a href="#${p.id}">${t('open')}</a>`}</li>`).join('');
+$('#wcard').innerHTML=`<span><span class="k">${t('wrK')}</span><b>${t('wrT')}</b><span class="d">${t('wrD')}</span></span><span class="go">${t('wrGo')}</span>`;
 $('#h-sets').textContent=t('setsH');$('#h-setsl').textContent=t('setsL');
 $('#sets').innerHTML=PACKS.filter(p=>p.type==='set').map(p=>`<a class="setc" href="#${p.id}"><span class="ty">${t('tySet')}</span><span class="nm">${esc(p.name[lang])}</span><span class="ds">${p.descTxt?p.descTxt[lang]:t(p.desc)}</span><span class="go">${t('open')}</span></a>`).join('');
 $('#feat').innerHTML=t('feat').map((f,i)=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}
@@ -893,13 +962,332 @@ if(tab==='cards'){if(e.key===' '){e.preventDefault();flip()}else if(e.key==='Arr
 else if(tab==='practice'){if(/^[1-4]$/.test(e.key))choose(+e.key-1);else if(e.key==='Enter'&&pick>=0){e.preventDefault();advance()}}
 else if(tab==='exam'&&EX&&!EX.done&&/^[1-4]$/.test(e.key)){EX.a[EX.cur]=+e.key-1;renderExam()}});
 
+
+/* ---------- WRITING: opinion essay (original explanations & examples) ---------- */
+const WR={
+sections:[['plan','Essay plan'],['intro','Introduction'],['thesis','Thesis statement'],['body','Body paragraphs'],['conc','Conclusion'],['link','Linkers'],['models','Model essays'],['practice','Practice']],
+
+plan:`<p class="lead2">An <b>opinion essay</b> gives your position on a topic and supports it with reasons and examples. In the exam you usually see a statement and a question such as <i>"Do you agree or disagree? Use specific reasons and examples to explain your choice."</i></p>
+<h3>The 4–5 paragraph plan</h3>
+<div class="eplan">
+<div class="ep ep-i"><b>Introduction</b><ul><li>Gets the reader's attention</li><li>Gives context for the topic</li><li>Ends with the <b>thesis statement</b> (your position)</li></ul></div>
+<div class="ep ep-b"><b>Body paragraphs (2 or 3)</b><ul><li>Each starts with a <b>topic sentence</b> (major support)</li><li>Followed by <b>minor supporting sentences</b></li><li>Each support has <b>details and examples</b></li></ul></div>
+<div class="ep ep-c"><b>Conclusion</b><ul><li>Restates the thesis in new words</li><li>Summarizes the main points</li><li>Ends with a final comment, suggestion or prediction</li></ul></div></div>
+<h3>The writing process</h3>
+<ol class="proc"><li><b>Brainstorm</b> – write down every idea about the topic, then choose your position.</li><li><b>Outline</b> – write your thesis and 2–3 topic sentences. Add one or two supports and an example for each.</li><li><b>Draft</b> – write the essay from your outline without stopping to correct everything.</li><li><b>Revise</b> – is your position clear? Does every paragraph support the thesis? Remove irrelevant sentences.</li><li><b>Edit</b> – check grammar, vocabulary, word forms, punctuation and linkers.</li><li><b>Publish</b> – write the clean final copy.</li></ol>
+<p class="note">The process is not always in a straight line. You may go back to brainstorming while you are editing, or revise again after the first edit. That is normal.</p>
+<h3>Time plan for a 50-minute exam</h3>
+<div class="tplan"><div><b>5–8 min</b>Read, brainstorm, outline</div><div><b>30–35 min</b>Write the essay</div><div><b>5–7 min</b>Check with the checklist</div></div>`,
+
+intro:`<p class="lead2">The introduction has two jobs: <b>introduce the topic</b> (give context) and finish with the <b>thesis statement</b>. Choose one of these two methods.</p>
+<h3>Method 1: Hook + opposing view + thesis</h3>
+<div class="tbl3"><div><span class="tag hk">1</span><b>Introductory sentence(s)</b><p>An attention-grabbing question <i>(optional)</i> and/or a general fact about the topic.</p></div><div><span class="tag ov">2</span><b>Opposing view</b><p>Show what people on the other side think. You may explain it briefly and accept the part that is true.</p></div><div><span class="tag th">3</span><b>Thesis statement</b><p>Signal the change with <i>However / Nevertheless</i> and give your own position.</p></div></div>
+<div class="model sm">[[HK|Why do so many students now choose online courses instead of traditional classes? Online learning has grown quickly in the last ten years.]] [[OV|Some people argue that it is less effective because students miss face-to-face contact with teachers. It is true that classroom discussion is valuable.]] [[TH|**However**, online learning offers several important advantages for university students.]]</div>
+<h4>Useful language</h4>
+<div class="ph2"><div><b>Hook (question)</b><span>Why have more and more people started …? · What would happen if …? · How many of us …?</span></div>
+<div><b>Hook (fact)</b><span>More and more people have started … · Today an increasing number of … · Recently, there has been a considerable increase in …</span></div>
+<div><b>Introduce the opposing view</b><span>Some (people) believe / claim / argue / suggest (that) … · It is often argued that …</span></div>
+<div><b>Explain it (optional)</b><span>For many of them, the main reason is … · They state that …</span></div>
+<div><b>Accept the valid part (optional)</b><span>One cannot deny that … · It is true that … · They have a point. · Their argument is not completely wrong.</span></div>
+<div><b>Move to your thesis</b><span>However, … · Nevertheless, … · Contrary to their claims, …</span></div></div>
+<h3>Method 2: The funnel</h3>
+<p>Start with a general (but not too general) statement about the larger topic. Each sentence narrows the topic until you reach the thesis.</p>
+<div class="funnel"><div style="--w:100%">General topic</div><div style="--w:82%">Narrower</div><div style="--w:64%">Your specific topic</div><div style="--w:46%" class="fth">Thesis</div></div>
+<div class="model sm">[[HK|Health is one of the most important parts of a happy life.]] [[HK|Many people try to improve their health through diet, sleep and exercise.]] [[HK|Among these, regular walking has become especially popular because it is free and easy.]] [[TH|There are numerous benefits of walking every day for people of all ages.]]</div>
+<p class="note">Keep every sentence relevant. Do not start with something too broad, such as "Since the beginning of time, humans have…".</p>`,
+
+thesis:`<p class="lead2">The thesis statement is the <b>last and most important</b> sentence of the introduction. It is a clear, short statement of the position you will defend. It argues a position; it does not just summarize information.</p>
+<div class="two2"><div class="box okb"><b>A thesis statement should…</b><ul><li>usually be a single sentence</li><li>mention only the points you plan to discuss</li><li>present one specific idea</li><li>be arguable (someone could disagree)</li></ul></div><div class="box nob"><b>A thesis statement should never…</b><ul><li>be a question</li><li>be so broad that you cannot discuss it fully</li><li>contain several or conflicting ideas</li><li>simply announce the topic ("This essay is about…")</li></ul></div></div>
+<h3>Ways of writing a thesis</h3>
+<div class="tst">
+<div><span>There are</span><span class="alt">some / several / numerous / many</span><b>benefits / advantages</b><span>of</span> doing sport for individuals.</div>
+<div><span>There are</span><span class="alt">some / several / numerous / many</span><b>reasons why</b> individuals <b>should</b> do sport.</div>
+<div><span>There are</span><span class="alt">several / many</span><span class="alt">positive / negative</span><b>effects / influences / impacts</b> of social media <b>on</b> teenagers.</div>
+<div>Doing sport <b>is beneficial / advantageous for</b> individuals for <span class="alt">many / three main</span> reasons.</div>
+<div>Doing sport <b>has</b> <span class="alt">several / numerous</span> <b>benefits / advantages for</b> individuals.</div>
+<div>Individuals <b>should</b> <span class="alt">definitely / certainly</span> do sport.</div>
+<div>Individuals <b>benefit from</b> doing sport <span class="alt">a lot / very much / considerably</span>.</div></div>
+<div class="box warn2"><b>Watch the word form</b><table class="wf"><tr><th>Noun</th><th>Adjective</th></tr><tr><td>benefit(s)</td><td>beneficial (for)</td></tr><tr><td>advantage(s)</td><td>advantageous (for)</td></tr><tr><td>disadvantage(s) / drawback(s)</td><td>disadvantageous</td></tr><tr><td>necessity</td><td>necessary</td></tr></table><p>There are several <b>benefits</b> … (noun) · Sport is <b>beneficial</b> … (adjective after <i>is</i>)</p></div>`,
+
+body:`<p class="lead2">An opinion essay has <b>two or three body paragraphs</b>. Each one supports the thesis. It starts with a <b>topic sentence</b> (major support), followed by <b>minor supporting sentences</b> with details and examples.</p>
+<h3>Topic sentence: three structures</h3>
+<div class="tsx"><div class="tsx1"><b>Structure 1 – sequence words</b><p>Firstly / First of all, … · Secondly / Next, … · Thirdly / Finally, …</p><p class="ex2">First of all, online courses allow students to study at their own speed.</p></div>
+<div class="tsx2"><b>Structure 2 – "The first reason is (that)…"</b><p>The first / One · The second / Another · The third / final + <i>reason / benefit / effect</i> <b>is</b> + noun phrase / V-ing</p><p class="ex2">The second benefit is <u>flexibility in choosing study hours</u>. <small>(noun phrase)</small></p><p>… <b>is that</b> + sentence (subject + verb)</p><p class="ex2">The second benefit is that <u>students can choose their own study hours</u>. <small>(sentence)</small></p></div>
+<div class="tsx3"><b>Structure 3 – "The reason why … is (that) …"</b><p>The first / Another / The final <i>reason</i> <b>why</b> + argument + <b>is that</b> + sentence / <b>is</b> + noun / V-ing</p><p class="ex2">The final reason why online learning is popular is that it costs much less.</p><p class="ex2">The final reason why online learning is popular is its low cost.</p></div></div>
+<h3>Anatomy of a body paragraph</h3>
+<div class="model sm">[[TS|**First of all**, banning cars from city centres would make the air much cleaner.]] [[MS|Cars produce a large part of the air pollution in big cities.]] [[EX|**For example**, children who walk to school next to busy roads breathe in dangerous exhaust fumes every day.]] [[MS|**Moreover**, fewer cars would mean much less noise.]] [[EX|**As a result**, people could enjoy streets, cafés and parks in a calmer atmosphere.]]</div>
+<p class="legend2"><span class="tag ts">Topic sentence</span> <span class="tag ms">Minor support</span> <span class="tag ex">Example / explanation</span></p>
+<h3>Develop your ideas with 5W1H</h3>
+<p>When you write minor supports, ask yourself <b>Who? What? When? Where? Why? How?</b> This helps you expand the topic and convince the reader, avoid repetition and avoid irrelevant information.</p>
+<div class="w5"><span>Who</span><span>What</span><span>When</span><span>Where</span><span>Why</span><span>How</span></div>`,
+
+conc:`<p class="lead2">The conclusion has <b>three components</b>. Its first sentence begins with a conclusion signal word.</p>
+<div class="tbl3"><div><span class="tag cs">1</span><b>Signal word + thesis in new words</b><p>Paraphrase the thesis. Do not copy it.</p></div><div><span class="tag sm2">2</span><b>Summary of the main ideas</b><p>Repeat your topic sentences briefly in one sentence.</p></div><div><span class="tag fc">3</span><b>Final comment</b><p>A suggestion, a prediction, a solution or a personal comment.</p></div></div>
+<h4>Signal words</h4><p class="chips2"><span>In conclusion,</span><span>To conclude,</span><span>To summarize,</span><span>To sum up,</span><span>All things considered,</span><span>In brief,</span><span>All in all,</span><span>In short,</span></p>
+<h3>One conclusion, three endings</h3>
+<div class="model sm">[[CS|**In conclusion**, although studying abroad can be expensive, its benefits are far greater.]] [[SM|It helps students become independent, improves their language skills and opens doors to international careers.]] …</div>
+<div class="endings"><div><b>Prediction</b><p>As more students discover these benefits, studying abroad will probably become even more common in the future.</p></div><div><b>Suggestion</b><p>Therefore, universities should offer more scholarships so that more students can have this experience.</p></div><div><b>Personal comment</b><p>In my view, it is one of the most valuable experiences a young person can have.</p></div></div>`,
+
+link:[
+{h:'Linkers to give examples',k:'ex',rows:[['for example, / for instance,','+ sentence (comma after it)','For example, students can watch lectures again at home.'],['such as / like','+ noun / noun phrase','Some jobs, such as data entry, may disappear.'],['especially / particularly','+ noun / phrase (focus: "most importantly")','AI helps many people, especially those with disabilities.']],tip:'Use a comma before <b>such as</b> when a list follows. For a single example, you often do not need a comma.'},
+{h:'Linkers to show addition',k:'ad',rows:[['moreover, / furthermore, / in addition, / besides,','+ sentence (new sentence, comma)','Online learning is cheap. Moreover, it is flexible.'],['also','inside the sentence','It also saves travel time.'],['in addition to / as well as / besides','+ noun / V-ing','In addition to saving money, it saves time.']],tip:'<b>besides</b> can be followed by a noun/V-ing <i>or</i> start a new sentence: <i>Besides saving money, … / Besides, it is fun.</i>'},
+{h:'Linkers to show purpose',k:'pu',rows:[['to / not to','+ verb (infinitive)','Many people exercise to reduce stress.'],['in order to / in order not to','+ verb (infinitive)','She left early in order not to miss the bus.'],['so that','+ sentence (often with can / could / may / might)','Teachers use AI so that they can save time.']],tip:'<span class="no2">for buy</span> → <span class="ok2">to buy</span>. After <b>so that</b> write a full sentence with a subject.'},
+{h:'Linkers to show reason and result',k:'re',rows:[['because / since / as','+ sentence (reason)','Students drop out because they feel insecure.'],['because of / due to','+ noun / V-ing (reason)','Many students drop out due to a lack of motivation.'],['therefore, / as a result, / consequently,','+ new sentence (result)','Stress harms health. Therefore, people should rest.'],[', so','+ sentence (result)','It was late, so we went home.']],tip:'<span class="no2">because of they are tired</span> → <span class="ok2">because they are tired</span> / <span class="ok2">because of tiredness</span>'},
+{h:'Linkers to show contrast',k:'co',rows:[['however, / nevertheless,','+ new sentence (comma after it)','Fast food is cheap. However, it is unhealthy.'],['although / even though','+ sentence','Although social media connects people, it can cause loneliness.'],['despite / in spite of','+ noun / V-ing','Despite the risks, AI is very useful.'],['while / whereas','+ sentence (comparing two things)','Some people like cities, whereas others prefer villages.']],tip:'<span class="no2">Despite it is expensive</span> → <span class="ok2">Despite being expensive</span> / <span class="ok2">Although it is expensive</span>'}],
+
+thesisQ:[
+['Online shopping.',false,'This is only a topic, not a sentence. It gives no position.'],
+['There are several reasons why university education should be free.',true,'Clear position (should be free), one idea, and it prepares the reader for reasons.'],
+['Why do people use social media so much?',false,'A thesis can never be a question.'],
+['Social media has advantages and disadvantages, and it also changes politics and the economy.',false,'Too many ideas and they conflict. Choose one position.'],
+['This essay is about esports.',false,'It simply announces the topic. It does not argue anything.'],
+['Working from home is more beneficial for employees than working in an office.',true,'One specific, arguable position.'],
+['Technology is good.',false,'Too broad and vague. Good for whom? In what way?'],
+['Learning a second language has numerous benefits for young people.',true,'Clear and limited: the body can discuss the benefits.'],
+['Footballers earn money.',false,'This is a fact, not an arguable position.'],
+['Governments should spend less money on football clubs for three main reasons.',true,'Arguable position and a plan for three body paragraphs.']],
+
+formQ:[
+['Regular exercise is highly ___ for mental health.',['beneficial','benefit'],0,'After "is (highly)" we need an adjective: beneficial.'],
+['There are several ___ of living in a big city.',['advantages','advantageous'],0,'After "several" we need a plural noun: advantages.'],
+['Online learning has some ___.',['drawbacks','disadvantageous'],0,'After "some" we need a noun: drawbacks.'],
+['Enough sleep is a ___ for a good memory.',['necessity','necessary'],0,'After "a" we need a noun: necessity.'],
+['Working in a team is ___ for young employees.',['advantageous','advantages'],0,'After "is" we need an adjective: advantageous.'],
+['There are many reasons why plastic bags ___ .',['should be banned','are banned'],0,'A thesis argues a position, so we use "should": reasons why they should be banned.'],
+['Students benefit ___ studying abroad considerably.',['from','of'],0,'benefit from + noun / V-ing.'],
+['There are many negative effects of social media ___ teenagers.',['on','for'],0,'effect / influence / impact ON somebody.']],
+
+funnel:{t:'Put the sentences in order from general to specific.',s:['Travel has always been an important part of human life.','Today, more people than ever can afford to visit other countries.','Among them, a growing number of university students choose to study abroad for a semester.','Studying abroad offers students many valuable benefits for their personal and academic development.']},
+bodyOrder:{t:'Topic: "Governments should invest more in public transport." Put the sentences in the correct order to build a body paragraph.',s:[['Topic sentence','First of all, better public transport would reduce traffic in big cities.'],['Minor support 1','If buses and trains are fast and cheap, many people will leave their cars at home.'],['Example / explanation','For example, a new metro line can carry thousands of passengers every hour.'],['Minor support 2','Moreover, less traffic would save people a lot of time.'],['Example / explanation','As a result, workers could spend more time with their families instead of sitting in traffic jams.']]},
+endQ:[
+['If more people realize these benefits, studying abroad will probably become even more popular in the coming years.','Prediction'],
+['Therefore, universities should offer more scholarships for exchange programmes.','Suggestion'],
+['In my view, it is one of the most valuable experiences a young person can have.','Personal comment'],
+['As technology improves, it is likely that AI will become a normal part of every classroom.','Prediction'],
+['Parents and schools should teach young people how to use social media responsibly.','Suggestion']],
+
+linkQ:[
+['___ the heavy rain, the match was not cancelled.',['Despite','Although','However'],0,'Despite + noun (the heavy rain). Although needs a sentence; However starts a new sentence.'],
+['___ it was raining heavily, the match was not cancelled.',['Although','Despite','In spite of'],0,'Although + sentence (it was raining).'],
+['Online courses are cheap. ___, they are flexible.',['Moreover','In addition to','As well as'],0,'New sentence + comma → Moreover. In addition to / as well as need a noun or V-ing.'],
+['___ being cheap, online courses are flexible.',['In addition to','Moreover','Furthermore'],0,'In addition to + V-ing (being).'],
+['Many students drop out ___ financial problems.',['due to','because','therefore'],0,'due to + noun phrase. because needs a sentence.'],
+['Many students drop out ___ they cannot pay their fees.',['because','because of','due to'],0,'because + sentence (they cannot pay).'],
+['Prices increased sharply. ___, many families started to save money.',['As a result','Because of','Since'],0,'Result in a new sentence → As a result,'],
+['She studies every day ___ she can pass the exam.',['so that','in order to','to'],0,'so that + sentence with can.'],
+['He saved money ___ buy a new laptop.',['in order to','so that','because'],0,'in order to + verb.'],
+['Some people prefer cities, ___ others prefer the countryside.',['whereas','however','despite'],0,'whereas compares two sentences inside one sentence.'],
+['Exercise is good for you. ___, too much exercise can be harmful.',['However','Although','Despite'],0,'New sentence with contrast → However,'],
+['Fast food, ___ burgers and pizza, is often unhealthy.',['such as','for example','especially'],0,'such as + nouns (a list).'],
+['AI helps many professionals. ___, doctors use it to analyse X-rays.',['For instance','Such as','Like'],0,'New sentence with an example → For instance,'],
+['Air pollution is dangerous for everyone, ___ for children and the elderly.',['especially','such as','for instance'],0,'especially = most importantly; it focuses on one group.'],
+['___ his injury, he finished the race.',['In spite of','Even though','Whereas'],0,'In spite of + noun (his injury).'],
+['___ she had little experience, she got the job.',['Even though','Despite','Nevertheless'],0,'Even though + sentence.'],
+['The city is crowded and noisy. ___, millions of people love living there.',['Nevertheless','Although','Despite'],0,'New sentence + contrast → Nevertheless,'],
+['I turned off my phone ___ be disturbed during the exam.',['in order not to','so that','not for'],0,'in order not to + verb.'],
+['The roads were icy, ___ the schools were closed.',['so','because','due to'],0,', so + result sentence.'],
+['___ the internet is fast at home, I prefer to study there.',['Since','Because of','Due to'],0,'Since (= because) + sentence.'],
+['Besides ___ money, solar panels protect the environment.',['saving','save','to save'],0,'Besides + V-ing.'],
+['The Internet has changed communication. ___, it has changed the way we shop.',['Furthermore','As well as','In addition to'],0,'New sentence → Furthermore,']],
+
+models:[
+{t:'Social media does more harm than good to teenagers. Do you agree or disagree?',m:'Method 1 (opposing view)',e:`[[HK|Why do so many teenagers check their phones more than fifty times a day? Today, social media has become a central part of young people's lives.]] [[OV|Some people argue that these platforms help teenagers stay connected and express themselves. **It is true that** social media makes communication faster and easier.]] [[TH|**However**, there are several reasons why social media does more harm than good to teenagers.]]
+[[TS|**First of all**, social media can seriously damage young people's mental health.]] [[MS|Teenagers often compare their own lives with the perfect images they see online.]] [[EX|**For example**, a student who scrolls through holiday photos and fitness videos may start to feel that her own life is boring or that her body is not good enough.]] [[MS|**Moreover**, online bullying is common on these platforms,]] [[EX|and hurtful comments can follow a teenager home, **so** there is no safe place to escape.]]
+[[TS|**The second reason is that** social media takes time away from more important activities.]] [[MS|Many teenagers spend hours watching short videos instead of studying, sleeping or doing sport.]] [[EX|**As a result**, their grades may fall and they often feel tired at school.]] [[MS|**In addition to** this, constant notifications make it difficult to concentrate]] [[EX|**because** the brain gets used to quick rewards.]]
+[[TS|**The final reason why** social media is harmful **is that** it spreads misleading information very quickly.]] [[MS|Young people are not always able to tell the difference between reliable news and disinformation.]] [[EX|**For instance**, false health advice shared by a popular influencer can reach millions of teenagers in just a few hours.]]
+[[CS|**In conclusion**, **although** social media has some benefits, it causes more problems than it solves for teenagers.]] [[SM|It harms their mental health, wastes their time and exposes them to false information.]] [[FC|**Therefore**, parents and schools should teach young people how to use these platforms in a limited and responsible way.]]`},
+{t:'Artificial intelligence tools should be used in schools. Do you agree or disagree?',m:'Method 2 (funnel)',e:`[[HK|Technology has changed almost every part of modern life. In education, students now use computers and online platforms every day. Recently, artificial intelligence tools, **such as** chatbots and writing assistants, have entered classrooms as well.]] [[TH|There are numerous benefits of using AI tools in schools for both students and teachers.]]
+[[TS|**Firstly**, AI tools can give every student personal support.]] [[MS|In a crowded classroom, a teacher cannot answer every question immediately.]] [[EX|An AI assistant, **however**, can explain a difficult maths problem step by step **so that** each student can learn at his or her own speed.]] [[MS|**Moreover**, shy students who are afraid of asking questions in front of the class can practise without feeling embarrassed.]]
+[[TS|**Secondly**, AI saves teachers a great deal of time.]] [[MS|Teachers spend many hours checking homework and preparing materials.]] [[EX|**For example**, an AI system can check simple grammar exercises in seconds, **so** teachers can focus on planning creative lessons.]] [[MS|**Furthermore**, AI can help teachers notice students who are falling behind before it is too late.]]
+[[TS|**Another benefit is** preparing students for their future careers.]] [[MS|Most jobs will require strong digital skills in the coming years.]] [[EX|Students who learn how to use AI responsibly at school will feel more confident **when** they start working.]] [[MS|**In addition**, using AI carefully teaches students to question information instead of accepting everything they read.]] [[EX|**For instance**, a student can compare a chatbot's answer with a textbook and find its mistakes.]]
+[[CS|**To sum up**, AI tools are highly beneficial for schools **despite** some risks.]] [[SM|They provide personal support, save teachers' time and prepare students for working life.]] [[FC|As these tools continue to improve, it is likely that they will become a normal part of every classroom.]]`}],
+
+prompts:[
+'Professional footballers do not deserve their very high salaries. Do you agree or disagree?',
+'Esports should be accepted as a real sport. Do you agree or disagree?',
+'Governments should control what people share on social media. Do you agree or disagree?',
+'Internet censorship does more harm than good. Do you agree or disagree?',
+'Artificial intelligence will create more jobs than it destroys. Do you agree or disagree?',
+'Students should be allowed to use AI tools for their homework. Do you agree or disagree?',
+'Governments should not monitor citizens\' online activity, even for security reasons. Do you agree or disagree?',
+'Money is the most important factor for a happy life. Do you agree or disagree?',
+'Physical education classes should be compulsory in high schools. Do you agree or disagree?',
+'Online learning is more effective than face-to-face learning. Do you agree or disagree?',
+'Social media does more harm than good to teenagers. Do you agree or disagree?',
+'Being a passionate supporter of a football team brings more drawbacks than benefits. Do you agree or disagree?',
+'Professional athletes should play for teams abroad. Is this a good or bad idea?',
+'Editing human genes to improve abilities should be banned. Do you agree or disagree?',
+'Technology is making people\'s memory worse. Do you agree or disagree?',
+'Schools should teach students how to deal with stress and anxiety. Do you agree or disagree?',
+'University education should be free for everyone. Do you agree or disagree?',
+'Working from home is better than working in an office. Do you agree or disagree?',
+'Governments are investing too much money in football clubs. This should be reduced. Do you agree or disagree?',
+'Machines will never be truly conscious. Do you agree or disagree?']
+};
+
+/* ---------- WRITING UI ---------- */
+const PTN={HK:'Introductory sentence',OV:'Opposing view',TH:'Thesis statement',TS:'Topic sentence',MS:'Minor support',EX:'Example / explanation',CS:'Signal + restated thesis',SM:'Summary',FC:'Final comment'};
+const annW=s=>s.replace(/\[\[([A-Z]{2})\|(.+?)\]\]/g,(m,k,t)=>`<span class="pt ${k}" title="${PTN[k]||''}">${t}</span>`).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const wcW=t=>{t=String(t).replace(/\[\[[A-Z]{2}\||\]\]|\*\*|<[^>]+>/g,' ').trim();return t?t.split(/\s+/).length:0};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const escW=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const legendW=keys=>`<p class="legendw">${keys.map(k=>`<span class="pt ${k}">${PTN[k]}</span>`).join(' ')}</p>`;
+let WQ={};
+
+function wHead(sec){return `<div class="crumb"><button id="wcrumb">${t('crumb')}</button> / Writing</div>
+<div class="whero"><div><div class="eyebrow">B2 Writing · Opinion essay</div><h1>How to write a full-mark opinion essay</h1><p class="lead">Structure, thesis statements, topic sentences, linkers and conclusions, with original examples, interactive exercises, a timed practice room and AI feedback.</p></div></div>
+<nav class="wtabs" aria-label="Writing sections">${WR.sections.map(([k,l],i)=>`<a href="#writing-${k}" class="${k===sec?'on':''}"><small>${i+1}</small>${l}</a>`).join('')}</nav>`}
+
+function wNext(sec){const i=WR.sections.findIndex(s=>s[0]===sec),n=WR.sections[i+1];return n?`<div class="wnext"><a class="btn pri" href="#writing-${n[0]}">Next: ${n[1]} →</a></div>`:''}
+
+function mcqBlock(id,title,qs,hint){WQ[id]={qs,ans:{}};
+return `<div class="wact" id="${id}"><h3>${title}</h3>${hint?`<p class="muted">${hint}</p>`:''}${qs.map((q,i)=>{const order=shuf(q[1].map((o,j)=>j));return `<div class="wq" data-i="${i}"><p class="wstem">${i+1}. ${escW(q[0]).replace('___','<u></u>')}</p><div class="wopts">${order.map(j=>`<button class="wopt" data-j="${j}">${escW(q[1][j])}</button>`).join('')}</div><div class="wwhy"></div></div>`}).join('')}<p class="wsc"></p></div>`}
+function thesisBlock(){const qs=shuf(WR.thesisQ);WQ.th={qs,ans:{}};
+return `<div class="wact" id="th"><h3>Exercise: good thesis or not?</h3><p class="muted">Decide if each sentence is a good thesis statement.</p>${qs.map((q,i)=>`<div class="wq" data-i="${i}"><p class="wstem">${i+1}. ${escW(q[0])}</p><div class="wopts"><button class="wopt" data-v="1">✓ Good thesis</button><button class="wopt" data-v="0">✗ Not a good thesis</button></div><div class="wwhy"></div></div>`).join('')}<p class="wsc"></p></div>`}
+function orderBlock(id,title,items,labels){WQ[id]={items,labels};
+return `<div class="wact word" id="${id}"><h3>Exercise: put in order</h3><p class="muted">${title} Tap the sentences in the correct order. Tap a placed sentence to remove it.</p>
+<ol class="oslots" data-slots>${items.map((_,i)=>`<li data-k="${i}"><span class="ol">${labels?labels[i]:i+1}</span><span class="ov"></span></li>`).join('')}</ol>
+<div class="opool">${shuf(items.map((s,i)=>[s,i])).map(([s,i])=>`<button class="osent" data-i="${i}">${escW(s)}</button>`).join('')}</div>
+<div class="row"><button class="btn sm" data-ocheck>Check</button><button class="btn sm" data-oreset>Reset</button><span class="omsg"></span></div></div>`}
+function endBlock(){const qs=shuf(WR.endQ);WQ.en={qs,ans:{}};const types=['Prediction','Suggestion','Personal comment'];
+return `<div class="wact" id="en"><h3>Exercise: what kind of final comment?</h3>${qs.map((q,i)=>`<div class="wq" data-i="${i}"><p class="wstem">${i+1}. <i>${escW(q[0])}</i></p><div class="wopts">${types.map(ty=>`<button class="wopt" data-t="${ty}">${ty}</button>`).join('')}</div><div class="wwhy"></div></div>`).join('')}<p class="wsc"></p></div>`}
+
+function wSection(sec){
+if(sec==='plan')return WR.plan;
+if(sec==='intro')return annW(WR.intro).replace(/<div class="model sm">/g,`${legendW(['HK','OV','TH'])}<div class="model sm">`)+orderBlock('fu',WR.funnel.t,WR.funnel.s);
+if(sec==='thesis')return WR.thesis+thesisBlock()+mcqBlock('wf','Exercise: choose the correct form',WR.formQ);
+if(sec==='body')return annW(WR.body)+orderBlock('bo',WR.bodyOrder.t,WR.bodyOrder.s.map(x=>x[1]),WR.bodyOrder.s.map(x=>x[0]));
+if(sec==='conc')return annW(WR.conc).replace('<div class="model sm">',`${legendW(['CS','SM'])}<div class="model sm">`)+endBlock();
+if(sec==='link')return `<p class="lead2">Linkers (transition signals) guide the reader from one idea to the next. The most common mistake is the <b>form after the linker</b>: some take a <b>sentence</b>, others a <b>noun / V-ing</b>.</p>${WR.link.map(g=>`<h3>${g.h}</h3><div class="tscroll"><table class="lk"><tr><th>Linker</th><th>Followed by</th><th>Example</th></tr>${g.rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><i>${r[2]}</i></td></tr>`).join('')}</table></div><p class="note">${g.tip}</p>`).join('')}${mcqBlock('lq','Exercise: choose the correct linker',shuf(WR.linkQ).slice(0,12),'12 random questions each time. Read the explanation after every answer.')}<div class="row"><button class="btn" data-newlq>New questions</button></div>`;
+if(sec==='models')return `<p class="lead2">Two original model essays. Each part is coloured so you can see the structure. Linkers are in <b>bold</b>. Turn colours off to read the essay normally.</p><div class="row"><button class="btn sm" id="tglc">Hide colours</button></div>${legendW(['HK','OV','TH','TS','MS','EX','CS','SM','FC'])}
+${WR.models.map((m,i)=>`<div class="essay" data-e="${i}"><div class="emeta"><span class="pill2">${m.m}</span><span class="muted">${wcW(m.e)} words</span></div><h3>${escW(m.t)}</h3>${m.e.split('\n').map(p=>`<p>${annW(p)}</p>`).join('')}</div>`).join('')}`;
+if(sec==='practice')return practiceHTML();
+return ''}
+
+/* ---------- practice room ---------- */
+let WP=st.get('wr_cur',null);
+function practiceHTML(){const att=st.get('wr_att',[]);
+return `<p class="lead2">Write a full essay under exam conditions. Plan first, then write. When you finish, use the quick check and get detailed feedback from Gemini.</p>
+<div class="wbox"><div class="frow2"><label>Topic<select id="wps"><option value="">Random topic</option>${WR.prompts.map((p,i)=>`<option value="${i}">${escW(p.length>80?p.slice(0,78)+'…':p)}</option>`).join('')}</select></label>
+<label>Time<select id="wpt"><option>40</option><option selected>50</option><option>60</option></select></label>
+<label>Target words<select id="wpw"><option value="250-350">250–350</option><option value="300-400" selected>300–400</option><option value="350-450">350–450</option></select></label>
+<button class="btn pri" id="wpstart">Start</button></div></div>
+<div id="wpbox"></div>
+<h3>Your previous essays</h3>${att.length?`<div class="tscroll"><table class="lk"><tr><th>Date</th><th>Topic</th><th>Words</th><th></th></tr>${att.slice().reverse().map((a,i)=>`<tr><td style="white-space:nowrap">${escW(a.d)}</td><td>${escW(a.q)}</td><td>${a.w}</td><td><button class="btn sm" data-wopen="${att.length-1-i}">Open</button></td></tr>`).join('')}</table></div>`:'<p class="muted">No essays yet.</p>'}`}
+function wpRender(){const box=$('#wpbox');if(!box)return;if(!WP){box.innerHTML='';return}
+box.innerHTML=`<div class="wbox"><div class="wph"><b>Topic</b><span class="wtimer" id="wtm">--:--</span></div><p class="wprompt">${escW(WP.q)}</p>
+<details class="wplan" ${WP.text?'':'open'}><summary>1. Outline (5–8 minutes)</summary>
+<label>Thesis statement<input data-o="th" value="${escW(WP.o.th||'')}" placeholder="There are several reasons why …"></label>
+${[1,2,3].map(n=>`<label>Topic sentence ${n}${n===3?' (optional)':''}<input data-o="t${n}" value="${escW(WP.o['t'+n]||'')}" placeholder="${['First of all, …','The second reason is that …','The final reason why … is that …'][n-1]}"></label><label class="sub">Supports / example<input data-o="s${n}" value="${escW(WP.o['s'+n]||'')}" placeholder="For example, …"></label>`).join('')}
+</details>
+<p class="muted" style="margin:10px 0 4px">2. Write your essay. Leave an empty line between paragraphs.</p>
+<textarea id="wta" placeholder="Introduction…">${escW(WP.text||'')}</textarea>
+<div class="wcount"><span id="wwc">0 words</span><span>Target: ${WP.wt.replace('-','–')}</span></div>
+<div class="row"><button class="btn pri" id="wgem">Finish & get Gemini feedback</button><button class="btn" id="wchk">Quick check</button><button class="btn" id="wsave">Save & finish</button></div>
+<p class="muted" style="font-size:13.5px">If the text does not appear in Gemini automatically, tap and hold the input box and choose <b>Paste</b>.</p>
+<ul class="wfb" id="wfb"></ul></div>`;
+const ta=$('#wta');const up=()=>{$('#wwc').textContent=wcW(ta.value)+' words';WP.text=ta.value;st.set('wr_cur',WP)};ta.addEventListener('input',up);up();
+box.querySelectorAll('[data-o]').forEach(i=>i.addEventListener('input',()=>{WP.o[i.dataset.o]=i.value;st.set('wr_cur',WP)}));
+wTick();
+$('#wchk').addEventListener('click',()=>{$('#wfb').innerHTML=wCheck(ta.value,WP.wt)});
+const save=()=>{const a=st.get('wr_att',[]);const d=new Date();a.push({d:d.toLocaleDateString()+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),q:WP.q,w:wcW(ta.value),text:ta.value,o:WP.o});st.set('wr_att',a.slice(-30))};
+$('#wgem').addEventListener('click',()=>{if(wcW(ta.value)<60){$('#wfb').innerHTML='<li class="w">Write at least 60 words first.</li>';return}save();wGemini(WP.q,ta.value,WP.o,WP.wt);WP=null;st.set('wr_cur',null)});
+$('#wsave').addEventListener('click',()=>{if(!ta.value.trim())return;save();WP=null;st.set('wr_cur',null);renderWriting()})}
+let wTI=null;function wTick(){clearInterval(wTI);const f=()=>{const e=$('#wtm');if(!e||!WP){clearInterval(wTI);return}const ms=WP.end-Date.now(),m=Math.max(0,ms);e.textContent=ms<=0?'Time is up':String(Math.floor(m/60000)).padStart(2,'0')+':'+String(Math.floor(m%60000/1000)).padStart(2,'0');e.classList.toggle('low',ms<5*60000)};f();wTI=setInterval(f,1000)}
+
+const LK={ex:['for example','for instance','such as','like','especially','particularly'],ad:['moreover','furthermore','in addition','also','as well as','besides'],pu:['in order to','in order not to','so that','so as to'],re:['because','since','as a result','therefore','consequently','due to','because of'],co:['however','nevertheless','although','even though','despite','in spite of','whereas','while']};
+const LKN={ex:'examples',ad:'addition',pu:'purpose',re:'reason/result',co:'contrast'};
+function wCheck(t,wt){const out=[];const n=wcW(t);const [lo,hi]=wt.split('-').map(Number);
+out.push([n>=lo&&n<=hi+30?'g':'w',`${n} words (target ${lo}–${hi}).`]);
+const P=t.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+out.push([P.length>=4?'g':'w',P.length>=4?`${P.length} paragraphs: introduction, ${P.length-2} body paragraph(s), conclusion.`:`Only ${P.length} paragraph(s). An opinion essay needs 4–5: introduction, 2–3 body paragraphs, conclusion. Leave an empty line between paragraphs.`]);
+if(P.length){const sents=P[0].split(/(?<=[.!?])\s+/);const last=sents[sents.length-1]||'';
+if(/\?\s*$/.test(last))out.push(['w','The last sentence of your introduction is a question. The thesis must be a statement.']);
+else if(/\b(benefit|advantag|drawback|disadvantag|reason|should|effect|impact|influenc|agree|harm|better|more|must|necessary)/i.test(last))out.push(['g','Your introduction ends with a clear thesis statement.']);
+else out.push(['w','The last sentence of the introduction should be your thesis (e.g. "There are several reasons why …").']);
+if(/\b(this essay is about|i will write about|in this essay i will)\b/i.test(P[0]))out.push(['w','Do not just announce the topic ("This essay is about …"). State your position.']);}
+if(P.length>=4){P.slice(1,-1).forEach((p,i)=>{const st0=p.slice(0,60).toLowerCase();if(!/^(first|firstly|first of all|second|secondly|third|thirdly|next|another|finally|the first|the second|the third|the final|the next|one reason|one benefit|lastly)/.test(st0))out.push(['w',`Body paragraph ${i+1} does not start with a clear topic sentence signal (First of all / The second reason is that / The final reason why … is that …).`])});
+const c=P[P.length-1].toLowerCase();if(!/^(in conclusion|to conclude|to summarize|to summarise|to sum up|all things considered|in brief|all in all|in short|in summary)/.test(c))out.push(['w','Start the conclusion with a signal word: In conclusion, / To sum up, / All things considered, …']);else out.push(['g','Your conclusion starts with a signal word.'])}
+const used=Object.entries(LK).map(([k,ws])=>[k,ws.filter(w=>new RegExp('\\b'+w+'\\b','i').test(t))]);
+const have=used.filter(([k,w])=>w.length);out.push([have.length>=4?'g':'w',`Linker types used: ${have.length}/5. `+used.map(([k,w])=>`${LKN[k]}: ${w.length?w.join(', '):'—'}`).join(' · ')]);
+[[/\b(despite|in spite of)\s+(it|they|he|she|we|i|you|there|this|people|students)\s+(is|are|was|were|has|have|can|will)\b/i,'"despite / in spite of" + sentence is wrong. Use "although + sentence" or "despite + noun / V-ing".'],
+[/\bbecause of\s+(it|they|he|she|we|i|you|people|students)\s+(is|are|was|were|has|have|can|don't|do)\b/i,'"because of" + sentence is wrong. Use "because + sentence" or "because of + noun".'],
+[/\bdue to\s+(it|they|he|she|we|i|you|people)\s+(is|are|was|were|has|have|can)\b/i,'"due to" + sentence is wrong. Use "because + sentence".'],
+[/\bin addition to\s+(it|they|he|she|we|i|you|people)\s+(is|are|was|were|has|have|can)\b/i,'"in addition to" needs a noun or V-ing (In addition to saving time, …).'],
+[/\bfor (buy|go|see|learn|study|meet|get|make|improve|reduce)\b/i,'Purpose: "to / in order to + verb", not "for + verb".'],
+[/\bthere (is|are) (many|several|some|numerous) (benefit|advantage|reason|drawback|effect)\b/i,'Plural after many/several: benefits, advantages, reasons …'],
+[/\b(is|are) (very |highly )?(benefit|advantage)\b/i,'After "is/are" use the adjective: beneficial / advantageous.'],
+[/\b(can't|don't|doesn't|isn't|aren't|won't|it's|i'm|they're|wasn't|didn't)\b/i,'Avoid contractions in an essay (do not, cannot, it is).']].forEach(([r,m])=>{if(r.test(t))out.push(['w',m])});
+const ithink=(t.match(/\bi think\b/gi)||[]).length;if(ithink>2)out.push(['w',`"I think" appears ${ithink} times. Vary it: In my opinion, / I believe that / It is clear that …`]);
+return out.map(([k,m])=>`<li class="${k}">${k==='g'?'✓ ':'• '}${m}</li>`).join('')+'<li class="muted">The quick check only finds common problems. Use Gemini for full feedback.</li>'}
+
+function wGemini(q,text,o,wt){const L={tr:'Turkish',en:'English',ar:'Arabic'}[lang]||'English';
+const outline=o&&Object.values(o).some(Boolean)?`\nSTUDENT'S OUTLINE: Thesis: ${o.th||'-'} | TS1: ${o.t1||'-'} (${o.s1||'-'}) | TS2: ${o.t2||'-'} (${o.s2||'-'}) | TS3: ${o.t3||'-'} (${o.s3||'-'})`:'';
+const prompt=`You are an experienced English teacher who marks B2-level opinion essays in a university preparatory school. Evaluate my student's essay strictly but encouragingly. Write ALL explanations in ${L}; keep English examples in English.
+
+EXAM QUESTION: ${q}
+TARGET LENGTH: ${wt} words. ACTUAL LENGTH: ${wcW(text)} words.${outline}
+
+THE COURSE TEACHES THIS STRUCTURE:
+- Introduction: introductory sentence(s) (hook/fact) + optional opposing view (Some people argue that… It is true that…) + thesis statement as the LAST sentence (signalled with However/Nevertheless if an opposing view is used). A thesis is one sentence, a clear arguable position, not a question, not too broad, not just announcing the topic.
+- 2–3 body paragraphs: each starts with a topic sentence (Firstly… / The second reason is (that)… / The final reason why … is that…), followed by minor supports with details and examples (5W1H).
+- Conclusion: signal word (In conclusion, To sum up…) + paraphrased thesis, summary of main ideas, final comment (prediction / suggestion / personal comment).
+- Linkers: examples (for example, such as, especially), addition (moreover, in addition to + V-ing), purpose (to, in order to, so that), reason/result (because, due to + noun, therefore, as a result), contrast (however, although + sentence, despite + noun/V-ing, whereas). Check the form after each linker.
+
+ESSAY:
+---
+${text}
+---
+
+Answer with these headings:
+1. Overall score out of 20 and out of 100, with a 2–3 sentence comment.
+2. Four criteria, each out of 5 with a one-sentence reason: Task achievement (clear position, relevant reasons), Organization (introduction–thesis–topic sentences–conclusion, paragraphing, linkers), Vocabulary (range, B2 words, word forms such as benefit/beneficial), Grammar (range and accuracy).
+3. Structure check: quote the student's thesis statement and each topic sentence, say if each one is effective, and rewrite the weak ones.
+4. Error table: Mistake | Correction | Explanation (grammar, vocabulary, word form, linker form, punctuation, capitals).
+5. Improved version: keep the student's ideas and B2 level; mark changes in bold.
+6. Three concrete steps to reach full marks next time.
+7. Finally, under the heading "FOR MY ERROR NOTEBOOK", list the 3 most important mistakes as single lines in the form "mistake → correction".`;
+try{const c=navigator.clipboard&&navigator.clipboard.writeText(prompt);if(c&&c.catch)c.catch(()=>{})}catch(e){}
+const url='https://gemini.google.com/guided-learning?query='+encodeURIComponent(prompt);const w=window.open(url,'_blank');if(!w)location.href=url}
+
+/* ---------- render + bind ---------- */
+function renderWriting(){const sec=(location.hash.match(/^#writing-(\w+)/)||[])[1]||'plan';WQ={};
+$('#wrbody').innerHTML=wHead(sec)+`<section class="wsec">${wSection(sec)}${sec!=='practice'?wNext(sec):''}</section>`;
+$('#wcrumb').addEventListener('click',()=>{location.hash=''});
+bindW(sec)}
+function bindW(sec){
+document.querySelectorAll('.wact').forEach(el=>{const A=WQ[el.id];if(!A)return;
+if(el.classList.contains('word')){const slots=[...el.querySelectorAll('[data-slots] li')];let placed=[];
+const draw=()=>{slots.forEach((li,k)=>{li.querySelector('.ov').textContent=placed[k]!=null?A.items[placed[k]]:'';li.classList.toggle('fill',placed[k]!=null);li.classList.remove('ok','no')});el.querySelectorAll('.osent').forEach(b=>b.hidden=placed.includes(+b.dataset.i))};
+el.querySelector('.opool').addEventListener('click',e=>{const b=e.target.closest('.osent');if(!b||placed.length>=slots.length)return;placed.push(+b.dataset.i);draw();el.querySelector('.omsg').textContent=''});
+el.querySelector('[data-slots]').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const k=+li.dataset.k;if(placed[k]==null)return;placed.splice(k,1);draw()});
+el.querySelector('[data-oreset]').addEventListener('click',()=>{placed=[];draw();el.querySelector('.omsg').textContent=''});
+el.querySelector('[data-ocheck]').addEventListener('click',()=>{if(placed.length<slots.length){el.querySelector('.omsg').textContent='Place all the sentences first.';return}let ok=0;slots.forEach((li,k)=>{const r=placed[k]===k;li.classList.add(r?'ok':'no');if(r)ok++});el.querySelector('.omsg').innerHTML=ok===slots.length?'<b class="okc">Perfect order!</b>':`${ok}/${slots.length} in the right place.`});
+return}
+el.addEventListener('click',e=>{const b=e.target.closest('.wopt');if(!b)return;const q=b.closest('.wq'),i=+q.dataset.i;if(i in A.ans)return;const item=A.qs[i];let right,why;
+if(el.id==='th'){right=(b.dataset.v==='1')===item[1];why=item[2];q.querySelectorAll('.wopt').forEach(x=>{if((x.dataset.v==='1')===item[1])x.classList.add('okk');else if(x===b)x.classList.add('bad')})}
+else if(el.id==='en'){right=b.dataset.t===item[1];why=`This ending is a <b>${item[1].toLowerCase()}</b>.`;q.querySelectorAll('.wopt').forEach(x=>{if(x.dataset.t===item[1])x.classList.add('okk');else if(x===b)x.classList.add('bad')})}
+else{const j=+b.dataset.j;right=j===item[2];why=item[3];q.querySelectorAll('.wopt').forEach(x=>{if(+x.dataset.j===item[2])x.classList.add('okk');else if(x===b)x.classList.add('bad')})}
+A.ans[i]=right;q.querySelector('.wwhy').innerHTML=`<b>${right?'Correct.':'Not quite.'}</b> ${why}`;
+const n=Object.keys(A.ans).length,c=Object.values(A.ans).filter(Boolean).length;el.querySelector('.wsc').textContent=`${c}/${n} correct`+(n===A.qs.length?(c===n?' · Excellent!':c>=n*.7?' · Well done!':' · Read the rules above once more.'):'')})});
+const nl=document.querySelector('[data-newlq]');if(nl)nl.addEventListener('click',()=>{renderWriting();document.getElementById('lq').scrollIntoView({block:'start'})});
+const tg=$('#tglc');if(tg)tg.addEventListener('click',()=>{const off=document.querySelector('.wsec').classList.toggle('plain');tg.textContent=off?'Show colours':'Hide colours'});
+if(sec==='practice'){
+$('#wpstart').addEventListener('click',()=>{const v=$('#wps').value;const q=v===''?WR.prompts[Math.floor(Math.random()*WR.prompts.length)]:WR.prompts[+v];WP={q,end:Date.now()+(+$('#wpt').value)*60000,wt:$('#wpw').value,o:{},text:''};st.set('wr_cur',WP);wpRender();$('#wpbox').scrollIntoView({block:'start'})});
+document.querySelectorAll('[data-wopen]').forEach(b=>b.addEventListener('click',()=>{const a=st.get('wr_att',[])[+b.dataset.wopen];if(!a)return;
+$('#wpbox').innerHTML=`<div class="wbox"><p class="wprompt">${escW(a.q)}</p><div class="essay">${a.text.split(/\n\s*\n/).map(p=>`<p>${escW(p)}</p>`).join('')}</div><p class="muted">${a.w} words</p><div class="row"><button class="btn pri" id="wreg">Get Gemini feedback</button><button class="btn" id="wrechk">Quick check</button></div><ul class="wfb" id="wfb2"></ul></div>`;
+$('#wreg').addEventListener('click',()=>wGemini(a.q,a.text,a.o,'300-400'));$('#wrechk').addEventListener('click',()=>{$('#wfb2').innerHTML=wCheck(a.text,'300-400')});$('#wpbox').scrollIntoView({block:'start'})}));
+wpRender()}}
+
 /* ---------- language, routing, boot ---------- */
 function renderAll(){
 document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
 $('#tagline').textContent=t('tagline');$('#foot').textContent=t('foot');$('#foot2').textContent=t('foot2');
-$('#home').hidden=!!P;$('#packv').hidden=!P;
-document.title=P?`${P.name[lang]} · B2 Prep`:'B2 Prep';
+const W=/^#writing/.test(location.hash);
+$('#home').hidden=!!P||W;$('#packv').hidden=!P||W;$('#wrv').hidden=!W;
+document.title=W?'Writing · B2 Prep':P?`${P.name[lang]} · B2 Prep`:'B2 Prep';
+if(W){renderWriting();return}
 if(!P){renderHome();return}
 renderPackHead();renderCF();renderCard();renderList();renderTF();renderQ();renderExam();renderMist();$('#p-gram').innerHTML=P.GRAM?P.GRAM[lang]:''}
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;st.set('pp_lang',lang);renderAll()});
