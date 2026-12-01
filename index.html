@@ -639,6 +639,14 @@ ADJ_THAT_OK:["Duygu/kesinlik sıfatlarından (sure, glad, afraid, surprised…) 
 FEEL_THAT_OK:["Duygu fiillerinden (hope, feel, fear, wish) sonra bir fikir that ile verilir.","After feeling verbs (hope, feel, fear, wish), the idea comes in a that-clause.","بعد أفعال الشعور (hope, feel, fear, wish) تأتي الفكرة في that-clause."],
 TO_CLAUSE:["to'dan sonra fiilin yalın hali gelir; özneli tam cümle (the weather will…) gelmez.","to is followed by a base verb, not a full clause with a subject.","يأتي بعد to فعل مجرد، لا جملة كاملة بفاعل."],
 INF_FORM:["Infinitive noun clause'da soru kelimesinden sonra to + fiilin yalın hali gelir: how to use.","In an infinitive noun clause the question word is followed by to + base verb: how to use.","في جملة المصدر تأتي بعد أداة السؤال to + الفعل المجرد: how to use."],
+SUBJ_Q_OK:["Soru kelimesi (who/what) zaten özne ise sıra değişmez: what happened, who called.","When who/what is itself the subject, the order stays the same: what happened, who called.","عندما تكون who/what هي الفاعل لا يتغيّر الترتيب: what happened, who called."],
+EVER_OK:["whatever / whoever = 'her ne / her kim'. Noun clause başlatır: whatever you want = ne istersen.","whatever / whoever = 'any thing / any person that'. It starts a noun clause: whatever you want.","whatever / whoever = 'أيّ شيء / أيّ شخص'. تبدأ جملة اسم: whatever you want."],
+SUBJUNC_OK:["suggest / insist / essential that + fiilin yalın hali (he rest, she be). Özne he/she olsa da -s almaz.","suggest / insist / essential that + base verb (he rest, she be), with no -s even after he/she.","suggest / insist / essential that + فعل مجرد (he rest)، بلا ‎-s حتى مع he/she."],
+SUBJUNC:["Bu resmi kalıpta (suggest/insist/essential that) fiil yalın hal olmalı: rest, be, go.","In this formal pattern (suggest/insist/essential that) the verb must be in the base form: rest, be, go.","في هذا البناء الرسمي يجب أن يكون الفعل مجردًا: rest, be, go."],
+TELL_OK:["tell'den sonra bir kişi gelir: told me that…","tell needs a person after it: told me that…","يحتاج tell إلى شخص بعده: told me that…"],
+SAY_TELL:["say'den sonra kişi gelmez (said me yanlış). Kişi varsa tell kullan: told me.","say is not followed by a person (said me is wrong). With a person, use tell: told me.","لا يأتي شخص بعد say (said me خطأ). مع الشخص استخدم tell: told me."],
+TENSE_OK:["Ana cümle geçmiş zamanda (asked/said) olduğu için noun clause'un zamanı bir adım geri kayar: do → did/lived, will → would.","The main verb is past (asked/said), so the noun clause moves one tense back: live → lived, will → would.","الفعل الرئيسي ماضٍ، لذا يرجع زمن جملة الاسم خطوة: live → lived, will → would."],
+TENSE:["Ana fiil geçmiş zamanda; noun clause'un zamanı da geriye kaymalı ve soru düzeni kullanılmamalı.","The main verb is past; the noun clause should move back a tense and must not use question order.","الفعل الرئيسي ماضٍ؛ يجب أن يرجع الزمن ولا يُستخدم ترتيب السؤال."],
 REPORT_OK:["Evet/hayır sorusu aktarılırken: if/whether + özne + fiil, zaman geçmişe kayar (is → was).","Reporting a yes/no question: if/whether + subject + verb, tense moves back (is → was).","عند نقل سؤال نعم/لا: if/whether + فاعل + فعل، مع نقل الزمن (is → was)."]
 });
 
@@ -674,81 +682,586 @@ const G2=[
 ["I'm sure ___ you will pass the test.",[["that","ADJ_THAT_OK"],["what","WHAT_COMPLETE"],["whether","IF_NOTFACT"],["to","TO_CLAUSE"]]],
 ["I hope ___ the weather will be nice tomorrow.",[["that","FEEL_THAT_OK"],["what","WHAT_COMPLETE"],["whether","IF_NOTFACT"],["to","TO_CLAUSE"]]],
 ["Could you show me how ___ this machine?",[["to use","INF_FORM"],["using","INF_FORM"],["use","INF_FORM"],["to using","INF_FORM"]]],
+["Nobody knows ___ to the old ship.",[["what happened","SUBJ_Q_OK"],["what did happen","NODO"],["that happened","THAT_INCOMPLETE"],["what was it happened","WO"]]],
+["You can choose ___ you like from the menu.",[["whatever","EVER_OK"],["that","THAT_INCOMPLETE"],["whether","WHETHER_MEANING"],["if","THAT_YN"]]],
+["The doctor suggested that he ___ for a few days.",[["rest","SUBJUNC_OK"],["rests","SUBJUNC"],["is resting","SUBJUNC"],["rested","SUBJUNC"]]],
+["She ___ me that the meeting had been cancelled.",[["told","TELL_OK"],["said","SAY_TELL"],["explained","SAY_TELL"],["mentioned","SAY_TELL"]]],
+["\"Where do you live?\" → He asked me where ___.",[["I lived","TENSE_OK"],["did I live","NODO"],["do I live","TENSE"],["I do live","NODO"]]],
 ["I didn't know ___ to go after the exam, so I went home.",[["where","INF_OK"],["that","INF_THAT"],["if","INF_IF"],["what","MEANING_WH"]]]
 ];
 
 const GRAM2={
-tr:`<h3>Noun clause nedir?</h3><p>Noun clause, cümlede <b>bir ismin yerini tutan yan cümledir</b>. Kendi öznesi ve fiili vardır ama tek başına tam cümle değildir. Ana cümlede <b>özne, nesne ya da tamamlayıcı</b> olur. Dört şekilde kurulur:</p>
-<table><tr><th>#</th><th>Kurulum</th><th>Örnek</th></tr>
-<tr><td>1</td><td>${E('<b>that</b> + cümle')}</td><td>${E('I think <b>that</b> she is right.')}</td></tr>
-<tr><td>2</td><td>${E('<b>wh-</b> word + S V O')}</td><td>${E('I don\'t know <b>where he lives</b>.')}</td></tr>
-<tr><td>3</td><td>${E('wh- word + <b>to + V</b>')}</td><td>${E('He knows <b>what to do</b>.')}</td></tr>
-<tr><td>4</td><td>${E('<b>if / whether</b> + S V O')}</td><td>${E('I wonder <b>if</b> she will come.')}</td></tr></table>
-<h3>1. that</h3><p>Bir bilgi, fikir ya da duygu bildirir. Üç yerde çok kullanılır:</p>
-<ul><li><b>Düşünme fiilleri (thinking verbs):</b> ${E('think, believe, know, realise, suppose, guess, understand, agree')}</li></ul>${X('y','I <b>believe that</b> online classes save time.')}
-<ul><li><b>Duygu fiilleri (feeling verbs):</b> ${E('hope, feel, fear, wish')}</li></ul>${X('y','I <b>hope that</b> the weather will be nice.')}
-<ul><li><b>Sıfatlar (adjectives):</b> ${E('sure, glad, happy, afraid, surprised, worried, clear, important')}</li></ul>${X('y','I\'m <b>sure that</b> you will pass.')}${X('y','It is <b>clear that</b> AI will change education.')}
-<p>Nesne olunca that atılabilir: ${E('I think (that) he is right.')} Ama cümle başında özne olunca <b>atılamaz</b>: ${E('<b>That</b> she lied surprised me.')} Edattan sonra ${E('<b>the fact that</b>')} kullanılır: ${E('Despite the fact that he was tired, …')}</p>
-<h3>2. Wh- words: soru kelimesi + düz cümle sırası (S V O)</h3><p>${E('what, where, when, why, how, who, which, how much…')} ile başlayan noun clause bir soru değildir. Bu yüzden <b>soru sırası kullanılmaz</b> ve <b>do / does / did gelmez</b>.</p>
-${X('n','Can you tell me where is the station?')}${X('y','Can you tell me where the station is?')}${X('n','I don\'t know what time does the film start.')}${X('y','I don\'t know what time the film starts.')}
-<p><b>what</b> = "şey ki"; yan cümlede bir öge eksiktir. Cümle tamsa <b>that</b> gelir: ${E('I know <b>what</b> you want.')} ama ${E('I know <b>that</b> you want a new phone.')}</p>
-<h3>3. Infinitive: wh- word + to + V</h3>${X('y','He knows <b>what to do</b>.')}
-<p>Bu kısaltma <b>iki cümlenin öznesi aynı</b> olduğunda yapılır ve <b>can / should / could</b> anlamı taşır:</p>
-${X('y','He knows what <b>to do</b>. = He knows what <b>he should</b> do.')}${X('y','I don\'t know how <b>to use</b> it. = … how <b>I can</b> use it.')}${X('y','She can\'t decide whether <b>to go</b>. = … whether <b>she should</b> go.')}
-<p>Dikkat: ${E('that')} ve ${E('if')} ile bu yapı kurulmaz; ${E('whether to go')} doğru, ${E('if to go')} yanlış.</p>
-<h3>4. if / whether</h3><p>Evet/hayır sorusu noun clause olunca ${E('if')} ya da ${E('whether')} ile başlar, yine düz cümle sırası kullanılır:</p>${X('y','"Is she coming?" → I don\'t know <b>if / whether</b> she is coming.')}
-<p>Çoğu yerde ikisi de olur ama <b>sadece whether</b> kullanılan yerler:</p><ul><li>Cümle başında özne olarak: ${E('<b>Whether</b> he comes or not doesn\'t matter.')}</li><li>Edattan sonra: ${E('We talked about <b>whether</b> we should move.')}</li><li>to + V'den önce: ${E('I can\'t decide <b>whether</b> to go.')}</li></ul>
-<h3>Ek: fiil uyumu</h3><p>Noun clause özne olunca fiil <b>tekil</b> olur: ${E('<b>What they told us</b> was not true.')}</p>
-<h3>Hızlı kontrol listesi</h3><ul><li>Fikir/duygu/sıfat sonrası bilgi → <b>that</b></li><li>Wh- word'den sonra <b>S + V</b>, içeride <b>do/does/did yok</b></li><li>Aynı özne + should/can anlamı → <b>wh- + to + V</b></li><li>Evet/hayır → <b>if/whether</b>; edattan sonra ve cümle başında sadece <b>whether</b></li></ul>`,
-en:`<h3>What is a noun clause?</h3><p>A noun clause is a clause that <b>does the job of a noun</b>. It has its own subject and verb, but it is not a complete sentence on its own. In the main sentence it can be the <b>subject, object or complement</b>. There are four ways to build one:</p>
-<table><tr><th>#</th><th>Pattern</th><th>Example</th></tr>
-<tr><td>1</td><td><b>that</b> + clause</td><td>I think <b>that</b> she is right.</td></tr>
-<tr><td>2</td><td><b>wh-</b> word + S V O</td><td>I don't know <b>where he lives</b>.</td></tr>
-<tr><td>3</td><td>wh- word + <b>to + V</b></td><td>He knows <b>what to do</b>.</td></tr>
-<tr><td>4</td><td><b>if / whether</b> + S V O</td><td>I wonder <b>if</b> she will come.</td></tr></table>
-<h3>1. that</h3><p>Gives a fact, an idea or a feeling. It is common in three places:</p>
-<ul><li><b>Thinking verbs:</b> think, believe, know, realise, suppose, guess, understand, agree</li></ul>${X('y','I <b>believe that</b> online classes save time.')}
-<ul><li><b>Feeling verbs:</b> hope, feel, fear, wish</li></ul>${X('y','I <b>hope that</b> the weather will be nice.')}
-<ul><li><b>Adjectives:</b> sure, glad, happy, afraid, surprised, worried, clear, important</li></ul>${X('y','I\'m <b>sure that</b> you will pass.')}${X('y','It is <b>clear that</b> AI will change education.')}
-<p>As an object, that can be left out: <i>I think (that) he is right.</i> As the subject at the start, it <b>cannot</b>: <i><b>That</b> she lied surprised me.</i> After a preposition use <b>the fact that</b>: <i>Despite the fact that he was tired, …</i></p>
-<h3>2. Wh- words: question word + normal sentence order (S V O)</h3><p>A noun clause starting with what, where, when, why, how, who, which, how much… is not a question. So there is <b>no question order</b> and <b>no do / does / did</b>.</p>
-${X('n','Can you tell me where is the station?')}${X('y','Can you tell me where the station is?')}${X('n','I don\'t know what time does the film start.')}${X('y','I don\'t know what time the film starts.')}
-<p><b>what</b> = "the thing that"; something is missing in the clause. If the clause is complete, use <b>that</b>: <i>I know <b>what</b> you want.</i> but <i>I know <b>that</b> you want a new phone.</i></p>
-<h3>3. Infinitive: wh- word + to + V</h3>${X('y','He knows <b>what to do</b>.')}
-<p>We shorten the clause like this when <b>both subjects are the same</b>, and it means <b>can / should / could</b>:</p>
-${X('y','He knows what <b>to do</b>. = He knows what <b>he should</b> do.')}${X('y','I don\'t know how <b>to use</b> it. = … how <b>I can</b> use it.')}${X('y','She can\'t decide whether <b>to go</b>. = … whether <b>she should</b> go.')}
-<p>Note: this pattern does not work with <i>that</i> or <i>if</i>: <i>whether to go</i> is correct, <i>if to go</i> is wrong.</p>
-<h3>4. if / whether</h3><p>A yes/no question becomes a noun clause with <i>if</i> or <i>whether</i>, again in normal sentence order:</p>${X('y','"Is she coming?" → I don\'t know <b>if / whether</b> she is coming.')}
-<p>Usually both are possible, but use <b>only whether</b>:</p><ul><li>as the subject at the start: <i><b>Whether</b> he comes or not doesn't matter.</i></li><li>after a preposition: <i>We talked about <b>whether</b> we should move.</i></li><li>before to + V: <i>I can't decide <b>whether</b> to go.</i></li></ul>
-<h3>Extra: verb agreement</h3><p>A noun clause used as the subject takes a <b>singular</b> verb: <i><b>What they told us</b> was not true.</i></p>
-<h3>Quick checklist</h3><ul><li>Fact after a thinking/feeling verb or adjective → <b>that</b></li><li>After a wh- word: <b>S + V</b>, <b>no do/does/did</b></li><li>Same subject + should/can meaning → <b>wh- + to + V</b></li><li>Yes/no → <b>if/whether</b>; after a preposition or at the start, only <b>whether</b></li></ul>`,
-ar:`<h3>ما هي جملة الاسم (noun clause)؟</h3><p>جملة الاسم هي جملة <b>تقوم بوظيفة الاسم</b>. لها فاعل وفعل، لكنها ليست جملة كاملة وحدها. تكون في الجملة الرئيسية <b>فاعلًا أو مفعولًا أو مكمِّلًا</b>. تُبنى بأربع طرق:</p>
-<table><tr><th>#</th><th>البناء</th><th>مثال</th></tr>
-<tr><td>1</td><td>${E('<b>that</b> + clause')}</td><td>${E('I think <b>that</b> she is right.')}</td></tr>
-<tr><td>2</td><td>${E('<b>wh-</b> word + S V O')}</td><td>${E('I don\'t know <b>where he lives</b>.')}</td></tr>
-<tr><td>3</td><td>${E('wh- word + <b>to + V</b>')}</td><td>${E('He knows <b>what to do</b>.')}</td></tr>
-<tr><td>4</td><td>${E('<b>if / whether</b> + S V O')}</td><td>${E('I wonder <b>if</b> she will come.')}</td></tr></table>
-<h3>1. that</h3><p>تقدّم حقيقة أو فكرة أو شعورًا، وتكثر في ثلاثة مواضع:</p>
-<ul><li><b>أفعال التفكير:</b> ${E('think, believe, know, realise, suppose, guess, understand, agree')}</li></ul>${X('y','I <b>believe that</b> online classes save time.')}
-<ul><li><b>أفعال الشعور:</b> ${E('hope, feel, fear, wish')}</li></ul>${X('y','I <b>hope that</b> the weather will be nice.')}
-<ul><li><b>الصفات:</b> ${E('sure, glad, happy, afraid, surprised, worried, clear, important')}</li></ul>${X('y','I\'m <b>sure that</b> you will pass.')}${X('y','It is <b>clear that</b> AI will change education.')}
-<p>في موقع المفعول يمكن حذف that: ${E('I think (that) he is right.')} أما كفاعل في البداية فلا تُحذف: ${E('<b>That</b> she lied surprised me.')} وبعد حرف الجر نستخدم ${E('<b>the fact that</b>')}.</p>
-<h3>2. أدوات wh-: أداة السؤال + ترتيب الجملة العادي (S V O)</h3><p>جملة الاسم التي تبدأ بـ ${E('what, where, when, why, how, who…')} ليست سؤالًا، لذا <b>لا نستخدم ترتيب السؤال</b> و<b>لا do / does / did</b>.</p>
-${X('n','Can you tell me where is the station?')}${X('y','Can you tell me where the station is?')}${X('n','I don\'t know what time does the film start.')}${X('y','I don\'t know what time the film starts.')}
-<p>${E('<b>what</b>')} = "الشيء الذي"، وينقص الجملةَ عنصر. إذا كانت الجملة كاملة نستخدم ${E('<b>that</b>')}.</p>
-<h3>3. المصدر: أداة wh- + to + فعل</h3>${X('y','He knows <b>what to do</b>.')}
-<p>نختصر الجملة هكذا عندما <b>يكون الفاعلان واحدًا</b>، والمعنى <b>can / should / could</b>:</p>
-${X('y','He knows what <b>to do</b>. = He knows what <b>he should</b> do.')}${X('y','I don\'t know how <b>to use</b> it. = … how <b>I can</b> use it.')}${X('y','She can\'t decide whether <b>to go</b>. = … whether <b>she should</b> go.')}
-<p>لا يُستخدم هذا البناء مع ${E('that')} أو ${E('if')}: ${E('whether to go')} صحيح و${E('if to go')} خطأ.</p>
-<h3>4. if / whether</h3><p>سؤال نعم/لا يصبح جملة اسم مع ${E('if')} أو ${E('whether')} وبترتيب الجملة العادي:</p>${X('y','"Is she coming?" → I don\'t know <b>if / whether</b> she is coming.')}
-<p>غالبًا يصح الاثنان، لكن نستخدم <b>whether فقط</b>:</p><ul><li>كفاعل في بداية الجملة: ${E('<b>Whether</b> he comes or not doesn\'t matter.')}</li><li>بعد حرف جر: ${E('We talked about <b>whether</b> we should move.')}</li><li>قبل to + فعل: ${E('I can\'t decide <b>whether</b> to go.')}</li></ul>
-<h3>إضافة: مطابقة الفعل</h3><p>جملة الاسم الفاعل تأخذ فعلًا <b>مفردًا</b>: ${E('<b>What they told us</b> was not true.')}</p>
-<h3>قائمة تحقق سريعة</h3><ul><li>حقيقة بعد فعل تفكير/شعور أو صفة ← ${E('that')}</li><li>بعد أداة wh-: <b>فاعل + فعل</b>، بلا ${E('do/does/did')}</li><li>نفس الفاعل + معنى should/can ← ${E('wh- + to + V')}</li><li>نعم/لا ← ${E('if/whether')}؛ بعد حرف الجر وفي البداية ${E('whether')} فقط</li></ul>`};
+tr:`<div class="box warn2"><b>Bu sayfayı nasıl okumalısın?</b> Sırayla oku. Her bölüm bir öncekinin üstüne kurulu. Yeşil çizgili örnekler <b>doğru</b>, kırmızı ve üstü çizili örnekler <b>yanlış</b> cümlelerdir. Her bölümün sonunda "Sık yapılan hata" kısmı var. Sınavda puan kaybettiren şeyler tam olarak bunlar.</div>
+
+<h3>0. Önce temel kavramlar</h3>
+<p>Noun clause'u anlamak için dört kelimeyi bilmen yeterli:</p>
+<table><tr><th>Kavram</th><th>Ne demek?</th><th>Örnek</th></tr>
+<tr><td><b>Subject (özne)</b></td><td>İşi yapan kişi ya da şey</td><td>${E("<b>Ali</b> plays football.")}</td></tr>
+<tr><td><b>Verb (fiil)</b></td><td>Yapılan iş ya da durum</td><td>${E("Ali <b>plays</b> football.")}</td></tr>
+<tr><td><b>Object (nesne)</b></td><td>İşten etkilenen şey</td><td>${E("Ali plays <b>football</b>.")}</td></tr>
+<tr><td><b>Clause (yan cümle)</b></td><td>Kendi öznesi ve fiili olan cümle parçası</td><td>${E("I know <b>that Ali plays football</b>.")}</td></tr></table>
+<p>Bir cümlede bazen <b>iki tane</b> özne-fiil grubu olur. Büyük olana <b>ana cümle (main clause)</b>, içindeki küçük cümleye <b>yan cümle</b> denir:</p>
+${X("y","<b>I know</b> | that Ali plays football.")}
+<p class="note">"I know" ana cümledir. "that Ali plays football" yan cümledir ve "neyi biliyorum?" sorusunun cevabıdır.</p>
+
+<h3>1. Noun clause nedir? (en basit hali)</h3>
+<p><b>Noun</b> = isim. <b>Clause</b> = yan cümle. <b>Noun clause</b> = <b>cümlenin içinde bir isim gibi davranan yan cümle</b>.</p>
+<p>Şuna bak. Önce cümlede normal bir isim var, sonra o ismin yerine koca bir cümle koyuyoruz:</p>
+${X("y","I know <b>his name</b>. → isim")}
+${X("y","I know <b>where he lives</b>. → noun clause")}
+${X("y","<b>The news</b> surprised me. → isim")}
+${X("y","<b>What she said</b> surprised me. → noun clause")}
+<p>İkisi de aynı yeri dolduruyor. İşte bu yüzden adı <b>noun</b> clause.</p>
+<p><b>Türkçede karşılığı:</b> Türkçede bunu çoğunlukla <b>-dığı / -acağı / -ip -madığı</b> ekleriyle yaparız:</p>
+<table><tr><th>İngilizce</th><th>Türkçe</th></tr>
+<tr><td>${E("I know <b>that</b> you are tired.")}</td><td>Yorgun ol<b>duğunu</b> biliyorum.</td></tr>
+<tr><td>${E("I know <b>where</b> he lives.")}</td><td>Nerede yaşa<b>dığını</b> biliyorum.</td></tr>
+<tr><td>${E("I don't know <b>if</b> she will come.")}</td><td>Gelip gelme<b>yeceğini</b> bilmiyorum.</td></tr>
+<tr><td>${E("I don't know <b>what to do</b>.")}</td><td>Ne yap<b>acağımı</b> bilmiyorum.</td></tr></table>
+<p class="note">İpucu: Türkçeye çevirdiğinde "-dığı / -acağı" çıkıyorsa büyük ihtimalle bir noun clause görüyorsun.</p>
+
+<h3>2. Noun clause cümlenin neresinde durur?</h3>
+<p>İsim nereye gelebiliyorsa noun clause da oraya gelebilir. Beş yer var:</p>
+<table><tr><th>Yeri</th><th>Örnek</th><th>Açıklama</th></tr>
+<tr><td><b>Nesne</b> (en yaygın)</td><td>${E("I think <b>that he is right</b>.")}</td><td>"Neyi düşünüyorum?"</td></tr>
+<tr><td><b>Özne</b></td><td>${E("<b>What he said</b> was true.")}</td><td>"Ne doğruydu?"</td></tr>
+<tr><td><b>be'den sonra</b> (tamamlayıcı)</td><td>${E("The problem is <b>that we have no time</b>.")}</td><td>"Sorun ne?"</td></tr>
+<tr><td><b>Edattan sonra</b></td><td>${E("We talked about <b>what we should do</b>.")}</td><td>about, of, on, in…</td></tr>
+<tr><td><b>Sıfattan sonra</b></td><td>${E("I'm sure <b>that you will pass</b>.")}</td><td>sure, glad, afraid…</td></tr></table>
+
+<h3>3. Noun clause'u başlatan kelimeler: 4 aile</h3>
+<p>Her noun clause bir "başlatıcı" kelimeyle açılır. Hangisini seçeceğin <b>ne anlatmak istediğine</b> bağlıdır:</p>
+<table><tr><th>Aile</th><th>Ne zaman?</th><th>Örnek</th></tr>
+<tr><td>${E("<b>that</b>")}</td><td>Bir <b>bilgi, fikir, duygu</b> aktarıyorsun</td><td>${E("I believe <b>that</b> he is honest.")}</td></tr>
+<tr><td>${E("<b>wh- words</b>")}</td><td>Bir <b>bilgi sorusu</b> var (nerede, ne, neden…)</td><td>${E("Tell me <b>why</b> you are late.")}</td></tr>
+<tr><td>${E("<b>if / whether</b>")}</td><td>Bir <b>evet/hayır sorusu</b> var</td><td>${E("I wonder <b>if</b> it will rain.")}</td></tr>
+<tr><td>${E("<b>wh- + to + V</b>")}</td><td>Kısa yol: <b>ne yapmalı / nasıl yapmalı</b></td><td>${E("I don't know <b>what to say</b>.")}</td></tr></table>
+<p>Şimdi her aileyi tek tek, adım adım öğrenelim.</p>
+
+<h3>4. THAT ile noun clause</h3>
+<p><b>Anlamı:</b> that burada "ki" ya da "-dığını" demektir. Kendi başına bir anlamı yoktur, sadece "şimdi bir bilgi geliyor" diye haber verir.</p>
+<p><b>Kuruluşu:</b> ${E("that + özne + fiil (+ nesne)")}. Yani that'ten sonra <b>tam, eksiksiz bir cümle</b> gelir.</p>
+${X("y","She is tired. → I know <b>that she is tired</b>.")}
+<p><b>that genelde nerede kullanılır?</b></p>
+<p><b>a) Düşünme fiillerinden sonra (thinking verbs):</b></p>
+<p>${E("think, believe, know, realise, understand, suppose, guess, agree, remember, forget, notice, decide, expect, doubt")}</p>
+${X("y","I <b>realised that</b> I had lost my keys.")}${X("y","Most experts <b>agree that</b> sleep is important.")}
+<p><b>b) Duygu fiillerinden sonra (feeling verbs):</b></p>
+<p>${E("hope, feel, fear, wish, worry")}</p>
+${X("y","I <b>hope that</b> you feel better soon.")}${X("y","Many parents <b>fear that</b> children spend too much time online.")}
+<p><b>c) Söyleme fiillerinden sonra (saying verbs):</b></p>
+<p>${E("say, tell someone, explain, mention, claim, argue, admit, promise, report, suggest")}</p>
+${X("y","He <b>said that</b> he was busy.")}${X("y","She <b>told me that</b> she was leaving.")}
+<p class="note">Dikkat: ${E("tell")}'den sonra mutlaka bir kişi gelir (${E("tell me / tell him")}). ${E("say")}'den sonra kişi gelmez.</p>
+${X("n","He said me that he was busy.")}${X("y","He told me that he was busy.")}
+<p><b>d) Sıfatlardan sonra (adjectives):</b></p>
+<p>${E("sure, certain, glad, happy, sorry, afraid, surprised, worried, disappointed, aware")}</p>
+${X("y","I'm <b>afraid that</b> we are late.")}${X("y","She was <b>surprised that</b> nobody came.")}
+<p><b>e) It + be + sıfat + that:</b> Yazıda (essay'de) çok işe yarar:</p>
+<p>${E("It is clear / obvious / true / important / possible / likely / surprising that …")}</p>
+${X("y","<b>It is clear that</b> technology has changed our lives.")}${X("y","<b>It is important that</b> students get enough sleep.")}
+<p><b>f) İsimden sonra (the fact / idea / belief / news that):</b></p>
+${X("y","<b>The idea that</b> money brings happiness is not always true.")}${X("y","I was shocked by <b>the news that</b> the factory had closed.")}
+<p><b>that ne zaman atılabilir?</b></p>
+<p>Konuşmada ve günlük yazıda that, <b>nesne olduğunda</b> çoğu zaman atılır. Anlam değişmez:</p>
+${X("y","I think <b>(that)</b> he is right.")}${X("y","I'm sure <b>(that)</b> you will pass.")}
+<p>Ama iki yerde <b>atılamaz</b>:</p>
+<p>1) Cümlenin <b>başında</b>, özne olduğunda:</p>
+${X("n","She passed the exam surprised everyone.")}${X("y","<b>That</b> she passed the exam surprised everyone.")}
+<p>Bu yapı biraz ağır durur. Daha doğal iki seçenek var:</p>
+${X("y","<b>The fact that</b> she passed the exam surprised everyone.")}${X("y","<b>It</b> surprised everyone <b>that</b> she passed the exam.")}
+<p>2) <b>Edattan sonra:</b> that bir edatın (${E("despite, because of, about, of, in spite of")}) hemen arkasına gelemez. Araya ${E("the fact")} koyarız:</p>
+${X("n","Despite that he was tired, he kept working.")}${X("y","Despite <b>the fact that</b> he was tired, he kept working.")}
+<div class="box warn2"><b>Sık yapılan hata:</b> that'ten sonra eksik cümle kurmak. ${E("I know that you want")} cümlesinde "neyi istiyorsun?" sorusunun cevabı yok, cümle eksik. Eksik cümlede that değil ${E("what")} kullanılır (bkz. bölüm 6).</div>
+
+<h3>5. WH- WORDS ile noun clause (gömülü sorular)</h3>
+<p><b>Ne zaman?</b> Bir <b>bilgi sorusunu</b> başka bir cümlenin içine koymak istediğinde. Bunlara <b>embedded question (gömülü soru)</b> da denir.</p>
+<p>Soru kelimeleri ve anlamları:</p>
+<table><tr><th>Kelime</th><th>Anlamı</th><th>Örnek</th></tr>
+<tr><td>${E("what")}</td><td>ne</td><td>${E("I don't know <b>what</b> he wants.")}</td></tr>
+<tr><td>${E("where")}</td><td>nerede / nereye</td><td>${E("Tell me <b>where</b> you live.")}</td></tr>
+<tr><td>${E("when")}</td><td>ne zaman</td><td>${E("I forgot <b>when</b> the exam starts.")}</td></tr>
+<tr><td>${E("why")}</td><td>neden</td><td>${E("Nobody knows <b>why</b> she left.")}</td></tr>
+<tr><td>${E("how")}</td><td>nasıl</td><td>${E("Show me <b>how</b> it works.")}</td></tr>
+<tr><td>${E("who")}</td><td>kim</td><td>${E("Do you know <b>who</b> that man is?")}</td></tr>
+<tr><td>${E("which")}</td><td>hangi(si)</td><td>${E("I can't decide <b>which</b> one I want.")}</td></tr>
+<tr><td>${E("whose")}</td><td>kimin</td><td>${E("I wonder <b>whose</b> bag this is.")}</td></tr>
+<tr><td>${E("how much / how many / how long / how often / what time")}</td><td>ne kadar / kaç / ne kadar süre / ne sıklıkla / saat kaçta</td><td>${E("Ask her <b>how much</b> it costs.")}</td></tr></table>
+<p><b>EN ÖNEMLİ KURAL:</b> Noun clause <b>artık soru değildir</b>. Bu yüzden içinde <b>soru düzeni kullanılmaz</b>, <b>düz cümle düzeni</b> kullanılır:</p>
+<p style="text-align:center"><b>${E("soru kelimesi + ÖZNE + FİİL (+ nesne)")}</b></p>
+<p><b>Soruyu noun clause'a çevirmenin 3 adımı:</b></p>
+<p><b>Durum A: Soruda am / is / are / was / were / can / will / should / have varsa</b></p>
+<p>Adım 1: Soru kelimesini al. Adım 2: Özneyi bul. Adım 3: Özneyi yardımcı fiilin <b>önüne</b> geçir.</p>
+${X("y","Where <u>is</u> <u>the station</u>? → Can you tell me where <b>the station is</b>?")}
+${X("y","What time <u>can</u> <u>we</u> leave? → I'd like to know what time <b>we can</b> leave.")}
+${X("y","Why <u>has</u> <u>he</u> left? → I don't know why <b>he has</b> left.")}
+<p><b>Durum B: Soruda do / does / did varsa</b></p>
+<p>Adım 1: Soru kelimesini al. Adım 2: <b>do / does / did'i tamamen sil.</b> Adım 3: Fiile zamanı geri ver: ${E("does → fiil+s")}, ${E("did → fiilin 2. hali")}, ${E("do → fiilin yalın hali")}.</p>
+${X("y","Where <u>does</u> he live? → I know where he <b>lives</b>.")}
+${X("y","What <u>did</u> she buy? → Tell me what she <b>bought</b>.")}
+${X("y","Why <u>do</u> they work late? → I wonder why they <b>work</b> late.")}
+${X("n","I know where does he live.")}${X("n","I know where he live.")}${X("y","I know where he lives.")}
+<p><b>Durum C: Soru kelimesinin kendisi özne ise (who / what + fiil)</b></p>
+<p>Sıra zaten düzdür, hiçbir şey değişmez:</p>
+${X("y","Who called you? → I want to know <b>who called</b> you.")}
+${X("y","What happened? → Nobody knows <b>what happened</b>.")}
+<p><b>Noktalama:</b> Sonundaki işareti <b>ana cümle</b> belirler, içteki soru değil:</p>
+${X("y","I wonder why he left<b>.</b> → ana cümle düz, nokta")}
+${X("y","Do you know why he left<b>?</b> → ana cümle soru, soru işareti")}
+<p><b>Kibar soru sormanın yolu:</b> Doğrudan soru bazen kaba durur. Önüne bir kalıp ekleyip noun clause yaparsan kibarlaşır:</p>
+<p>${E("Can you tell me… / Could you tell me… / Do you know… / I was wondering… / Would you mind telling me…")}</p>
+${X("y","Where is the bank? → <b>Could you tell me</b> where the bank is?")}
+<div class="box warn2"><b>Sık yapılan hata:</b> Kibar kalıbı ekleyip soru düzenini bırakmak. ${E("Could you tell me where is the bank?")} yanlıştır. Kalıp eklediğin anda içerisi düz cümle olur: ${E("where the bank is")}.</div>
+
+<h3>6. WHAT mi THAT mi? (en çok karıştırılan ikili)</h3>
+<p>İkisi de cümle başlatıyor ama çok farklılar:</p>
+<table><tr><th></th><th>${E("that")}</th><th>${E("what")}</th></tr>
+<tr><td>Anlamı</td><td>"ki / -dığını" (anlamı yok, sadece bağlar)</td><td>"şey, ne" (${E("the thing that")})</td></tr>
+<tr><td>Arkasından gelen cümle</td><td><b>Tam</b> cümle</td><td><b>Eksik</b> cümle (bir öge yok)</td></tr>
+<tr><td>Örnek</td><td>${E("I know that <b>you want a phone</b>.")}</td><td>${E("I know what <b>you want</b>.")}</td></tr></table>
+<p><b>Nasıl test edersin?</b> Başlatıcıdan sonraki kısmı tek başına oku. "Neyi?" diye sorduğunda cevap cümlenin içinde <b>yoksa</b> what, <b>varsa</b> that kullan.</p>
+${X("y","She said <b>what</b> I expected. → I expected … neyi? Yok → what")}
+${X("y","She said <b>that</b> she was tired. → she was tired. Tam → that")}
+${X("n","I know what you want a new phone.")}${X("n","I know that you want.")}
+<p class="note">${E("what")} hem başlatıcı hem de yan cümlenin bir parçasıdır (nesnesi ya da öznesidir). ${E("that")} ise sadece bir bağlaçtır, cümlenin hiçbir parçası değildir.</p>
+
+<h3>7. IF / WHETHER ile noun clause (evet/hayır soruları)</h3>
+<p><b>Ne zaman?</b> İçeri koyacağın soru bir <b>evet/hayır</b> sorusuysa. Yani cevabı "yes" ya da "no" olan sorular: ${E("Is she coming? Did he call? Can you swim?")}</p>
+<p>Bu sorularda soru kelimesi yoktur. Onun yerine ${E("if")} ya da ${E("whether")} kullanırız. Anlamı: "-ip -mediğini", "olup olmadığını".</p>
+<p><b>Adımlar:</b> 1) Başa ${E("if / whether")} koy. 2) Yine düz cümle düzeni kullan. 3) do/does/did varsa sil.</p>
+${X("y","Is she coming? → I don't know <b>if she is</b> coming.")}
+${X("y","Did he call? → Do you know <b>whether he called</b>?")}
+${X("y","Can you swim? → She asked me <b>if I could</b> swim.")}
+${X("n","I don't know if is she coming.")}${X("n","I don't know that she is coming? (belirsizlik var, that olmaz)")}
+<p><b>if ile whether aynı mı?</b> Çoğu zaman evet, ikisi de olur. ${E("whether")} biraz daha resmidir. ${E("or not")} ile çok sık kullanılır:</p>
+${X("y","I don't know whether he will come <b>or not</b>.")}${X("y","I don't know whether <b>or not</b> he will come.")}
+<p><b>SADECE whether kullanılan 4 yer:</b></p>
+<table><tr><th>Yer</th><th>Doğru</th><th>Yanlış</th></tr>
+<tr><td>1. Cümle başında özne olarak</td><td>${E("<b>Whether</b> he comes or not doesn't matter.")}</td><td>${E("If he comes or not doesn't matter.")}</td></tr>
+<tr><td>2. Edattan sonra</td><td>${E("We argued about <b>whether</b> to move.")}</td><td>${E("We argued about if to move.")}</td></tr>
+<tr><td>3. to + V'den önce</td><td>${E("I can't decide <b>whether</b> to go.")}</td><td>${E("I can't decide if to go.")}</td></tr>
+<tr><td>4. Hemen "or not" gelirse</td><td>${E("I don't know <b>whether or not</b> to stay.")}</td><td>${E("I don't know if or not to stay.")}</td></tr></table>
+<div class="box warn2"><b>Karıştırma:</b> Buradaki ${E("if")} "eğer" demek <b>değildir</b>. ${E("I don't know if she will come")} = "Gelip gelmeyeceğini bilmiyorum". Koşul cümlesindeki if ("If it rains, I'll stay home" = Yağmur yağarsa…) tamamen başka bir yapıdır. Koşul cümlesinde ${E("if")}'ten sonra ${E("will")} gelmez, ama noun clause'da gelebilir.</div>
+
+<h3>8. Soru kelimesi + to + fiil (infinitive ile kısaltma)</h3>
+<p>Bu bölüm noun clause'un <b>kısa yolu</b>dur:</p>
+${X("y","I don't know <b>what I should do</b>. → I don't know <b>what to do</b>.")}
+<p><b>Kuruluşu:</b> ${E("what / where / when / how / who / which / whether + to + fiilin yalın hali")}</p>
+<p><b>Anlamı:</b> İçinde gizli bir ${E("should / can / could")} vardır. "Ne <b>yapmalıyım</b> / nasıl <b>yapabilirim</b>" anlamı verir.</p>
+${X("y","He knows <b>what to do</b>. = He knows what he <b>should</b> do.")}
+${X("y","Can you show me <b>how to use</b> this? = … how I <b>can</b> use this?")}
+${X("y","I wasn't sure <b>where to go</b>. = … where I <b>should</b> go.")}
+${X("y","She can't decide <b>whether to accept</b> the job. = … whether she <b>should</b> accept it.")}
+<p><b>KURAL: İki öznenin aynı olması gerekir.</b> Ana cümlenin öznesi ile "yapacak" kişi aynı olmalı:</p>
+${X("y","<b>I</b> don't know what <b>I</b> should do. → I don't know what to do. (ikisi de I ✓)")}
+${X("y","<b>I</b> don't know what <b>he</b> should do. → kısaltılamaz, özneler farklı")}
+<p class="note">İstisna: ${E("tell / show / teach / ask / explain")} gibi fiillerde "yapacak" kişi nesnedir: ${E("She told <b>me</b> what to do.")} → "ne yapmam gerektiğini" (yapacak olan ben).</p>
+<p><b>Bu yapıyla sık kullanılan fiiller:</b> ${E("know, decide, learn, explain, show, tell, ask, wonder, forget, remember, be sure, have no idea, find out")}</p>
+<p><b>Neler OLMAZ?</b></p>
+${X("n","I don't know that to do.")}${X("n","I can't decide if to go.")}${X("n","Show me how using it.")}${X("n","Show me how to using it.")}${X("y","Show me how to use it.")}
+<p class="note">${E("why")} ile bu yapı neredeyse hiç kullanılmaz (${E("why to do")} doğal değildir).</p>
+
+<h3>9. -ever kelimeleri: whatever, whoever, wherever…</h3>
+<p>Bunlar da noun clause başlatabilir. Anlamı: "her ne / her kim / her nerede".</p>
+${X("y","You can eat <b>whatever</b> you want. (ne istersen)")}${X("y","<b>Whoever</b> finishes first will win a prize. (kim ilk biterse)")}${X("y","I'll follow you <b>wherever</b> you go.")}
+
+<h3>10. Zaman uyumu: dolaylı anlatım (reported speech)</h3>
+<p>Ana cümle <b>geçmiş zamandaysa</b> (said, asked, told, wanted to know…), noun clause'un zamanı genelde <b>bir adım geriye</b> kayar:</p>
+<table><tr><th>Doğrudan</th><th>Aktarılan</th></tr>
+<tr><td>${E("“I <b>am</b> tired.”")}</td><td>${E("She said that she <b>was</b> tired.")}</td></tr>
+<tr><td>${E("“Where <b>do</b> you live?”")}</td><td>${E("He asked me where I <b>lived</b>.")}</td></tr>
+<tr><td>${E("“<b>Will</b> you come?”")}</td><td>${E("She asked if I <b>would</b> come.")}</td></tr>
+<tr><td>${E("“I <b>have finished</b>.”")}</td><td>${E("He said that he <b>had finished</b>.")}</td></tr>
+<tr><td>${E("“I <b>can</b> help.”")}</td><td>${E("She said that she <b>could</b> help.")}</td></tr></table>
+<p class="note">Bilgi hâlâ doğruysa (genel gerçekler) zaman değişmeyebilir: ${E("The teacher said that the Earth <b>goes</b> round the Sun.")}</p>
+
+<h3>11. Özne olan noun clause + tekil fiil</h3>
+<p>Noun clause özne olduğunda, içinde ne kadar çoğul kelime olursa olsun <b>tek bir şey</b> sayılır. Fiil <b>tekil</b> olur:</p>
+${X("y","<b>What they told us</b> <b>was</b> not true.")}${X("n","What they told us were not true.")}
+${X("y","<b>Whether we win or lose</b> <b>doesn't</b> matter.")}${X("n","Whether we win or lose don't matter.")}
+
+<h3>12. Resmi kalıp: suggest / insist / essential that + fiilin yalın hali</h3>
+<p>Bazı fiil ve sıfatlardan sonra (öneri, ısrar, gereklilik) that-clause'da fiil <b>yalın hal</b> kullanılır. Özne he/she olsa bile -s almaz. Bu yapıya <b>subjunctive</b> denir:</p>
+<p>${E("suggest, recommend, insist, demand, request · It is essential / important / necessary / vital that …")}</p>
+${X("y","The doctor suggested that he <b>rest</b> for a week.")}${X("y","It is essential that every student <b>be</b> on time.")}
+<p class="note">İngiliz İngilizcesinde ${E("should")} ile de söylenir: ${E("The doctor suggested that he <b>should rest</b>.")} İkisi de doğru.</p>
+
+<h3>13. En sık yapılan 10 hata (sınavdan önce bunu oku)</h3>
+<table><tr><th>Yanlış</th><th>Doğru</th><th>Neden?</th></tr>
+<tr><td>${E("I don't know where <b>is he</b>.")}</td><td>${E("I don't know where <b>he is</b>.")}</td><td>Düz cümle düzeni</td></tr>
+<tr><td>${E("Tell me what <b>did you</b> buy.")}</td><td>${E("Tell me what <b>you bought</b>.")}</td><td>did silinir</td></tr>
+<tr><td>${E("I know where he <b>live</b>.")}</td><td>${E("I know where he <b>lives</b>.")}</td><td>does silinince -s fiile geçer</td></tr>
+<tr><td>${E("I wonder <b>that</b> she will come.")}</td><td>${E("I wonder <b>if</b> she will come.")}</td><td>Evet/hayır belirsizliği</td></tr>
+<tr><td>${E("<b>If</b> he comes doesn't matter.")}</td><td>${E("<b>Whether</b> he comes doesn't matter.")}</td><td>Başta sadece whether</td></tr>
+<tr><td>${E("We talked about <b>if</b> …")}</td><td>${E("We talked about <b>whether</b> …")}</td><td>Edattan sonra whether</td></tr>
+<tr><td>${E("Despite <b>that</b> he was ill …")}</td><td>${E("Despite <b>the fact that</b> he was ill …")}</td><td>Edattan sonra that olmaz</td></tr>
+<tr><td>${E("I know <b>what</b> you are right.")}</td><td>${E("I know <b>that</b> you are right.")}</td><td>Cümle tam → that</td></tr>
+<tr><td>${E("I don't know <b>that to do</b>.")}</td><td>${E("I don't know <b>what to do</b>.")}</td><td>that + to olmaz</td></tr>
+<tr><td>${E("What they said <b>were</b> wrong.")}</td><td>${E("What they said <b>was</b> wrong.")}</td><td>Noun clause özne → tekil</td></tr></table>
+
+<h3>14. Sınavda soru gördüğünde: 4 adımlı karar yolu</h3>
+<ol><li><b>Boşluktan sonraki kısım tam bir cümle mi?</b> Evet ve bir bilgi/fikir bildiriyorsa → ${E("that")}. Eksikse → ${E("what")} ya da başka bir wh- kelimesi.</li>
+<li><b>Bir belirsizlik / evet-hayır sorusu mu var?</b> (${E("wonder, not sure, ask, don't know")}) → ${E("if / whether")}. Başta, edattan sonra ya da to'dan önceyse → sadece ${E("whether")}.</li>
+<li><b>Boşluktan sonra to + fiil mi geliyor?</b> → soru kelimesi ya da ${E("whether")}. that ve if asla.</li>
+<li><b>Şıklarda sıra farkı mı var?</b> → Soru kelimesinden sonra <b>özne + fiil</b> olanı seç, içinde do/does/did olanı ele.</li></ol>
+<div class="box warn2"><b>Özet tek cümle:</b> Noun clause bir soru değil, bir <b>isim</b>dir. Bu yüzden içinde soru düzeni olmaz; bilgi için ${E("that")}, bilgi sorusu için ${E("wh-")}, evet/hayır için ${E("if/whether")}, "ne yapmalı" için ${E("wh- + to")} kullanılır.</div>`,
+
+en:`<div class="box warn2"><b>How to use this page:</b> read it in order, as each section builds on the one before. Examples with a green line are <b>correct</b>; red, crossed-out examples are <b>wrong</b>. Each part ends with a "Common mistake" box, because those are exactly the things that lose marks in the exam.</div>
+
+<h3>0. The basics first</h3>
+<p>To understand noun clauses you only need four ideas:</p>
+<table><tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>Subject</b></td><td>The person or thing doing the action</td><td><b>Ali</b> plays football.</td></tr>
+<tr><td><b>Verb</b></td><td>The action or state</td><td>Ali <b>plays</b> football.</td></tr>
+<tr><td><b>Object</b></td><td>The thing affected by the action</td><td>Ali plays <b>football</b>.</td></tr>
+<tr><td><b>Clause</b></td><td>A group of words with its own subject and verb</td><td>I know <b>that Ali plays football</b>.</td></tr></table>
+<p>A sentence can contain <b>two</b> subject–verb groups. The big one is the <b>main clause</b>; the one inside it is a <b>subordinate clause</b>:</p>
+${X("y","<b>I know</b> | that Ali plays football.")}
+<p class="note">"I know" is the main clause. "that Ali plays football" is the subordinate clause. It answers the question "What do I know?"</p>
+
+<h3>1. What is a noun clause? (the simplest idea)</h3>
+<p><b>Noun</b> = a name for a thing. <b>Clause</b> = a subject + verb group. A <b>noun clause</b> is <b>a clause that does the job of a noun</b> in the sentence.</p>
+<p>Look: first there is an ordinary noun, then we replace it with a whole clause:</p>
+${X("y","I know <b>his name</b>. → noun")}
+${X("y","I know <b>where he lives</b>. → noun clause")}
+${X("y","<b>The news</b> surprised me. → noun")}
+${X("y","<b>What she said</b> surprised me. → noun clause")}
+<p>Both fill the same slot. That is why it is called a <b>noun</b> clause.</p>
+
+<h3>2. Where can a noun clause go?</h3>
+<p>Anywhere a noun can go. There are five main places:</p>
+<table><tr><th>Position</th><th>Example</th><th>Note</th></tr>
+<tr><td><b>Object</b> (most common)</td><td>I think <b>that he is right</b>.</td><td>"What do I think?"</td></tr>
+<tr><td><b>Subject</b></td><td><b>What he said</b> was true.</td><td>"What was true?"</td></tr>
+<tr><td><b>After be</b> (complement)</td><td>The problem is <b>that we have no time</b>.</td><td>"What is the problem?"</td></tr>
+<tr><td><b>After a preposition</b></td><td>We talked about <b>what we should do</b>.</td><td>about, of, on, in…</td></tr>
+<tr><td><b>After an adjective</b></td><td>I'm sure <b>that you will pass</b>.</td><td>sure, glad, afraid…</td></tr></table>
+
+<h3>3. Words that start a noun clause: 4 families</h3>
+<p>Every noun clause opens with a "starter" word. Which one you choose depends on <b>what you want to say</b>:</p>
+<table><tr><th>Family</th><th>When?</th><th>Example</th></tr>
+<tr><td><b>that</b></td><td>You give a <b>fact, idea or feeling</b></td><td>I believe <b>that</b> he is honest.</td></tr>
+<tr><td><b>wh- words</b></td><td>There is an <b>information question</b> (where, what, why…)</td><td>Tell me <b>why</b> you are late.</td></tr>
+<tr><td><b>if / whether</b></td><td>There is a <b>yes/no question</b></td><td>I wonder <b>if</b> it will rain.</td></tr>
+<tr><td><b>wh- + to + V</b></td><td>A short form: <b>what to do / how to do</b></td><td>I don't know <b>what to say</b>.</td></tr></table>
+<p>Now let's learn each family step by step.</p>
+
+<h3>4. Noun clauses with THAT</h3>
+<p><b>Meaning:</b> that has no meaning of its own here. It simply signals "a piece of information is coming".</p>
+<p><b>Form:</b> that + subject + verb (+ object). After that comes a <b>complete clause</b>.</p>
+${X("y","She is tired. → I know <b>that she is tired</b>.")}
+<p><b>Where is that usually used?</b></p>
+<p><b>a) After thinking verbs:</b> think, believe, know, realise, understand, suppose, guess, agree, remember, forget, notice, decide, expect, doubt</p>
+${X("y","I <b>realised that</b> I had lost my keys.")}${X("y","Most experts <b>agree that</b> sleep is important.")}
+<p><b>b) After feeling verbs:</b> hope, feel, fear, wish, worry</p>
+${X("y","I <b>hope that</b> you feel better soon.")}${X("y","Many parents <b>fear that</b> children spend too much time online.")}
+<p><b>c) After saying verbs:</b> say, tell someone, explain, mention, claim, argue, admit, promise, report, suggest</p>
+${X("y","He <b>said that</b> he was busy.")}${X("y","She <b>told me that</b> she was leaving.")}
+<p class="note">Careful: <i>tell</i> always needs a person after it (tell me / tell him). <i>say</i> does not.</p>
+${X("n","He said me that he was busy.")}${X("y","He told me that he was busy.")}
+<p><b>d) After adjectives:</b> sure, certain, glad, happy, sorry, afraid, surprised, worried, disappointed, aware</p>
+${X("y","I'm <b>afraid that</b> we are late.")}${X("y","She was <b>surprised that</b> nobody came.")}
+<p><b>e) It + be + adjective + that:</b> very useful in essays</p>
+<p>It is clear / obvious / true / important / possible / likely / surprising that …</p>
+${X("y","<b>It is clear that</b> technology has changed our lives.")}${X("y","<b>It is important that</b> students get enough sleep.")}
+<p><b>f) After nouns (the fact / idea / belief / news that):</b></p>
+${X("y","<b>The idea that</b> money brings happiness is not always true.")}${X("y","I was shocked by <b>the news that</b> the factory had closed.")}
+<p><b>When can you leave out that?</b></p>
+<p>In speech and informal writing, that is often dropped when the clause is an <b>object</b>. The meaning does not change:</p>
+${X("y","I think <b>(that)</b> he is right.")}${X("y","I'm sure <b>(that)</b> you will pass.")}
+<p>There are two places where it <b>cannot</b> be dropped:</p>
+<p>1) At the <b>start</b> of the sentence, as the subject:</p>
+${X("n","She passed the exam surprised everyone.")}${X("y","<b>That</b> she passed the exam surprised everyone.")}
+<p>This sounds heavy, so two more natural options are:</p>
+${X("y","<b>The fact that</b> she passed the exam surprised everyone.")}${X("y","<b>It</b> surprised everyone <b>that</b> she passed the exam.")}
+<p>2) <b>After a preposition</b>: that cannot follow despite, because of, about, of, in spite of directly. Add <i>the fact</i>:</p>
+${X("n","Despite that he was tired, he kept working.")}${X("y","Despite <b>the fact that</b> he was tired, he kept working.")}
+<div class="box warn2"><b>Common mistake:</b> using that before an incomplete clause. In <i>I know that you want</i> nothing answers "want what?", so the clause is incomplete. An incomplete clause needs <i>what</i>, not that (see section 6).</div>
+
+<h3>5. Noun clauses with WH- WORDS (embedded questions)</h3>
+<p><b>When?</b> When you put an <b>information question</b> inside another sentence. These are also called <b>embedded questions</b>.</p>
+<table><tr><th>Word</th><th>Asks about</th><th>Example</th></tr>
+<tr><td>what</td><td>a thing</td><td>I don't know <b>what</b> he wants.</td></tr>
+<tr><td>where</td><td>a place</td><td>Tell me <b>where</b> you live.</td></tr>
+<tr><td>when</td><td>a time</td><td>I forgot <b>when</b> the exam starts.</td></tr>
+<tr><td>why</td><td>a reason</td><td>Nobody knows <b>why</b> she left.</td></tr>
+<tr><td>how</td><td>a way</td><td>Show me <b>how</b> it works.</td></tr>
+<tr><td>who</td><td>a person</td><td>Do you know <b>who</b> that man is?</td></tr>
+<tr><td>which</td><td>a choice</td><td>I can't decide <b>which</b> one I want.</td></tr>
+<tr><td>whose</td><td>an owner</td><td>I wonder <b>whose</b> bag this is.</td></tr>
+<tr><td>how much / how many / how long / how often / what time</td><td>amount, number, length, frequency, time</td><td>Ask her <b>how much</b> it costs.</td></tr></table>
+<p><b>THE MOST IMPORTANT RULE:</b> a noun clause is <b>no longer a question</b>. So it uses <b>normal statement order</b>, not question order:</p>
+<p style="text-align:center"><b>question word + SUBJECT + VERB (+ object)</b></p>
+<p><b>Turning a question into a noun clause in 3 steps:</b></p>
+<p><b>Case A: the question has am / is / are / was / were / can / will / should / have</b></p>
+<p>Step 1: keep the question word. Step 2: find the subject. Step 3: move the subject <b>before</b> the auxiliary.</p>
+${X("y","Where <u>is</u> <u>the station</u>? → Can you tell me where <b>the station is</b>?")}
+${X("y","What time <u>can</u> <u>we</u> leave? → I'd like to know what time <b>we can</b> leave.")}
+${X("y","Why <u>has</u> <u>he</u> left? → I don't know why <b>he has</b> left.")}
+<p><b>Case B: the question has do / does / did</b></p>
+<p>Step 1: keep the question word. Step 2: <b>delete do / does / did completely</b>. Step 3: give the tense back to the main verb: does → verb + s, did → past form, do → base form.</p>
+${X("y","Where <u>does</u> he live? → I know where he <b>lives</b>.")}
+${X("y","What <u>did</u> she buy? → Tell me what she <b>bought</b>.")}
+${X("y","Why <u>do</u> they work late? → I wonder why they <b>work</b> late.")}
+${X("n","I know where does he live.")}${X("n","I know where he live.")}${X("y","I know where he lives.")}
+<p><b>Case C: the question word is itself the subject (who / what + verb)</b></p>
+<p>The order is already normal, so nothing changes:</p>
+${X("y","Who called you? → I want to know <b>who called</b> you.")}
+${X("y","What happened? → Nobody knows <b>what happened</b>.")}
+<p><b>Punctuation:</b> the <b>main clause</b> decides the final mark, not the question inside:</p>
+${X("y","I wonder why he left<b>.</b> → main clause is a statement")}
+${X("y","Do you know why he left<b>?</b> → main clause is a question")}
+<p><b>Polite questions:</b> a direct question can sound rude. Add an opening phrase and it becomes a polite noun clause:</p>
+<p>Can you tell me… / Could you tell me… / Do you know… / I was wondering… / Would you mind telling me…</p>
+${X("y","Where is the bank? → <b>Could you tell me</b> where the bank is?")}
+<div class="box warn2"><b>Common mistake:</b> adding the polite phrase but keeping question order. <i>Could you tell me where is the bank?</i> is wrong. As soon as you add the phrase, the inside becomes a statement: <i>where the bank is</i>.</div>
+
+<h3>6. WHAT or THAT? (the pair students mix up most)</h3>
+<table><tr><th></th><th>that</th><th>what</th></tr>
+<tr><td>Meaning</td><td>no meaning, it only connects</td><td>"the thing that"</td></tr>
+<tr><td>Clause after it</td><td><b>Complete</b></td><td><b>Incomplete</b> (something is missing)</td></tr>
+<tr><td>Example</td><td>I know that <b>you want a phone</b>.</td><td>I know what <b>you want</b>.</td></tr></table>
+<p><b>How to test it:</b> read the part after the starter on its own. If the answer to "what?" is <b>missing</b>, use what; if it is <b>there</b>, use that.</p>
+${X("y","She said <b>what</b> I expected. → I expected … what? Missing → what")}
+${X("y","She said <b>that</b> she was tired. → she was tired. Complete → that")}
+${X("n","I know what you want a new phone.")}${X("n","I know that you want.")}
+<p class="note"><i>what</i> starts the clause and is also part of it (its object or subject). <i>that</i> is only a connector and is not part of the clause.</p>
+
+<h3>7. Noun clauses with IF / WHETHER (yes/no questions)</h3>
+<p><b>When?</b> When the question you put inside is a <b>yes/no</b> question, i.e. its answer is yes or no: <i>Is she coming? Did he call? Can you swim?</i></p>
+<p>These questions have no question word, so we use <b>if</b> or <b>whether</b>.</p>
+<p><b>Steps:</b> 1) put if / whether at the start. 2) use statement order. 3) delete do/does/did if there is one.</p>
+${X("y","Is she coming? → I don't know <b>if she is</b> coming.")}
+${X("y","Did he call? → Do you know <b>whether he called</b>?")}
+${X("y","Can you swim? → She asked me <b>if I could</b> swim.")}
+${X("n","I don't know if is she coming.")}${X("n","I don't know that she is coming? (there is doubt, so not that)")}
+<p><b>Are if and whether the same?</b> Usually yes. Whether is slightly more formal and is often used with <i>or not</i>:</p>
+${X("y","I don't know whether he will come <b>or not</b>.")}${X("y","I don't know whether <b>or not</b> he will come.")}
+<p><b>4 places where ONLY whether is correct:</b></p>
+<table><tr><th>Place</th><th>Correct</th><th>Wrong</th></tr>
+<tr><td>1. As the subject at the start</td><td><b>Whether</b> he comes or not doesn't matter.</td><td>If he comes or not doesn't matter.</td></tr>
+<tr><td>2. After a preposition</td><td>We argued about <b>whether</b> to move.</td><td>We argued about if to move.</td></tr>
+<tr><td>3. Before to + verb</td><td>I can't decide <b>whether</b> to go.</td><td>I can't decide if to go.</td></tr>
+<tr><td>4. Directly before "or not"</td><td>I don't know <b>whether or not</b> to stay.</td><td>I don't know if or not to stay.</td></tr></table>
+<div class="box warn2"><b>Don't confuse:</b> this <i>if</i> is not the conditional if. <i>I don't know if she will come</i> means "I don't know whether she will come or not". The conditional (<i>If it rains, I'll stay home</i>) is a different structure. In a conditional, <i>will</i> does not follow if, but in a noun clause it can.</div>
+
+<h3>8. Question word + to + verb (the infinitive short form)</h3>
+<p>This is the <b>short form</b> of a noun clause:</p>
+${X("y","I don't know <b>what I should do</b>. → I don't know <b>what to do</b>.")}
+<p><b>Form:</b> what / where / when / how / who / which / whether + to + base verb</p>
+<p><b>Meaning:</b> there is a hidden <b>should / can / could</b> inside it.</p>
+${X("y","He knows <b>what to do</b>. = He knows what he <b>should</b> do.")}
+${X("y","Can you show me <b>how to use</b> this? = … how I <b>can</b> use this?")}
+${X("y","I wasn't sure <b>where to go</b>. = … where I <b>should</b> go.")}
+${X("y","She can't decide <b>whether to accept</b> the job. = … whether she <b>should</b> accept it.")}
+<p><b>RULE: both subjects must be the same.</b> The subject of the main clause must be the person who will do the action:</p>
+${X("y","<b>I</b> don't know what <b>I</b> should do. → I don't know what to do. (both I ✓)")}
+${X("y","<b>I</b> don't know what <b>he</b> should do. → cannot be shortened, different subjects")}
+<p class="note">Exception: with tell / show / teach / ask / explain, the person who acts is the object: <i>She told <b>me</b> what to do.</i> (I am the one who should do it.)</p>
+<p><b>Common verbs with this pattern:</b> know, decide, learn, explain, show, tell, ask, wonder, forget, remember, be sure, have no idea, find out</p>
+<p><b>What is NOT possible?</b></p>
+${X("n","I don't know that to do.")}${X("n","I can't decide if to go.")}${X("n","Show me how using it.")}${X("n","Show me how to using it.")}${X("y","Show me how to use it.")}
+<p class="note"><i>why</i> is almost never used in this pattern (<i>why to do</i> is not natural).</p>
+
+<h3>9. -ever words: whatever, whoever, wherever…</h3>
+<p>These can also start a noun clause. They mean "any thing / any person / any place that".</p>
+${X("y","You can eat <b>whatever</b> you want.")}${X("y","<b>Whoever</b> finishes first will win a prize.")}${X("y","I'll follow you <b>wherever</b> you go.")}
+
+<h3>10. Tense agreement: reported speech</h3>
+<p>When the main verb is in the <b>past</b> (said, asked, told, wanted to know…), the tense in the noun clause usually moves <b>one step back</b>:</p>
+<table><tr><th>Direct</th><th>Reported</th></tr>
+<tr><td>“I <b>am</b> tired.”</td><td>She said that she <b>was</b> tired.</td></tr>
+<tr><td>“Where <b>do</b> you live?”</td><td>He asked me where I <b>lived</b>.</td></tr>
+<tr><td>“<b>Will</b> you come?”</td><td>She asked if I <b>would</b> come.</td></tr>
+<tr><td>“I <b>have finished</b>.”</td><td>He said that he <b>had finished</b>.</td></tr>
+<tr><td>“I <b>can</b> help.”</td><td>She said that she <b>could</b> help.</td></tr></table>
+<p class="note">If the information is still true (a general fact), the tense may stay the same: <i>The teacher said that the Earth <b>goes</b> round the Sun.</i></p>
+
+<h3>11. Noun clause as subject + singular verb</h3>
+<p>When a noun clause is the subject, it counts as <b>one thing</b>, however many plural words it contains. The verb is <b>singular</b>:</p>
+${X("y","<b>What they told us</b> <b>was</b> not true.")}${X("n","What they told us were not true.")}
+${X("y","<b>Whether we win or lose</b> <b>doesn't</b> matter.")}${X("n","Whether we win or lose don't matter.")}
+
+<h3>12. Formal pattern: suggest / insist / essential that + base verb</h3>
+<p>After some verbs and adjectives of suggestion, insistence or necessity, the verb in the that-clause is in the <b>base form</b>. It has no -s, even with he/she. This is called the <b>subjunctive</b>:</p>
+<p>suggest, recommend, insist, demand, request · It is essential / important / necessary / vital that …</p>
+${X("y","The doctor suggested that he <b>rest</b> for a week.")}${X("y","It is essential that every student <b>be</b> on time.")}
+<p class="note">In British English <i>should</i> is also common: <i>The doctor suggested that he <b>should rest</b>.</i> Both are correct.</p>
+
+<h3>13. The 10 most common mistakes (read before the exam)</h3>
+<table><tr><th>Wrong</th><th>Right</th><th>Why?</th></tr>
+<tr><td>I don't know where <b>is he</b>.</td><td>I don't know where <b>he is</b>.</td><td>Statement order</td></tr>
+<tr><td>Tell me what <b>did you</b> buy.</td><td>Tell me what <b>you bought</b>.</td><td>Delete did</td></tr>
+<tr><td>I know where he <b>live</b>.</td><td>I know where he <b>lives</b>.</td><td>-s moves to the verb</td></tr>
+<tr><td>I wonder <b>that</b> she will come.</td><td>I wonder <b>if</b> she will come.</td><td>Yes/no doubt</td></tr>
+<tr><td><b>If</b> he comes doesn't matter.</td><td><b>Whether</b> he comes doesn't matter.</td><td>Only whether at the start</td></tr>
+<tr><td>We talked about <b>if</b> …</td><td>We talked about <b>whether</b> …</td><td>whether after a preposition</td></tr>
+<tr><td>Despite <b>that</b> he was ill …</td><td>Despite <b>the fact that</b> he was ill …</td><td>No that after a preposition</td></tr>
+<tr><td>I know <b>what</b> you are right.</td><td>I know <b>that</b> you are right.</td><td>Complete clause → that</td></tr>
+<tr><td>I don't know <b>that to do</b>.</td><td>I don't know <b>what to do</b>.</td><td>No that + to</td></tr>
+<tr><td>What they said <b>were</b> wrong.</td><td>What they said <b>was</b> wrong.</td><td>Noun clause subject → singular</td></tr></table>
+
+<h3>14. In the exam: a 4-step decision path</h3>
+<ol><li><b>Is the part after the gap a complete clause?</b> If yes and it states a fact or idea → <i>that</i>. If something is missing → <i>what</i> or another wh- word.</li>
+<li><b>Is there doubt / a yes-no question?</b> (wonder, not sure, ask, don't know) → <i>if / whether</i>. At the start, after a preposition or before to → only <i>whether</i>.</li>
+<li><b>Does to + verb follow the gap?</b> → a question word or <i>whether</i>. Never that or if.</li>
+<li><b>Do the options differ in word order?</b> → choose <b>subject + verb</b> after the question word, and reject any option with do/does/did inside.</li></ol>
+<div class="box warn2"><b>One-sentence summary:</b> a noun clause is not a question but a <b>noun</b>. It never uses question order; use <i>that</i> for facts, <i>wh-</i> for information questions, <i>if/whether</i> for yes/no, and <i>wh- + to</i> for "what to do".</div>`,
+
+ar:`<div class="box warn2"><b>كيف تقرأ هذه الصفحة؟</b> اقرأها بالترتيب، فكل قسم مبنيّ على ما قبله. الأمثلة ذات الخط الأخضر <b>صحيحة</b>، والأمثلة الحمراء المشطوبة <b>خاطئة</b>. في نهاية كل قسم يوجد "خطأ شائع"، وهي بالضبط الأشياء التي تُفقدك الدرجات في الامتحان.</div>
+
+<h3>0. المفاهيم الأساسية أولًا</h3>
+<table><tr><th>المفهوم</th><th>المعنى</th><th>مثال</th></tr>
+<tr><td><b>Subject (الفاعل)</b></td><td>من يقوم بالفعل</td><td>${E("<b>Ali</b> plays football.")}</td></tr>
+<tr><td><b>Verb (الفعل)</b></td><td>الحدث أو الحالة</td><td>${E("Ali <b>plays</b> football.")}</td></tr>
+<tr><td><b>Object (المفعول به)</b></td><td>ما يقع عليه الفعل</td><td>${E("Ali plays <b>football</b>.")}</td></tr>
+<tr><td><b>Clause (جملة فرعية)</b></td><td>مجموعة كلمات لها فاعل وفعل</td><td>${E("I know <b>that Ali plays football</b>.")}</td></tr></table>
+<p>قد تحتوي الجملة على <b>مجموعتين</b> من فاعل وفعل: الكبيرة هي <b>الجملة الرئيسية</b>، والصغيرة داخلها هي <b>الجملة الفرعية</b>:</p>
+${X("y","<b>I know</b> | that Ali plays football.")}
+
+<h3>1. ما هي جملة الاسم؟ (أبسط فكرة)</h3>
+<p><b>Noun</b> = اسم. <b>Clause</b> = جملة فرعية. <b>Noun clause</b> = <b>جملة فرعية تقوم بدور الاسم</b> داخل الجملة.</p>
+${X("y","I know <b>his name</b>. → اسم")}${X("y","I know <b>where he lives</b>. → جملة اسم")}
+${X("y","<b>The news</b> surprised me. → اسم")}${X("y","<b>What she said</b> surprised me. → جملة اسم")}
+<p>كلاهما يملأ المكان نفسه، ولهذا تُسمّى جملة <b>اسم</b>. في العربية تقابلها غالبًا «أنّ / ما / أين / هل…»: «أعرف <b>أين يسكن</b>».</p>
+
+<h3>2. أين تأتي جملة الاسم؟</h3>
+<table><tr><th>الموقع</th><th>مثال</th></tr>
+<tr><td><b>مفعول به</b> (الأكثر شيوعًا)</td><td>${E("I think <b>that he is right</b>.")}</td></tr>
+<tr><td><b>فاعل / مبتدأ</b></td><td>${E("<b>What he said</b> was true.")}</td></tr>
+<tr><td><b>بعد be</b></td><td>${E("The problem is <b>that we have no time</b>.")}</td></tr>
+<tr><td><b>بعد حرف جر</b></td><td>${E("We talked about <b>what we should do</b>.")}</td></tr>
+<tr><td><b>بعد صفة</b></td><td>${E("I'm sure <b>that you will pass</b>.")}</td></tr></table>
+
+<h3>3. الكلمات التي تبدأ جملة الاسم: 4 عائلات</h3>
+<table><tr><th>العائلة</th><th>متى؟</th><th>مثال</th></tr>
+<tr><td>${E("<b>that</b>")}</td><td>تنقل <b>حقيقة أو فكرة أو شعورًا</b></td><td>${E("I believe <b>that</b> he is honest.")}</td></tr>
+<tr><td>${E("<b>wh- words</b>")}</td><td>يوجد <b>سؤال معلومات</b></td><td>${E("Tell me <b>why</b> you are late.")}</td></tr>
+<tr><td>${E("<b>if / whether</b>")}</td><td>يوجد <b>سؤال نعم/لا</b></td><td>${E("I wonder <b>if</b> it will rain.")}</td></tr>
+<tr><td>${E("<b>wh- + to + V</b>")}</td><td>صيغة مختصرة: <b>ماذا أفعل / كيف أفعل</b></td><td>${E("I don't know <b>what to say</b>.")}</td></tr></table>
+
+<h3>4. جملة الاسم مع THAT</h3>
+<p><b>المعنى:</b> ${E("that")} هنا تعني «أنّ»، ولا معنى مستقلًا لها؛ هي فقط تعلن أن معلومة قادمة.</p>
+<p><b>البناء:</b> ${E("that + subject + verb (+ object)")}، أي بعدها <b>جملة كاملة</b>.</p>
+<p><b>أ) بعد أفعال التفكير:</b> ${E("think, believe, know, realise, understand, suppose, guess, agree, remember, forget, notice, decide, expect, doubt")}</p>
+${X("y","I <b>realised that</b> I had lost my keys.")}
+<p><b>ب) بعد أفعال الشعور:</b> ${E("hope, feel, fear, wish, worry")}</p>
+${X("y","I <b>hope that</b> you feel better soon.")}
+<p><b>ج) بعد أفعال القول:</b> ${E("say, tell someone, explain, mention, claim, argue, admit, promise")}</p>
+${X("y","She <b>told me that</b> she was leaving.")}${X("n","He said me that he was busy.")}
+<p class="note">${E("tell")} يحتاج دائمًا إلى شخص بعده (${E("tell me")})، أما ${E("say")} فلا.</p>
+<p><b>د) بعد الصفات:</b> ${E("sure, certain, glad, sorry, afraid, surprised, worried, aware")}</p>
+${X("y","She was <b>surprised that</b> nobody came.")}
+<p><b>هـ) It + be + صفة + that</b> (مفيد جدًا في المقال):</p>
+${X("y","<b>It is clear that</b> technology has changed our lives.")}
+<p><b>و) بعد الأسماء:</b> ${E("the fact / idea / belief / news that")}</p>
+${X("y","<b>The idea that</b> money brings happiness is not always true.")}
+<p><b>متى نحذف that؟</b> عندما تكون الجملة <b>مفعولًا به</b> يمكن حذفها: ${E("I think (that) he is right.")}</p>
+<p>ولا تُحذف في موضعين: 1) في <b>بداية</b> الجملة كفاعل:</p>
+${X("n","She passed the exam surprised everyone.")}${X("y","<b>The fact that</b> she passed the exam surprised everyone.")}${X("y","<b>It</b> surprised everyone <b>that</b> she passed the exam.")}
+<p>2) <b>بعد حرف الجر</b>، فنضيف ${E("the fact")}:</p>
+${X("n","Despite that he was tired, he kept working.")}${X("y","Despite <b>the fact that</b> he was tired, he kept working.")}
+<div class="box warn2"><b>خطأ شائع:</b> وضع ${E("that")} قبل جملة ناقصة. في ${E("I know that you want")} لا جواب لسؤال «ماذا تريد؟»، فالجملة ناقصة وتحتاج ${E("what")} (انظر القسم 6).</div>
+
+<h3>5. جملة الاسم مع أدوات WH- (الأسئلة المضمَّنة)</h3>
+<table><tr><th>الأداة</th><th>المعنى</th><th>مثال</th></tr>
+<tr><td>${E("what")}</td><td>ماذا / ما</td><td>${E("I don't know <b>what</b> he wants.")}</td></tr>
+<tr><td>${E("where")}</td><td>أين</td><td>${E("Tell me <b>where</b> you live.")}</td></tr>
+<tr><td>${E("when")}</td><td>متى</td><td>${E("I forgot <b>when</b> the exam starts.")}</td></tr>
+<tr><td>${E("why")}</td><td>لماذا</td><td>${E("Nobody knows <b>why</b> she left.")}</td></tr>
+<tr><td>${E("how")}</td><td>كيف</td><td>${E("Show me <b>how</b> it works.")}</td></tr>
+<tr><td>${E("who")}</td><td>مَن</td><td>${E("Do you know <b>who</b> that man is?")}</td></tr>
+<tr><td>${E("which / whose")}</td><td>أيّ / لِمَن</td><td>${E("I wonder <b>whose</b> bag this is.")}</td></tr>
+<tr><td>${E("how much / how many / what time")}</td><td>كم / في أي ساعة</td><td>${E("Ask her <b>how much</b> it costs.")}</td></tr></table>
+<p><b>أهم قاعدة:</b> جملة الاسم <b>ليست سؤالًا</b>، لذلك نستخدم <b>ترتيب الجملة الخبرية</b>:</p>
+<p style="text-align:center"><b>${E("question word + SUBJECT + VERB")}</b></p>
+<p><b>الحالة أ: في السؤال ${E("is / are / can / will / have…")}</b> ← ننقل الفاعل <b>قبل</b> الفعل المساعد:</p>
+${X("y","Where is the station? → Can you tell me where <b>the station is</b>?")}${X("y","What time can we leave? → I'd like to know what time <b>we can</b> leave.")}
+<p><b>الحالة ب: في السؤال ${E("do / does / did")}</b> ← نحذفها تمامًا ونعيد الزمن إلى الفعل (${E("does → verb+s")}، ${E("did → past")}):</p>
+${X("y","Where does he live? → I know where he <b>lives</b>.")}${X("y","What did she buy? → Tell me what she <b>bought</b>.")}
+${X("n","I know where does he live.")}${X("n","I know where he live.")}
+<p><b>الحالة ج: أداة السؤال هي الفاعل</b> (${E("who / what + verb")}) ← لا يتغيّر شيء:</p>
+${X("y","Who called you? → I want to know <b>who called</b> you.")}
+<p><b>علامات الترقيم:</b> تحدّدها <b>الجملة الرئيسية</b>: ${E("I wonder why he left.")} / ${E("Do you know why he left?")}</p>
+<p><b>السؤال المهذّب:</b> ${E("Could you tell me… / Do you know… / I was wondering…")}</p>
+${X("y","Where is the bank? → <b>Could you tell me</b> where the bank is?")}
+<div class="box warn2"><b>خطأ شائع:</b> ${E("Could you tell me where is the bank?")} خطأ. بمجرد إضافة العبارة المهذّبة يصبح الداخل جملة خبرية: ${E("where the bank is")}.</div>
+
+<h3>6. WHAT أم THAT؟</h3>
+<table><tr><th></th><th>${E("that")}</th><th>${E("what")}</th></tr>
+<tr><td>المعنى</td><td>لا معنى لها، أداة ربط فقط</td><td>«الشيء الذي»</td></tr>
+<tr><td>الجملة بعدها</td><td><b>كاملة</b></td><td><b>ناقصة</b></td></tr>
+<tr><td>مثال</td><td>${E("I know that you want a phone.")}</td><td>${E("I know what you want.")}</td></tr></table>
+<p><b>الاختبار:</b> اقرأ ما بعد الأداة وحده. إذا كان جواب «ماذا؟» <b>غير موجود</b> ← ${E("what")}، وإذا كان <b>موجودًا</b> ← ${E("that")}.</p>
+${X("n","I know what you want a new phone.")}${X("n","I know that you want.")}
+
+<h3>7. جملة الاسم مع IF / WHETHER (أسئلة نعم/لا)</h3>
+<p>عندما يكون السؤال المضمَّن جوابه «نعم» أو «لا» (${E("Is she coming? Did he call?")})، نستخدم ${E("if")} أو ${E("whether")} بمعنى «هل… أم لا».</p>
+<p><b>الخطوات:</b> 1) ضع ${E("if / whether")} في البداية. 2) استخدم الترتيب الخبري. 3) احذف ${E("do/does/did")}.</p>
+${X("y","Is she coming? → I don't know <b>if she is</b> coming.")}${X("y","Did he call? → Do you know <b>whether he called</b>?")}
+${X("n","I don't know if is she coming.")}
+<p>غالبًا يصح الاثنان، و${E("whether")} أكثر رسمية وتأتي كثيرًا مع ${E("or not")}.</p>
+<p><b>4 مواضع تصح فيها whether فقط:</b></p>
+<table><tr><th>الموضع</th><th>صحيح</th><th>خطأ</th></tr>
+<tr><td>1. فاعل في بداية الجملة</td><td>${E("<b>Whether</b> he comes or not doesn't matter.")}</td><td>${E("If he comes or not doesn't matter.")}</td></tr>
+<tr><td>2. بعد حرف جر</td><td>${E("We argued about <b>whether</b> to move.")}</td><td>${E("… about if to move.")}</td></tr>
+<tr><td>3. قبل to + فعل</td><td>${E("I can't decide <b>whether</b> to go.")}</td><td>${E("… if to go.")}</td></tr>
+<tr><td>4. مباشرة قبل or not</td><td>${E("<b>whether or not</b> to stay")}</td><td>${E("if or not to stay")}</td></tr></table>
+<div class="box warn2"><b>لا تخلط:</b> ${E("if")} هنا ليست الشرطية («إذا»). ${E("I don't know if she will come")} = «لا أعرف هل ستأتي أم لا».</div>
+
+<h3>8. أداة سؤال + to + فعل (الصيغة المختصرة)</h3>
+${X("y","I don't know <b>what I should do</b>. → I don't know <b>what to do</b>.")}
+<p><b>البناء:</b> ${E("what / where / when / how / who / which / whether + to + base verb")}</p>
+<p><b>المعنى:</b> يوجد داخلها ${E("should / can / could")} مخفية:</p>
+${X("y","He knows what to do. = He knows what he <b>should</b> do.")}${X("y","Show me how to use this. = … how I <b>can</b> use this.")}${X("y","She can't decide whether to accept the job.")}
+<p><b>القاعدة: يجب أن يكون الفاعلان واحدًا.</b></p>
+${X("y","<b>I</b> don't know what <b>I</b> should do. → I don't know what to do. ✓")}${X("y","<b>I</b> don't know what <b>he</b> should do. → لا يمكن الاختصار")}
+<p class="note">استثناء: مع ${E("tell / show / teach / ask / explain")} يكون الفاعل الحقيقي هو المفعول: ${E("She told <b>me</b> what to do.")}</p>
+${X("n","I don't know that to do.")}${X("n","I can't decide if to go.")}${X("n","Show me how using it.")}${X("y","Show me how to use it.")}
+
+<h3>9. كلمات -ever</h3>
+${X("y","You can eat <b>whatever</b> you want.")}${X("y","<b>Whoever</b> finishes first will win a prize.")}
+
+<h3>10. توافق الأزمنة في الكلام المنقول</h3>
+<p>عندما يكون الفعل الرئيسي في الماضي (${E("said, asked, told")}) يرجع زمن جملة الاسم خطوة إلى الوراء:</p>
+<table><tr><th>مباشر</th><th>منقول</th></tr>
+<tr><td>${E("“I <b>am</b> tired.”")}</td><td>${E("She said that she <b>was</b> tired.")}</td></tr>
+<tr><td>${E("“Where <b>do</b> you live?”")}</td><td>${E("He asked me where I <b>lived</b>.")}</td></tr>
+<tr><td>${E("“<b>Will</b> you come?”")}</td><td>${E("She asked if I <b>would</b> come.")}</td></tr>
+<tr><td>${E("“I <b>can</b> help.”")}</td><td>${E("She said that she <b>could</b> help.")}</td></tr></table>
+
+<h3>11. جملة الاسم الفاعل + فعل مفرد</h3>
+${X("y","<b>What they told us was</b> not true.")}${X("n","What they told us were not true.")}
+
+<h3>12. صيغة رسمية: suggest / insist / essential that + فعل مجرد</h3>
+${X("y","The doctor suggested that he <b>rest</b> for a week.")}${X("y","It is essential that every student <b>be</b> on time.")}
+<p class="note">يصح أيضًا: ${E("… that he should rest.")}</p>
+
+<h3>13. أشهر 10 أخطاء</h3>
+<table><tr><th>خطأ</th><th>صحيح</th></tr>
+<tr><td>${E("I don't know where is he.")}</td><td>${E("I don't know where he is.")}</td></tr>
+<tr><td>${E("Tell me what did you buy.")}</td><td>${E("Tell me what you bought.")}</td></tr>
+<tr><td>${E("I know where he live.")}</td><td>${E("I know where he lives.")}</td></tr>
+<tr><td>${E("I wonder that she will come.")}</td><td>${E("I wonder if she will come.")}</td></tr>
+<tr><td>${E("If he comes doesn't matter.")}</td><td>${E("Whether he comes doesn't matter.")}</td></tr>
+<tr><td>${E("We talked about if …")}</td><td>${E("We talked about whether …")}</td></tr>
+<tr><td>${E("Despite that he was ill …")}</td><td>${E("Despite the fact that he was ill …")}</td></tr>
+<tr><td>${E("I know what you are right.")}</td><td>${E("I know that you are right.")}</td></tr>
+<tr><td>${E("I don't know that to do.")}</td><td>${E("I don't know what to do.")}</td></tr>
+<tr><td>${E("What they said were wrong.")}</td><td>${E("What they said was wrong.")}</td></tr></table>
+
+<h3>14. في الامتحان: 4 خطوات للقرار</h3>
+<ol><li>هل ما بعد الفراغ جملة كاملة تذكر حقيقة؟ ← ${E("that")}. ناقصة؟ ← ${E("what")} أو أداة wh- أخرى.</li>
+<li>هل يوجد شك / سؤال نعم-لا؟ ← ${E("if / whether")}. في البداية أو بعد حرف جر أو قبل to ← ${E("whether")} فقط.</li>
+<li>هل يأتي بعد الفراغ to + فعل؟ ← أداة سؤال أو ${E("whether")}، لا ${E("that")} ولا ${E("if")}.</li>
+<li>هل تختلف الخيارات في الترتيب؟ ← اختر <b>فاعل + فعل</b> بعد أداة السؤال، واستبعد ما فيه ${E("do/does/did")}.</li></ol>
+<div class="box warn2"><b>الخلاصة:</b> جملة الاسم ليست سؤالًا بل <b>اسم</b>؛ لا ترتيب سؤال فيها: ${E("that")} للحقائق، ${E("wh-")} لأسئلة المعلومات، ${E("if/whether")} لنعم/لا، و${E("wh- + to")} لـ«ماذا أفعل».</div>`};
+
 
 const PT2META={
-tr:{lead:"Progress Test 2 hazırlığı. Şimdilik bu sayfada noun clauses konusu var; diğer konular eklendikçe burada görünecek.",facts:[["32","soru"],["1","gramer konusu"],["3","dil"]],scope:[["Grammar","Noun clauses: 1) that (düşünme/duygu fiilleri, sıfatlar) · 2) wh- words + S V O · 3) infinitive (what to do) · 4) if / whether"]]},
-en:{lead:"Preparation for Progress Test 2. For now this page covers noun clauses; more topics will appear here as they are added.",facts:[["32","questions"],["1","grammar topic"],["3","languages"]],scope:[["Grammar","Noun clauses: 1) that (thinking/feeling verbs, adjectives) · 2) wh- words + S V O · 3) infinitive (what to do) · 4) if / whether"]]},
-ar:{lead:"التحضير لاختبار التقدّم 2. تتضمن هذه الصفحة حاليًا موضوع جمل الاسم؛ وستظهر المواضيع الأخرى عند إضافتها.",facts:[["32","سؤالًا"],["1","موضوع قواعد"],["3","لغات"]],scope:[["Grammar","جمل الاسم: 1) that (أفعال التفكير والشعور، الصفات) · 2) أدوات wh- + S V O · 3) المصدر (what to do) · 4) if / whether"]]}};
+tr:{lead:"Progress Test 2 hazırlığı. Şimdilik bu sayfada noun clauses konusu var; diğer konular eklendikçe burada görünecek.",facts:[["37","soru"],["1","gramer konusu"],["3","dil"]],scope:[["Grammar","Noun clauses: that (düşünme/duygu/söyleme fiilleri, sıfatlar, It is … that, the fact that) · wh- words + S V O (gömülü sorular) · what / that farkı · if / whether · wh- + to + V · whatever/whoever · dolaylı anlatımda zaman · suggest/insist that + yalın fiil"]]},
+en:{lead:"Preparation for Progress Test 2. For now this page covers noun clauses; more topics will appear here as they are added.",facts:[["37","questions"],["1","grammar topic"],["3","languages"]],scope:[["Grammar","Noun clauses: that (thinking/feeling/saying verbs, adjectives, It is … that, the fact that) · wh- words + S V O (embedded questions) · what vs that · if / whether · wh- + to + V · whatever/whoever · tense in reported speech · suggest/insist that + base verb"]]},
+ar:{lead:"التحضير لاختبار التقدّم 2. تتضمن هذه الصفحة حاليًا موضوع جمل الاسم؛ وستظهر المواضيع الأخرى عند إضافتها.",facts:[["37","سؤالًا"],["1","موضوع قواعد"],["3","لغات"]],scope:[["Grammar","جمل الاسم: that (أفعال التفكير والشعور والقول، الصفات، It is … that، the fact that) · أدوات wh- + S V O · الفرق بين what و that · if / whether · wh- + to + V · whatever/whoever · الأزمنة في الكلام المنقول · suggest/insist that + فعل مجرد"]]}};
 
 /* ---------- UNIT 3 · CHAPTER 1 (source: B2 Unit 3 Chapter 1.1 & 1.2 vocabulary slides) ---------- */
 const V3=[
