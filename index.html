@@ -135,6 +135,31 @@ table.lk td{font-size:14.5px}.no2{background:var(--badbg);text-decoration:line-t
 .wfb{list-style:none;padding:0}.wfb li{padding:8px 12px;border-radius:8px;margin:6px 0;font-size:14.5px}.wfb li.w{background:var(--badbg)}.wfb li.g{background:var(--okbg)}
 .wnext{margin-top:30px}
 @media(max-width:700px){.tbl3,.endings,.tplan,.two2{grid-template-columns:minmax(0,1fr)}.ph2 div{grid-template-columns:minmax(0,1fr);gap:2px}.w5{grid-template-columns:repeat(3,minmax(0,1fr))}.oslots li{grid-template-columns:minmax(0,1fr);gap:2px}.wcard{grid-template-columns:minmax(0,1fr)}.wtabs{top:0}}
+
+/* simplified layout */
+.home2{max-width:820px;padding-bottom:40px}
+.hhead{padding:40px 0 10px}.hhead h1{font-size:clamp(34px,6vw,48px)}.hhead .lead{margin-top:8px}
+.hsec{font:600 13px/1 Inter,sans-serif;letter-spacing:.02em;color:var(--mut);margin:34px 0 10px}
+[dir=rtl] .hsec{font-family:"IBM Plex Sans Arabic",sans-serif}
+.hlist{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;text-decoration:none;color:inherit;border-top:1px solid var(--line);min-height:64px}
+.hrow:first-child{border-top:0}
+a.hrow:hover{background:var(--card)}
+.hrow b{display:block;font:600 19px/1.25 Newsreader,Georgia,serif}
+[dir=rtl] .hrow b{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:17px}
+.hrow small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.hrow .arr{color:var(--pri);font-size:20px}
+[dir=rtl] .hrow .arr{transform:scaleX(-1)}
+.hrow.soon{color:var(--mut)}.hrow.soon b{color:var(--mut)}
+.hrow .badge{font-size:12px;border:1px solid var(--line);border-radius:10px;padding:2px 8px;color:var(--mut)}
+.hrow.feat{background:var(--prib)}
+.private{margin-top:30px;font-size:14px}.private a{color:var(--mut)}
+.phead2{padding:6px 0 18px;max-width:820px}.phead2 h1{font-size:clamp(30px,5vw,42px)}
+.pmeta{color:var(--mut);margin:8px 0 0;font-size:15px}
+.pprog{margin:6px 0 0;font-size:15px}.pprog b{font-weight:600}
+.scope2{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:0 14px}.scope2 summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:15px;color:var(--pri)}
+.scope2 .lead{font-size:15px;margin:0 0 6px}.scope2 .scope{margin:0 0 12px}
+.whero h1{font-size:clamp(28px,4.6vw,40px)}.whero .lead{font-size:16px}
 /* pack */
 .crumb{padding:22px 0 0;font-size:14px;color:var(--mut)}
 .crumb button{border:0;background:none;padding:0;color:var(--pri);font-weight:600;min-height:32px}
@@ -277,21 +302,20 @@ table.stack thead{display:none}table.stack tr{display:grid;padding:12px 0;border
 </div></header>
 
 <main id="home" hidden>
-<section class="frame">
-<div class="intro"><div><div class="eyebrow" id="h-kick"></div><h1 id="h-h1"></h1><p class="lead" id="h-lead"></p></div><div class="side" id="h-side"></div></div>
-<h2 id="h-tl" style="font-size:20px;margin-top:10px"></h2>
-<ol class="tl" id="tl"></ol>
-<a class="wcard" href="#writing" id="wcard"></a>
-<div class="sets"><h2 id="h-sets" style="font-size:20px"></h2><p class="muted" id="h-setsl" style="margin:4px 0 0"></p><div class="setgrid" id="sets"></div></div>
-<div class="sets"><div class="setgrid"><a class="setc" href="life/"><span class="ty">Özel sayfa · şifreli</span><span class="nm">Zeynep için hazırlık sayfası</span><span class="ds">Life konu anlatımı, A2 portfolyo rehberi ve etkinlikler</span><span class="go">Sayfayı aç</span></a></div></div>
-<div class="feat" id="feat"></div>
+<section class="frame home2">
+<div class="hhead"><h1 id="h-h1"></h1><p class="lead" id="h-lead"></p></div>
+<h2 class="hsec" id="h-ex"></h2><div class="hlist" id="exlist"></div>
+<h2 class="hsec" id="h-wr">Writing</h2><div class="hlist" id="wrlist"></div>
+<h2 class="hsec" id="h-sets"></h2><div class="hlist" id="sets"></div>
+<p class="private"><a href="life/" id="plink"></a></p>
 </section>
 </main>
 
 <main id="packv" hidden>
 <div class="frame">
 <div class="crumb" id="crumb"></div>
-<div class="phead"><div><div class="eyebrow" id="kick"></div><h1 id="h1"></h1><p class="lead" id="lead"></p><div class="facts" id="facts"></div><dl class="scope" id="scope"></dl></div><aside class="prog" id="prog"></aside></div>
+<div class="phead2"><h1 id="h1"></h1><p class="pmeta" id="pmeta"></p><p class="pprog" id="prog"></p>
+<details class="scope2"><summary id="scopeh"></summary><p class="lead" id="lead"></p><dl class="scope" id="scope"></dl></details></div>
 </div>
 <nav class="tabs"><div class="frame" role="tablist" id="tabs"></div></nav>
 <div class="frame">
@@ -737,7 +761,7 @@ EXTRA.forEach(p=>{p.V=p.V.map(a=>({ch:a[0],w:a[1],pos:a[2],tr:a[3],ar:a[4],en:a[
 
 /* ---------- INTERFACE TEXT ---------- */
 const UI={
-tr:{wrK:"Yeni · Writing",wrT:"B2 Writing: Opinion essay",wrD:"Giriş, thesis statement, topic sentence, sonuç ve linker kuralları; örnek essay'ler, alıştırmalar, süreli yazma odası ve Gemini değerlendirmesi.",wrGo:"Writing'e git",synOf:"şunun eş anlamlısı:",antOf:"şunun zıt anlamlısı:",pk4:"Artificial Intelligence · The Future · 21 kelime",setsH:"Kelime setleri",setsL:"Ünite ünite kelime çalışması: kartlar, kelime listesi, alıştırma ve deneme sınavı.",tySet:"Kelime seti",pk3:"Social Issues · 23 kelime · slayt alıştırmaları",exV:"25 soru: kelime, kelime formu, kalıplar ve slayt alıştırmaları",tagline:"Sınav hazırlık portalı",hkick:"B2 modülü · Hazırlık programı",hh1:"Modüldeki her sınav için ayrı bir hazırlık paketi",hlead:"Kelime çalışması, gerçek formatta süreli deneme sınavı ve her şıkkın ayrı ayrı açıklandığı alıştırmalar. Türkçe, İngilizce ve Arapça.",hside:["Nasıl kullanılır","Sınavını seç, önce kelimeleri çalış, sonra alıştırma yap ve süreli deneme sınavıyla kendini ölç. Yanlışların otomatik olarak Hatalarım listesine kaydedilir."],htl:"Modül sınavları",types:{pt:"Progress test",eom:"Modül sonu sınavı",prof:"Yeterlik sınavı"},avail:"Hazır",soon:"Hazırlanıyor",open:"Pakete git",soonBtn:"Yakında",pk1:"Unit 1–2 · Relative clauses",addw:"Ek kelime listesi dahil",feat:[["Kelime çalışması","Kartlar, aranabilir kelime listesi ve sesli telaffuz."],["Alıştırma","Anında geri bildirim ve her şık için ayrı açıklama."],["Deneme sınavı","25 soru, 30 dakika, sınav sonunda cevap anahtarı."],["Hatalarım","Yanlış yaptığın sorular kaydedilir, sadece onları tekrar çöz."]],
+tr:{homeL:"Ana sayfa",hlead2:"Sınavlarına, kelimelerine ve writing'e tek yerden çalış.",exSec:"Sınavlar",setsH2:"Kelime setleri",soonRow:"Yakında",plink:"Zeynep için hazırlık sayfası (şifreli)",scopeH:"Sınav kapsamı",wordsN:"kelime",wrK:"Yeni · Writing",wrT:"B2 Writing: Opinion essay",wrD:"Giriş, thesis statement, topic sentence, sonuç ve linker kuralları; örnek essay'ler, alıştırmalar, süreli yazma odası ve Gemini değerlendirmesi.",wrGo:"Writing'e git",synOf:"şunun eş anlamlısı:",antOf:"şunun zıt anlamlısı:",pk4:"Artificial Intelligence · The Future · 21 kelime",setsH:"Kelime setleri",setsL:"Ünite ünite kelime çalışması: kartlar, kelime listesi, alıştırma ve deneme sınavı.",tySet:"Kelime seti",pk3:"Social Issues · 23 kelime · slayt alıştırmaları",exV:"25 soru: kelime, kelime formu, kalıplar ve slayt alıştırmaları",tagline:"Sınav hazırlık portalı",hkick:"B2 modülü · Hazırlık programı",hh1:"Modüldeki her sınav için ayrı bir hazırlık paketi",hlead:"Kelime çalışması, gerçek formatta süreli deneme sınavı ve her şıkkın ayrı ayrı açıklandığı alıştırmalar. Türkçe, İngilizce ve Arapça.",hside:["Nasıl kullanılır","Sınavını seç, önce kelimeleri çalış, sonra alıştırma yap ve süreli deneme sınavıyla kendini ölç. Yanlışların otomatik olarak Hatalarım listesine kaydedilir."],htl:"Modül sınavları",types:{pt:"Progress test",eom:"Modül sonu sınavı",prof:"Yeterlik sınavı"},avail:"Hazır",soon:"Hazırlanıyor",open:"Pakete git",soonBtn:"Yakında",pk1:"Unit 1–2 · Relative clauses",addw:"Ek kelime listesi dahil",feat:[["Kelime çalışması","Kartlar, aranabilir kelime listesi ve sesli telaffuz."],["Alıştırma","Anında geri bildirim ve her şık için ayrı açıklama."],["Deneme sınavı","25 soru, 30 dakika, sınav sonunda cevap anahtarı."],["Hatalarım","Yanlış yaptığın sorular kaydedilir, sadece onları tekrar çöz."]],
 crumb:"Sınavlar",kick:"Progress Test 1 · Hazırlık paketi",h1:"Progress Test 1",lead:"Mentora English B2, Unit 1 (Sport) ve Unit 2 (Psychology), Chapter 1–2. Sınav yüz yüze yapılır.",facts:[["25","soru"],["×4","puan çarpanı"],["30","dakika"],["Yok","telafi sınavı"]],scope:[["Reading","Temaya bağlı, ayrıntılı okuma"],["Vocabulary","Unit 1 Sport · Unit 2 Psychology, Chapter 1–2"],["Grammar","Defining ve non-defining relative clauses, pronoun'un atılması, durumu anlatan which"]],progT:"İlerlemen",words:"kelime",kKnown:"Bilinen kelime",kPrac:"En iyi alıştırma",kExam:"En iyi deneme",
 tabs:{cards:"Kartlar",list:"Kelime listesi",practice:"Alıştırma",exam:"Deneme sınavı",gram:"Gramer",mist:"Hatalarım"},
 all:"Hepsi",learn:"Bilmediklerim",tap:"Anlamı için dokun",forms:"Formlar",prev:"Geri",flip:"Çevir",next:"İleri",shuf:"Karıştır",know:"Biliyorum",unknow:"Bilmiyorum",say:"Dinle",knownMark:"Biliniyor",done:"Bu filtrede çalışılacak kelime kalmadı.",flipLabel:"Kartı çevir",kbd1:"Klavye: <kbd>Boşluk</kbd> çevir · <kbd>←</kbd><kbd>→</kbd> gezin · <kbd>K</kbd> biliyorum",
@@ -747,7 +771,7 @@ msg:[[80,"Sınava hazırsın. Yanlışlarını bir kez daha gözden geçir."],[6
 exH:"Deneme sınavı",exList:["25 soru: kelime, kelime formu, kalıplar ve gramer","30 dakika süre; süre bitince sınav otomatik teslim edilir","Sınav bitene kadar doğru cevaplar gösterilmez","Sorular arasında gezinebilir, cevabını değiştirebilirsin","Puan 100 üzerinden hesaplanır"],start:"Sınavı başlat",left:"Kalan süre",answered:"Cevaplanan",finish:"Sınavı bitir",sure:"boş soru var. Yine de bitirmek istiyor musun?",yes:"Evet, bitir",no:"Sınava dön",timeup:"Süre doldu, sınav teslim edildi.",key:"Cevap anahtarı",outOf:"/ 100",
 mH:"Hatalarım",mEmpty:"Henüz kayıtlı hatan yok. Alıştırmada veya deneme sınavında yanlış yaptığın sorular burada toplanır.",mCount:"soru tekrar bekliyor",mRetry:"Hatalarımı çöz",mClear:"Listeyi temizle",mNote:"Bir soruyu doğru çözdüğünde listeden çıkar.",mMode:"Hatalarım",
 foot:"B2 Prep · Modül sınavlarına hazırlık için bağımsız çalışma portalı. İçerik B2 kelime listesine ve programdaki gramer konularına göre hazırlanır.",foot2:"Öğrenci projesidir; herhangi bir üniversiteyle resmî bağlantısı yoktur. İlerlemen yalnızca bu cihazda saklanır."},
-en:{wrK:"New · Writing",wrT:"B2 Writing: Opinion essay",wrD:"Introductions, thesis statements, topic sentences, conclusions and linkers; model essays, exercises, a timed writing room and Gemini feedback.",wrGo:"Open Writing",synOf:"a synonym of",antOf:"the opposite of",pk4:"Artificial Intelligence · The Future · 21 words",setsH:"Vocabulary sets",setsL:"Unit-by-unit vocabulary study: flashcards, word list, practice and a mock exam.",tySet:"Vocabulary set",pk3:"Social Issues · 23 words · slide exercises",exV:"25 questions: vocabulary, word forms, collocations and slide exercises",tagline:"Exam preparation portal",hkick:"B2 module · Preparation programme",hh1:"A preparation pack for every exam in the module",hlead:"Vocabulary study, timed mock exams in the real format, and practice where every option is explained. In Turkish, English and Arabic.",hside:["How to use it","Choose your exam, study the words first, then practise and test yourself with a timed mock exam. Your mistakes are saved automatically to My mistakes."],htl:"Module assessments",types:{pt:"Progress test",eom:"End-of-module exam",prof:"Proficiency exam"},avail:"Available",soon:"In preparation",open:"Open pack",soonBtn:"Coming soon",pk1:"Units 1–2 · Relative clauses",addw:"Includes the additional word list",feat:[["Vocabulary","Flashcards, a searchable word list and audio pronunciation."],["Practice","Instant feedback and an explanation for every option."],["Mock exam","25 questions, 30 minutes, answer key at the end."],["My mistakes","Questions you got wrong are saved so you can retry only those."]],
+en:{homeL:"Home",hlead2:"Study for your exams, vocabulary and writing in one place.",exSec:"Exams",setsH2:"Vocabulary sets",soonRow:"Coming soon",plink:"Zeynep's study page (password protected)",scopeH:"What the test covers",wordsN:"words",wrK:"New · Writing",wrT:"B2 Writing: Opinion essay",wrD:"Introductions, thesis statements, topic sentences, conclusions and linkers; model essays, exercises, a timed writing room and Gemini feedback.",wrGo:"Open Writing",synOf:"a synonym of",antOf:"the opposite of",pk4:"Artificial Intelligence · The Future · 21 words",setsH:"Vocabulary sets",setsL:"Unit-by-unit vocabulary study: flashcards, word list, practice and a mock exam.",tySet:"Vocabulary set",pk3:"Social Issues · 23 words · slide exercises",exV:"25 questions: vocabulary, word forms, collocations and slide exercises",tagline:"Exam preparation portal",hkick:"B2 module · Preparation programme",hh1:"A preparation pack for every exam in the module",hlead:"Vocabulary study, timed mock exams in the real format, and practice where every option is explained. In Turkish, English and Arabic.",hside:["How to use it","Choose your exam, study the words first, then practise and test yourself with a timed mock exam. Your mistakes are saved automatically to My mistakes."],htl:"Module assessments",types:{pt:"Progress test",eom:"End-of-module exam",prof:"Proficiency exam"},avail:"Available",soon:"In preparation",open:"Open pack",soonBtn:"Coming soon",pk1:"Units 1–2 · Relative clauses",addw:"Includes the additional word list",feat:[["Vocabulary","Flashcards, a searchable word list and audio pronunciation."],["Practice","Instant feedback and an explanation for every option."],["Mock exam","25 questions, 30 minutes, answer key at the end."],["My mistakes","Questions you got wrong are saved so you can retry only those."]],
 crumb:"Exams",kick:"Progress Test 1 · Preparation pack",h1:"Progress Test 1",lead:"Mentora English B2, Unit 1 (Sport) and Unit 2 (Psychology), Chapters 1–2. The test is face-to-face.",facts:[["25","questions"],["×4","score multiplier"],["30","minutes"],["None","make-up exams"]],scope:[["Reading","A theme-related, detailed reading"],["Vocabulary","Unit 1 Sport · Unit 2 Psychology, Chapters 1–2"],["Grammar","Defining and non-defining relative clauses, omitting the pronoun, which referring to a situation"]],progT:"Your progress",words:"words",kKnown:"Words known",kPrac:"Best practice",kExam:"Best mock exam",
 tabs:{cards:"Flashcards",list:"Word list",practice:"Practice",exam:"Mock exam",gram:"Grammar",mist:"My mistakes"},
 all:"All",learn:"Still learning",tap:"Tap to reveal",forms:"Word forms",prev:"Back",flip:"Flip",next:"Next",shuf:"Shuffle",know:"I know it",unknow:"Not yet",say:"Listen",knownMark:"Known",done:"No words left to study in this filter.",flipLabel:"Flip card",kbd1:"Keyboard: <kbd>Space</kbd> flip · <kbd>←</kbd><kbd>→</kbd> move · <kbd>K</kbd> I know it",
@@ -757,7 +781,7 @@ msg:[[80,"You are ready for the test. Have one more look at your mistakes."],[60
 exH:"Mock exam",exList:["25 questions: vocabulary, word forms, collocations and grammar","30 minutes; the exam is submitted automatically when time runs out","Correct answers are hidden until you finish","You can move between questions and change your answers","Your score is calculated out of 100"],start:"Start the exam",left:"Time left",answered:"Answered",finish:"Finish exam",sure:"questions are blank. Finish anyway?",yes:"Yes, finish",no:"Back to the exam",timeup:"Time is up. Your exam has been submitted.",key:"Answer key",outOf:"/ 100",
 mH:"My mistakes",mEmpty:"No saved mistakes yet. Questions you get wrong in practice or in the mock exam will appear here.",mCount:"questions to review",mRetry:"Retry my mistakes",mClear:"Clear the list",mNote:"A question leaves the list once you answer it correctly.",mMode:"My mistakes",
 foot:"B2 Prep · An independent study portal for the B2 module exams. Content follows the B2 word list and the grammar points in the syllabus.",foot2:"A student project, not affiliated with any university. Your progress is stored on this device only."},
-ar:{wrK:"جديد · الكتابة",wrT:"كتابة B2: مقال الرأي",wrD:"المقدمة، جملة الأطروحة، الجمل الرئيسية، الخاتمة وأدوات الربط؛ مقالات نموذجية، تمارين، غرفة كتابة مؤقّتة وتقييم Gemini.",wrGo:"افتح قسم الكتابة",synOf:"مرادف لـ",antOf:"عكس",pk4:"الذكاء الاصطناعي · المستقبل · 21 كلمة",setsH:"مجموعات المفردات",setsL:"دراسة المفردات وحدةً وحدة: بطاقات، قائمة كلمات، تمارين واختبار تجريبي.",tySet:"مجموعة مفردات",pk3:"القضايا الاجتماعية · 23 كلمة · تمارين الشرائح",exV:"25 سؤالًا: مفردات، صيغ الكلمات، متلازمات وتمارين الشرائح",tagline:"بوابة التحضير للاختبارات",hkick:"وحدة B2 · برنامج التحضير",hh1:"حزمة تحضير لكل اختبار في الوحدة",hlead:"دراسة المفردات، واختبارات تجريبية مؤقّتة بنفس صيغة الامتحان، وتمارين يُشرح فيها كل خيار على حدة. بالتركية والإنجليزية والعربية.",hside:["طريقة الاستخدام","اختر اختبارك، وادرس الكلمات أولًا، ثم تدرّب وقِس مستواك باختبار تجريبي مؤقّت. تُحفظ أخطاؤك تلقائيًا في قائمة أخطائي."],htl:"اختبارات الوحدة",types:{pt:"اختبار تقدّم",eom:"اختبار نهاية الوحدة",prof:"اختبار الكفاءة"},avail:"متاح",soon:"قيد الإعداد",open:"افتح الحزمة",soonBtn:"قريبًا",pk1:"الوحدتان 1–2 · جمل الصلة",addw:"تشمل قائمة الكلمات الإضافية",feat:[["المفردات","بطاقات، وقائمة كلمات قابلة للبحث، ونطق صوتي."],["التمارين","تصحيح فوري وشرح لكل خيار."],["اختبار تجريبي","25 سؤالًا، 30 دقيقة، ومفتاح الإجابات في النهاية."],["أخطائي","تُحفظ الأسئلة التي أخطأت فيها لتعيد حلّها وحدها."]],
+ar:{homeL:"الرئيسية",hlead2:"ادرس لاختباراتك ومفرداتك والكتابة في مكان واحد.",exSec:"الاختبارات",setsH2:"مجموعات المفردات",soonRow:"قريبًا",plink:"صفحة زينب للتحضير (محمية بكلمة مرور)",scopeH:"محتوى الاختبار",wordsN:"كلمة",wrK:"جديد · الكتابة",wrT:"كتابة B2: مقال الرأي",wrD:"المقدمة، جملة الأطروحة، الجمل الرئيسية، الخاتمة وأدوات الربط؛ مقالات نموذجية، تمارين، غرفة كتابة مؤقّتة وتقييم Gemini.",wrGo:"افتح قسم الكتابة",synOf:"مرادف لـ",antOf:"عكس",pk4:"الذكاء الاصطناعي · المستقبل · 21 كلمة",setsH:"مجموعات المفردات",setsL:"دراسة المفردات وحدةً وحدة: بطاقات، قائمة كلمات، تمارين واختبار تجريبي.",tySet:"مجموعة مفردات",pk3:"القضايا الاجتماعية · 23 كلمة · تمارين الشرائح",exV:"25 سؤالًا: مفردات، صيغ الكلمات، متلازمات وتمارين الشرائح",tagline:"بوابة التحضير للاختبارات",hkick:"وحدة B2 · برنامج التحضير",hh1:"حزمة تحضير لكل اختبار في الوحدة",hlead:"دراسة المفردات، واختبارات تجريبية مؤقّتة بنفس صيغة الامتحان، وتمارين يُشرح فيها كل خيار على حدة. بالتركية والإنجليزية والعربية.",hside:["طريقة الاستخدام","اختر اختبارك، وادرس الكلمات أولًا، ثم تدرّب وقِس مستواك باختبار تجريبي مؤقّت. تُحفظ أخطاؤك تلقائيًا في قائمة أخطائي."],htl:"اختبارات الوحدة",types:{pt:"اختبار تقدّم",eom:"اختبار نهاية الوحدة",prof:"اختبار الكفاءة"},avail:"متاح",soon:"قيد الإعداد",open:"افتح الحزمة",soonBtn:"قريبًا",pk1:"الوحدتان 1–2 · جمل الصلة",addw:"تشمل قائمة الكلمات الإضافية",feat:[["المفردات","بطاقات، وقائمة كلمات قابلة للبحث، ونطق صوتي."],["التمارين","تصحيح فوري وشرح لكل خيار."],["اختبار تجريبي","25 سؤالًا، 30 دقيقة، ومفتاح الإجابات في النهاية."],["أخطائي","تُحفظ الأسئلة التي أخطأت فيها لتعيد حلّها وحدها."]],
 crumb:"الاختبارات",kick:"اختبار التقدّم 1 · حزمة التحضير",h1:"اختبار التقدّم 1",lead:"Mentora English B2، الوحدة 1 (الرياضة) والوحدة 2 (علم النفس)، الفصلان 1–2. يُجرى الاختبار حضوريًا.",facts:[["25","سؤالًا"],["×4","مضاعف الدرجة"],["30","دقيقة"],["لا","امتحان تعويضي"]],scope:[["Reading","نص قراءة مفصّل مرتبط بموضوع الوحدة"],["Vocabulary","الوحدة 1 الرياضة · الوحدة 2 علم النفس، الفصلان 1–2"],["Grammar","جمل الصلة التعريفية وغير التعريفية، حذف الضمير، which للإشارة إلى موقف"]],progT:"تقدّمك",words:"كلمة",kKnown:"كلمات محفوظة",kPrac:"أفضل تمرين",kExam:"أفضل اختبار تجريبي",
 tabs:{cards:"البطاقات",list:"قائمة الكلمات",practice:"التمارين",exam:"اختبار تجريبي",gram:"القواعد",mist:"أخطائي"},
 all:"الكل",learn:"قيد التعلّم",tap:"اضغط لإظهار المعنى",forms:"صيغ الكلمة",prev:"السابق",flip:"اقلب",next:"التالي",shuf:"خلط",know:"أعرفها",unknow:"ليس بعد",say:"استمع",knownMark:"محفوظة",done:"لا توجد كلمات متبقية في هذا التصنيف.",flipLabel:"اقلب البطاقة",kbd1:"لوحة المفاتيح: <kbd>Space</kbd> قلب · <kbd>←</kbd><kbd>→</kbd> تنقّل · <kbd>K</kbd> أعرفها",
@@ -801,21 +825,20 @@ function say(w){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtteranc
 
 /* ---------- home ---------- */
 function renderHome(){
-$('#h-kick').textContent=t('hkick');$('#h-h1').textContent=t('hh1');$('#h-lead').textContent=t('hlead');
-$('#h-side').innerHTML=`<b>${t('hside')[0]}</b>${t('hside')[1]}`;$('#h-tl').textContent=t('htl');
-$('#tl').innerHTML=PACKS.filter(p=>p.type!=='set').map(p=>`<li class="${p.soon?'':'on'}"><span class="dot"></span><span class="st">${p.soon?t('soon'):t('avail')}</span><span class="nm">${esc(p.name[lang])}</span><span class="ty">${t('types')[p.type]}</span>${p.desc?`<span class="sc">${t(p.desc)}</span>`:p.note?`<span class="sc">${t(p.note)}</span>`:''}${p.soon?`<span class="ghost">${t('soonBtn')}</span>`:`<a href="#${p.id}">${t('open')}</a>`}</li>`).join('');
-$('#wcard').innerHTML=`<span><span class="k">${t('wrK')}</span><b>${t('wrT')}</b><span class="d">${t('wrD')}</span></span><span class="go">${t('wrGo')}</span>`;
-$('#h-sets').textContent=t('setsH');$('#h-setsl').textContent=t('setsL');
-$('#sets').innerHTML=PACKS.filter(p=>p.type==='set').map(p=>`<a class="setc" href="#${p.id}"><span class="ty">${t('tySet')}</span><span class="nm">${esc(p.name[lang])}</span><span class="ds">${p.descTxt?p.descTxt[lang]:t(p.desc)}</span><span class="go">${t('open')}</span></a>`).join('');
-$('#feat').innerHTML=t('feat').map((f,i)=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}
+$('#h-h1').textContent='B2 Prep';$('#h-lead').textContent=t('hlead2');
+$('#h-ex').textContent=t('exSec');$('#h-sets').textContent=t('setsH2');$('#plink').textContent=t('plink');
+const ex=PACKS.filter(p=>p.type!=='set');
+$('#exlist').innerHTML=ex.filter(p=>!p.soon).map(p=>`<a class="hrow" href="#${p.id}"><span><b>${esc(p.name[lang])}</b><small>${t(p.desc)}</small></span><span class="arr">→</span></a>`).join('')+ex.filter(p=>p.soon).map(p=>`<div class="hrow soon"><span><b>${esc(p.name[lang])}</b>${p.note?`<small>${t(p.note)}</small>`:''}</span><span class="badge">${t('soonRow')}</span></div>`).join('');
+$('#wrlist').innerHTML=`<a class="hrow" href="#writing"><span><b>${t('wrT')}</b><small>${t('wrD')}</small></span><span class="arr">→</span></a>`;
+$('#sets').innerHTML=PACKS.filter(p=>p.type==='set').map(p=>`<a class="hrow" href="#${p.id}"><span><b>${esc(p.name[lang])}</b><small>${p.descTxt?p.descTxt[lang]:t(p.desc)}</small></span><span class="arr">→</span></a>`).join('')}
 
 /* ---------- pack header ---------- */
 let tab=st.get('pp_tab2','cards');if(!['cards','list','practice','exam','gram','mist'].includes(tab))tab='cards';
 function renderPackHead(){
-$('#crumb').innerHTML=`<button id="crumb-b">${t('crumb')}</button> / ${esc(P.name[lang])}`;$('#crumb-b').addEventListener('click',()=>{location.hash=''});
+$('#crumb').innerHTML=`<button id="crumb-b">← ${t('homeL')}</button>`;$('#crumb-b').addEventListener('click',()=>{location.hash=''});
 const M=P.meta?P.meta[lang]:UI[lang];
-$('#kick').textContent=M.kick;$('#h1').textContent=P.name[lang];$('#lead').textContent=M.lead;
-$('#facts').innerHTML=M.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+$('#h1').textContent=P.name[lang];$('#lead').textContent=M.lead;$('#scopeh').textContent=t('scopeH');
+$('#pmeta').textContent=M.facts.map(f=>/^[\d×~]/.test(f[0])?f[0]+' '+f[1]:f[1]+': '+f[0]).join(' · ');
 $('#scope').innerHTML=M.scope.map(s=>`<div><dt dir="ltr">${s[0]}</dt><dd style="margin:0">${s[1]}</dd></div>`).join('');
 renderTabs();renderProg()}
 function renderTabs(){const mc=mist().length;
@@ -823,9 +846,8 @@ if(tab==='gram'&&!P.GRAM)tab='cards';
 $('#tabs').innerHTML=Object.entries(t('tabs')).filter(([k])=>k!=='gram'||P.GRAM).map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${l}${k==='mist'&&mc?`<span class="n">${mc}</span>`:''}</button>`).join('');
 ['cards','list','practice','exam','gram','mist'].forEach(id=>$('#p-'+id).hidden=id!==tab)}
 function renderProg(){if(!P)return;
-const rows=Object.keys(CHN).map(c=>{const all=V.filter(v=>v.ch===c),k=all.filter(v=>known.has(v.w)).length;return `<div class="mrow"><span dir="ltr">${c} · ${CHN[c]}</span><span class="tr"><i style="width:${k/all.length*100}%"></i></span><b dir="ltr">${k}/${all.length}</b></div>`}).join('');
 const bp=Math.max(0,...Object.values(st.get(pk('pp_best'),{}))),be=st.get(pk('pp_bestE'),0);
-$('#prog').innerHTML=`<h3>${t('progT')}</h3>${rows}<div class="kpis"><div><b dir="ltr">${known.size}<small style="font-size:14px;color:var(--mut)">/${V.length}</small></b><span>${t('kKnown')}</span></div><div><b dir="ltr">${bp?bp+'%':'–'}</b><span>${t('kPrac')}</span></div><div><b dir="ltr">${be||'–'}</b><span>${t('kExam')}</span></div></div>`}
+$('#prog').innerHTML=`${t('kKnown')}: <b dir="ltr">${known.size}/${V.length}</b> · ${t('kPrac')}: <b dir="ltr">${bp?bp+'%':'–'}</b> · ${t('kExam')}: <b dir="ltr">${be||'–'}</b>`}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;st.set('pp_tab2',tab);renderTabs();if(tab==='mist')renderMist();if(tab==='list')renderList()});
 
 /* ---------- flashcards ---------- */
@@ -1134,7 +1156,7 @@ const escW=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const legendW=keys=>`<p class="legendw">${keys.map(k=>`<span class="pt ${k}">${PTN[k]}</span>`).join(' ')}</p>`;
 let WQ={};
 
-function wHead(sec){return `<div class="crumb"><button id="wcrumb">${t('crumb')}</button> / Writing</div>
+function wHead(sec){return `<div class="crumb"><button id="wcrumb">← ${t('homeL')}</button></div>
 <div class="whero"><div><div class="eyebrow">B2 Writing · Opinion essay</div><h1>How to write a full-mark opinion essay</h1><p class="lead">Structure, thesis statements, topic sentences, linkers and conclusions, with original examples, interactive exercises, a timed practice room and AI feedback.</p></div></div>
 <nav class="wtabs" aria-label="Writing sections">${WR.sections.map(([k,l],i)=>`<a href="#writing-${k}" class="${k===sec?'on':''}"><small>${i+1}</small>${l}</a>`).join('')}</nav>`}
 
