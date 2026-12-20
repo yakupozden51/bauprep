@@ -295,6 +295,7 @@ table.stack thead{display:none}table.stack tr{display:grid;padding:12px 0;border
 }
 @media(max-width:520px){.setgrid{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}.fc{padding:24px 20px 46px}.fc .foot{inset-inline:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.lp .lp-top{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}.lp .lp-ctl{margin:10px 0 4px;align-items:center}.lp .lp-rt{font-size:13px;display:inline-flex;gap:6px;align-items:center}.lp select{font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:inherit}.lp .lp-h{font-size:13px;margin:6px 0}.lp details{margin-top:6px}.lp summary{cursor:pointer;font-weight:600}.lp .lp-line{font-family:Newsreader,Georgia,serif;font-size:16px;line-height:1.5;margin:6px 0;padding:2px 6px;border-radius:6px}.lp .lp-line.cur{background:#fde68a55}
 .pass{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--card);text-align:left}.pass summary{cursor:pointer;font-weight:600}.pass p{font-family:Newsreader,Georgia,serif;font-size:16px;line-height:1.55;margin:8px 0}.pass mark{background:#fde68a;padding:0 2px;border-radius:3px}
 </style></head><body>
 <header class="top"><div class="frame">
@@ -1516,6 +1517,436 @@ mH:"أخطائي",mEmpty:"لا توجد أخطاء محفوظة بعد. ستظه
 foot:"B2 Prep · بوابة دراسية مستقلة للتحضير لاختبارات وحدة B2. المحتوى مبني على قائمة مفردات B2 وموضوعات القواعد في المنهج.",foot2:"مشروع طلابي، غير تابع رسميًا لأي جامعة. يُحفظ تقدّمك على هذا الجهاز فقط."}
 };
 
+/* ---------- PROGRESS TEST 3 · PAST PERFECT · CONDITIONALS 2 & 3 · WISH ---------- */
+Object.assign(R,{
+PP_OK:["İki geçmiş olaydan ÖNCE olanı past perfect (had + V3) ile anlatırız.","Of two past actions, the one that happened FIRST takes the past perfect (had + V3).","من بين حدثين في الماضي، الحدث الذي وقع أولًا يأخذ الماضي التام (had + V3)."],
+PP_BY_OK:["By the time / before + geçmiş zaman: diğer olay o andan önce bitmişti → had + V3.","By the time / before + past: the other action was already finished → had + V3.","By the time / before + ماضٍ: الحدث الآخر كان قد انتهى ← had + V3."],
+PP_SP:["Simple past kullanılmış ama bu olay diğer geçmiş olaydan ÖNCE oldu. 'Önceden olmuştu' anlamı için had + V3 gerekir.","This uses the simple past, but the action happened BEFORE the other past action. For 'had already happened' you need had + V3.","استُخدم الماضي البسيط، لكن هذا الحدث وقع قبل الحدث الماضي الآخر؛ نحتاج had + V3."],
+PP_PRES:["Present perfect (have/has + V3) şimdiyle bağlantılıdır. Geçmişte anlatılan bir olayda (arrived, was, told) kullanılmaz.","The present perfect (have/has + V3) is linked to now. It cannot be used inside a story told in the past (arrived, was, told).","المضارع التام (have/has + V3) مرتبط بالحاضر، ولا يُستخدم في حدث يُروى في الماضي."],
+PP_PRESENT:["Present simple geçmişte olmuş bir olay için kullanılamaz; cümlenin geri kalanı geçmiş zamanda.","The present simple cannot describe a finished past action; the rest of the sentence is in the past.","لا يصف المضارع البسيط حدثًا انتهى في الماضي؛ بقية الجملة في الماضي."],
+PP_FORM:["Yapı yanlış. Past perfect = had + fiilin 3. hali (had gone, had seen, had flown).","Wrong form. Past perfect = had + past participle (had gone, had seen, had flown).","الصيغة خاطئة. الماضي التام = had + التصريف الثالث (had gone, had seen)."],
+PP_ORDER:["Past perfect önce olan olaya gelir. Burada önce misafirler gitti, sonra biz vardık; had + V3 'gitmek' fiilinde olmalı.","The past perfect goes on the action that happened first. The guests left first, then we arrived, so 'leave' needs had + V3.","يأتي الماضي التام مع الحدث الأول. الضيوف غادروا أولًا ثم وصلنا، لذا يأخذ leave صيغة had + V3."],
+PP_FIRST:["'It was the first / second time …' kalıbından sonra past perfect gelir: It was the first time I had seen…","After 'It was the first / second time …' we use the past perfect: It was the first time I had seen…","بعد 'It was the first time …' نستخدم الماضي التام: It was the first time I had seen…"],
+PS_SEQ_OK:["Olaylar art arda oluyorsa (zil çaldı → kitapları kapattılar) iki tarafta da simple past kullanılır.","When actions happen one right after the other (the bell rang → they closed their books), both are in the simple past.","عندما تقع الأحداث واحدًا تلو الآخر نستخدم الماضي البسيط في الطرفين."],
+PS_SEQ:["had closed 'zil çalmadan önce zaten kapatmışlardı' demek olur; ama cümle zil çalınca yapılanları anlatıyor (and left).","had closed would mean 'they had already closed them before the bell'; the sentence describes what they did when it rang (and left).","had closed تعني أنهم أغلقوها قبل الجرس؛ لكن الجملة تصف ما فعلوه عندما رنّ (and left)."],
+WOULD_X:["would burada anlamsız: cümlede gerçek dışı bir koşul yok, geçmişte olmuş bir olay anlatılıyor.","would makes no sense here: there is no unreal condition, the sentence describes a real past event.","لا معنى لـ would هنا: لا يوجد شرط غير حقيقي، بل حدث حقيقي في الماضي."],
+FORM_X:["Bu yapı dilbilgisel olarak yanlış.","This form is grammatically wrong.","هذه الصيغة خاطئة نحويًا."],
+C2_OK:["2. tip (şimdi/gelecekte gerçek dışı): If + past simple, would + V1.","Second conditional (unreal now or in the future): If + past simple, would + base verb.","الشرط الثاني (غير حقيقي في الحاضر/المستقبل): If + ماضٍ بسيط، would + فعل مجرد."],
+C2_WERE_OK:["2. tip if kısmında be fiili bütün öznelerle were olabilir: If I were you… (tavsiye kalıbı).","In a second conditional, be can be were for every subject: If I were you… (giving advice).","في الشرط الثاني يمكن أن يكون be بصيغة were مع كل الضمائر: If I were you…"],
+C2_PRES:["If kısmında present simple 1. tip olur (gerçek ihtimal). Ana cümlede would var, yani durum gerçek dışı: past simple gerekir.","A present tense after if makes a first conditional (a real possibility). The main clause has would, so the situation is unreal: use the past simple.","المضارع بعد if يجعلها شرطًا أول (احتمال حقيقي). في الجملة الرئيسية would، لذا نحتاج الماضي البسيط."],
+C2_IFWOULD:["if'li kısımda will / would kullanılmaz. Koşul kısmına past simple gelir.","will / would are not used in the if-clause. The condition takes the past simple.","لا تُستخدم will / would في جملة if؛ يأتي الماضي البسيط في الشرط."],
+C2_WILL:["will gerçek bir ihtimal (1. tip) içindir. Koşul gerçek dışı olduğu için ana cümlede would gerekir.","will is for a real possibility (first conditional). The condition is unreal, so the main clause needs would.","will للاحتمال الحقيقي (الشرط الأول). الشرط هنا غير حقيقي، لذا نحتاج would."],
+C2_MAIN:["2. tipte ana cümle would + V1 olmalı (would see, wouldn't take).","In a second conditional the main clause needs would + base verb (would see, wouldn't take).","في الشرط الثاني تحتاج الجملة الرئيسية would + فعل مجرد."],
+C2_TIME:["Bu 3. tip yapısı (had V3 / would have V3) geçmişi anlatır. Cümle şimdiki ya da genel bir durumdan bahsediyor → 2. tip.","This third-conditional form (had V3 / would have V3) is about the past. The sentence is about a present or general situation → second conditional.","هذه صيغة الشرط الثالث وتتحدث عن الماضي. الجملة عن وضع حالي أو عام ← الشرط الثاني."],
+C3_OK:["3. tip (geçmişte olmadı, hayal ediyoruz): If + had V3, would have + V3.","Third conditional (it did not happen; we imagine the past): If + had V3, would have + V3.","الشرط الثالث (لم يحدث في الماضي ونتخيّله): If + had V3، would have + V3."],
+C3_MAIN:["3. tipte ana cümle would have + V3 olmalı (would have passed, wouldn't have gone).","In a third conditional the main clause must be would have + V3 (would have passed, wouldn't have gone).","في الشرط الثالث يجب أن تكون الجملة الرئيسية would have + V3."],
+C3_IF:["3. tipte if kısmı had + V3 olmalı. would have ya da simple past if kısmına gelmez.","In a third conditional the if-clause must be had + V3. would have or the simple past cannot go there.","في الشرط الثالث تكون جملة if بصيغة had + V3، ولا تأتي فيها would have أو الماضي البسيط."],
+C3_FORM:["have'den sonra fiilin 3. hali gelir: would have gone / passed (would have went / pass değil).","After have we use the past participle: would have gone / passed (not would have went / pass).","بعد have يأتي التصريف الثالث: would have gone وليس would have went."],
+INV_OK:["Had + özne + V3 = If + özne + had + V3. Resmî devrik koşul: Had I known = If I had known.","Had + subject + V3 = If + subject + had + V3. A formal inverted condition: Had I known = If I had known.","Had + فاعل + V3 = If + فاعل + had + V3: شرط مقلوب رسمي."],
+INV_IF:["If kullanırsan cümle 'If I had known' olmalı; 'If I known' eksik ve yanlış.","With if the sentence must be 'If I had known'; 'If I known' is incomplete.","مع if يجب أن تكون الجملة 'If I had known'؛ 'If I known' ناقصة."],
+INV_DID:["Devrik koşulda Did kullanılmaz; yalnızca Had + özne + V3 (Had I known).","Did is not used in an inverted condition; only Had + subject + V3 (Had I known).","لا تُستخدم Did في الشرط المقلوب؛ فقط Had + فاعل + V3."],
+MIX_OK:["Karışık tip: geçmişteki koşul (had V3) → şimdiki sonuç (would + V1). 'now' bunu gösteriyor.","Mixed conditional: a past condition (had V3) → a present result (would + verb). 'now' shows this.","شرط مختلط: شرط في الماضي (had V3) ← نتيجة في الحاضر (would + فعل). كلمة now تدل على ذلك."],
+MIX_NOW:["'now' şimdiki sonucu gösterir. would have + V3 geçmişteki sonuç için kullanılır.","'now' shows a present result. would have + V3 is for a result in the past.","كلمة now تدل على نتيجة حالية؛ would have + V3 للنتيجة في الماضي."],
+MIX2_OK:["Karışık tip: genel/şimdiki durum (weren't so shy) → geçmişteki sonuç (would have come, last night).","Mixed conditional: a general or present situation (weren't so shy) → a past result (would have come, last night).","شرط مختلط: وضع عام أو حالي ← نتيجة في الماضي (would have come, last night)."],
+MIX2_TIME:["'last night' geçmişi gösteriyor; sonuç would have + V3 olmalı.","'last night' points to the past, so the result must be would have + V3.","'last night' تدل على الماضي، لذا تكون النتيجة would have + V3."],
+UNLESS_OK:["unless = if … not. Ana cümle will ise unless + present simple: Unless you study = If you don't study.","unless = if … not. With will in the main clause, use unless + present simple: Unless you study = If you don't study.","unless = if … not. مع will في الجملة الرئيسية: unless + مضارع بسيط."],
+UNLESS_NEG:["unless zaten olumsuz anlam taşır. Yanına not eklersen anlam tersine döner (= if you study).","unless is already negative. Adding not reverses the meaning (= if you study).","unless تحمل معنى النفي أصلًا؛ إضافة not تعكس المعنى."],
+C1_PAST:["Ana cümle won't (1. tip, gerçek ihtimal). Koşul kısmı present simple olur, past simple değil.","The main clause has won't (first conditional, a real possibility), so the condition takes the present simple, not the past.","الجملة الرئيسية فيها won't (الشرط الأول)، لذا يأتي المضارع البسيط في الشرط."],
+W_PRES_OK:["Şimdiki bir durumdan şikâyet / istek: wish + past simple (I wish I had a car = keşke arabam olsa).","A wish about the present: wish + past simple (I wish I had a car).","تمنٍّ عن الحاضر: wish + ماضٍ بسيط (I wish I had a car)."],
+W_PAST_OK:["Geçmişteki bir şeyden pişmanlık: wish + past perfect (I wish I had gone = keşke gitseydim).","A regret about the past: wish + past perfect (I wish I had gone).","ندم على الماضي: wish + ماضٍ تام (I wish I had gone)."],
+W_WOULD_OK:["Başkasının davranışından şikâyet / değişmesini istemek: wish + kişi + would + V1.","Complaining about someone else's behaviour or wanting it to change: wish + person + would + verb.","الشكوى من سلوك شخص آخر أو تمنّي تغيّره: wish + شخص + would + فعل."],
+W_WOULD_SELF:["Kendin için 'I wish I would…' kullanılmaz. Şimdi için past simple / could, geçmiş için had + V3.","We do not say 'I wish I would…' about ourselves. Use past simple / could for now, had + V3 for the past.","لا نقول 'I wish I would…' عن أنفسنا: الماضي البسيط أو could للحاضر، و had + V3 للماضي."],
+W_COULD_OK:["Yetenekle ilgili istek: wish + could + V1 (I wish I could swim = keşke yüzebilsem).","A wish about ability: wish + could + verb (I wish I could swim).","تمنٍّ عن القدرة: wish + could + فعل (I wish I could swim)."],
+W_WERE_OK:["wish'ten sonra be fiili bütün öznelerle were olabilir: I wish I were taller.","After wish, be can be were for every subject: I wish I were taller.","بعد wish يمكن أن يكون be بصيغة were مع كل الضمائر."],
+W_PRESENT:["wish'ten sonra present tense gelmez; zaman bir adım geri kayar (have → had, can → could).","A present tense cannot follow wish; the tense moves one step back (have → had, can → could).","لا يأتي المضارع بعد wish؛ يرجع الزمن خطوة (have → had, can → could)."],
+W_WILL:["wish'ten sonra will gelmez; would, could ya da past simple gerekir.","will cannot follow wish; use would, could or the past simple.","لا تأتي will بعد wish؛ نستخدم would أو could أو الماضي البسيط."],
+W_PASTTIME:["Pişmanlık geçmişteki bir olayla ilgili (didn't go, yesterday). Geçmiş için wish + had + V3 gerekir.","The regret is about a past event (didn't go, yesterday). For the past, use wish + had + V3.","الندم على حدث في الماضي، لذا نحتاج wish + had + V3."],
+W_PRESTIME:["Bu past perfect geçmişteki pişmanlık içindir. Burada şimdiki bir durum / alışkanlık var.","This past perfect is for regrets about the past. Here the situation or habit is in the present.","الماضي التام هنا للندم على الماضي، لكن الوضع هنا حالي."],
+IFONLY_OK:["If only = I wish (daha güçlü). Aynı kural: geçmiş için had + V3.","If only = I wish (stronger). Same rule: had + V3 for the past.","If only = I wish (أقوى). القاعدة نفسها: had + V3 للماضي."],
+MEAN_REV:["Anlam ters. wish ile gerçekte olanın TERSİNİ isteriz: arabam yok → I wish I had a car.","The meaning is reversed. With wish we want the OPPOSITE of reality: I don't have a car → I wish I had a car.","المعنى معكوس. مع wish نتمنى عكس الواقع."],
+H_WRONG:["Konuşmada bu söylenmiyor ya da tam tersi söyleniyor. Transcript'i açıp ilgili cümleyi kontrol et.","The speakers do not say this, or they say the opposite. Open the transcript and check the line.","لم يقل المتحدثون هذا، أو قالوا عكسه. افتح النص وتحقّق من الجملة."]
+});
+
+const G3=[
+["By the time we got to the cinema, the film ___.",[["had already started","PP_BY_OK"],["has already started","PP_PRES"],["already starts","PP_PRESENT"],["would already start","WOULD_X"]]],
+["When I got to the station, the train ___, so I had to wait an hour for the next one.",[["had left","PP_OK"],["left","PP_SP"],["has left","PP_PRES"],["had leave","PP_FORM"]]],
+["She was nervous because she ___ on a plane before.",[["had never flown","PP_OK"],["never flew","PP_SP"],["has never flown","PP_PRES"],["had never flew","PP_FORM"]]],
+["After he ___ his homework, he went out with his friends.",[["had finished","PP_OK"],["has finished","PP_PRES"],["had finish","PP_FORM"],["finishes","PP_PRESENT"]]],
+["When the bell rang, the students ___ their books and left the room.",[["closed","PS_SEQ_OK"],["had closed","PS_SEQ"],["have closed","PP_PRES"],["were close","FORM_X"]]],
+["I didn't recognise him at first because he ___ a lot.",[["had changed","PP_OK"],["has changed","PP_PRES"],["changes","PP_PRESENT"],["had change","PP_FORM"]]],
+["The company finally admitted that it ___ children in its factories for years.",[["had employed","PP_OK"],["has employed","PP_PRES"],["employs","PP_PRESENT"],["had employ","PP_FORM"]]],
+["Choose the correct sentence.",[["When we arrived, the guests had already left.","PP_OK"],["When we arrived, the guests have already left.","PP_PRES"],["When we had arrived, the guests already left.","PP_ORDER"],["When we arrived, the guests had already leave.","PP_FORM"]]],
+["It was the first time I ___ such a remarkable view.",[["had seen","PP_FIRST"],["have seen","PP_PRES"],["saw","PP_FIRST"],["would see","WOULD_X"]]],
+["She told me she ___ the report the day before.",[["had sent","PP_OK"],["has sent","PP_PRES"],["sends","PP_PRESENT"],["had sending","PP_FORM"]]],
+["If I ___ more money, I would buy a new laptop.",[["had","C2_OK"],["have","C2_PRES"],["would have","C2_IFWOULD"],["will have","C2_IFWOULD"]]],
+["If I ___ you, I would apologise to her.",[["were","C2_WERE_OK"],["am","C2_PRES"],["would be","C2_IFWOULD"],["had been","C2_TIME"]]],
+["If she lived closer, we ___ each other more often.",[["would see","C2_OK"],["will see","C2_WILL"],["would have seen","C2_TIME"],["see","C2_MAIN"]]],
+["What would you do if you ___ a wallet in the street?",[["found","C2_OK"],["find","C2_PRES"],["would find","C2_IFWOULD"],["had found","C2_TIME"]]],
+["If people ___ more trustworthy, we wouldn't need so many laws.",[["were","C2_WERE_OK"],["are","C2_PRES"],["would be","C2_IFWOULD"],["had been","C2_TIME"]]],
+["I ___ that job if I were you; the working hours are terrible.",[["wouldn't take","C2_OK"],["won't take","C2_WILL"],["didn't take","C2_MAIN"],["wouldn't have taken","C2_TIME"]]],
+["Unless you ___ harder, you won't pass the test.",[["study","UNLESS_OK"],["don't study","UNLESS_NEG"],["would study","C2_IFWOULD"],["studied","C1_PAST"]]],
+["If robots ___ all our jobs, many people would be worse off.",[["took","C2_OK"],["take","C2_PRES"],["would take","C2_IFWOULD"],["had took","PP_FORM"]]],
+["If I had studied harder, I ___ the exam.",[["would have passed","C3_OK"],["would pass","C3_MAIN"],["will pass","C3_MAIN"],["would have pass","C3_FORM"]]],
+["If she ___ the bus, she wouldn't have been late.",[["hadn't missed","C3_OK"],["didn't miss","C3_IF"],["wouldn't have missed","C3_IF"],["hasn't missed","PP_PRES"]]],
+["We would have helped you if you ___ us.",[["had asked","C3_OK"],["asked","C3_IF"],["would have asked","C3_IF"],["have asked","PP_PRES"]]],
+["If the company had been honest, the workers ___ on strike last month.",[["wouldn't have gone","C3_OK"],["wouldn't go","C3_MAIN"],["won't go","C3_MAIN"],["wouldn't have went","C3_FORM"]]],
+["___ I known about the problem, I would have told you.",[["Had","INV_OK"],["If","INV_IF"],["Did","INV_DID"],["Would","C3_IF"]]],
+["Yesterday's match was a disaster. If our best player hadn't been injured, we ___.",[["would have won","C3_OK"],["would win","C3_MAIN"],["will win","C3_MAIN"],["had won","C3_MAIN"]]],
+["If the scientists ___ the side effects, they wouldn't have tested the drug on humans.",[["had foreseen","C3_OK"],["foresaw","C3_IF"],["would have foreseen","C3_IF"],["had foresaw","PP_FORM"]]],
+["If I had accepted that job in London, I ___ there now.",[["would be living","MIX_OK"],["would have lived","MIX_NOW"],["will live","C2_WILL"],["had lived","C3_MAIN"]]],
+["If she weren't so shy, she ___ to the party last night.",[["would have come","MIX2_OK"],["would come","MIX2_TIME"],["will come","C2_WILL"],["came","C3_MAIN"]]],
+["I don't have a car. I wish I ___ a car.",[["had","W_PRES_OK"],["have","W_PRESENT"],["didn't have","MEAN_REV"],["would have","W_WOULD_SELF"]]],
+["I didn't go to the concert. I wish I ___.",[["had gone","W_PAST_OK"],["went","W_PASTTIME"],["would go","W_WOULD_SELF"],["have gone","PP_PRES"]]],
+["I can't swim. I wish I ___ swim.",[["could","W_COULD_OK"],["can","W_PRESENT"],["would","W_WOULD_SELF"],["will","W_WILL"]]],
+["My neighbour plays loud music every night. I wish he ___ it.",[["would stop","W_WOULD_OK"],["stops","W_PRESENT"],["will stop","W_WILL"],["had stopped","W_PRESTIME"]]],
+["I'm only 1.60 m. I wish I ___ taller.",[["were","W_WERE_OK"],["am","W_PRESENT"],["will be","W_WILL"],["had been","W_PRESTIME"]]],
+["I said something cruel to her yesterday. I wish I ___ that.",[["hadn't said","W_PAST_OK"],["didn't say","W_PASTTIME"],["wouldn't say","W_WOULD_SELF"],["haven't said","PP_PRES"]]],
+["If only I ___ so much money last weekend! Now I'm broke.",[["hadn't spent","IFONLY_OK"],["didn't spend","W_PASTTIME"],["don't spend","W_PRESENT"],["wouldn't spend","W_WOULD_SELF"]]],
+["It has been raining for three days. I wish it ___.",[["would stop","W_WOULD_OK"],["will stop","W_WILL"],["has stopped","PP_PRES"],["stops","W_PRESENT"]]],
+["She lives far away from her parents. She wishes she ___ near her family.",[["lived","W_PRES_OK"],["lives","W_PRESENT"],["had lived","W_PRESTIME"],["will live","W_WILL"]]],
+["Choose the correct sentence.",[["I wish I had known about the meeting earlier.","W_PAST_OK"],["I wish I knew about the meeting yesterday.","W_PASTTIME"],["I wish I would know about the meeting.","W_WOULD_SELF"],["I wish I have known about the meeting.","PP_PRES"]]],
+["Choose the correct sentence.",[["If I were rich, I would travel the world.","C2_OK"],["If I would be rich, I would travel the world.","C2_IFWOULD"],["If I am rich, I would travel the world.","C2_PRES"],["If I were rich, I will travel the world.","C2_WILL"]]],
+["Choose the correct sentence.",[["If he had left earlier, he wouldn't have missed the flight.","C3_OK"],["If he would have left earlier, he wouldn't have missed the flight.","C3_IF"],["If he left earlier, he wouldn't have missed the flight.","C3_IF"],["If he had left earlier, he won't miss the flight.","C3_MAIN"]]],
+["\"I'm sorry I didn't call you.\" = I wish I ___ you.",[["had called","W_PAST_OK"],["called","W_PASTTIME"],["hadn't called","MEAN_REV"],["would call","W_WOULD_SELF"]]],
+["\"She didn't study, so she failed.\" = If she ___, she wouldn't have failed.",[["had studied","C3_OK"],["studied","C3_IF"],["hadn't studied","MEAN_REV"],["would have studied","C3_IF"]]],
+["\"I don't know the answer, so I can't help you.\" = If I ___ the answer, I could help you.",[["knew","C2_OK"],["know","C2_PRES"],["had known","C2_TIME"],["didn't know","MEAN_REV"]]],
+["\"I can't afford a new phone.\" = I wish I ___ afford a new phone.",[["could","W_COULD_OK"],["can","W_PRESENT"],["will","W_WILL"],["couldn't","MEAN_REV"]]]
+];
+
+/* ---------- PROGRESS TEST 3 · WHILE LISTENING (original scripts, read by the browser) ---------- */
+const LP=[
+{title:"Ethics Hour: Everyday Dilemmas",sp:["Sarah","Dr Kaya"],lines:[
+["Sarah","Good evening and welcome to Ethics Hour. Tonight I'm joined by Doctor Elif Kaya, who teaches moral philosophy. Doctor Kaya, thank you for coming."],
+["Dr Kaya","Thank you for having me, Sarah."],
+["Sarah","Let's start with a simple question. What exactly is an ethical dilemma?"],
+["Dr Kaya","A dilemma arises when you have two choices and both of them seem wrong, or both seem right. Imagine your best friend asks you to keep a secret, but the secret could hurt someone else. You have a duty to your friend, but you also have a duty to the other person."],
+["Sarah","So how do philosophers decide what to do?"],
+["Dr Kaya","There are two main approaches. The first focuses on utility, which means the usefulness of an action. If an action makes most people happier, it's the right one. The second focuses on principles. Some actions, like lying, are simply wrong, even if they lead to a good result."],
+["Sarah","Which approach do you prefer?"],
+["Dr Kaya","Honestly, neither of them works perfectly on its own. My students often ask me for one simple rule, and I always tell them I wish there were one! Real life is messier than that."],
+["Sarah","Let's talk about shopping. Many of our listeners buy cheap clothes that may have been made in sweatshops. Does that make them bad people?"],
+["Dr Kaya","Not bad people, no. But it's worth asking questions. Last year one of my students discovered that her favourite brand had been using factories where workers earned less than two dollars a day. She told me that if she had known earlier, she would never have bought those clothes."],
+["Sarah","What did she do?"],
+["Dr Kaya","She stopped buying from that company and started a small campaign at the university. Within a month, more than three hundred students had signed her letter to the brand."],
+["Sarah","Some people would call that hypocritical. After all, most of us can't check where everything comes from."],
+["Dr Kaya","That's true, and nobody can be completely consistent. But being imperfect isn't the same as being a hypocrite. A hypocrite criticises other people for something he does himself. My student simply changed her behaviour when she learned the facts."],
+["Sarah","Final question. If you could give our listeners one piece of advice, what would it be?"],
+["Dr Kaya","Before you make a decision, ask yourself: would I be happy if everyone knew what I had done? If the answer is no, you probably already know it's the wrong choice."],
+["Sarah","Doctor Kaya, thank you. That's all for tonight's Ethics Hour."]]},
+{title:"Campus Talk: Living to 150?",sp:["Mert","Lily"],lines:[
+["Mert","Hi everyone, and welcome back to Campus Talk. I'm Mert."],
+["Lily","And I'm Lily. Today's topic is transhumanism: the idea that technology could help humans transcend their natural limitations."],
+["Mert","Lily, you read a lot about this before the show. What surprised you most?"],
+["Lily","Probably the numbers. A hundred years ago, the average lifespan was around forty-five years. Today, in many countries, it's over eighty. Some scientists believe that, with gene editing, people born today could live to a hundred and fifty."],
+["Mert","A hundred and fifty! Honestly, I'm not sure I'd want to. If I lived that long, I'd probably get bored."],
+["Lily","But imagine you didn't age. Imagine you were as healthy at a hundred as you are now."],
+["Mert","Okay, that's different. My grandfather has a heart implant, and it has completely changed his life. Ten years ago he couldn't even climb the stairs. Now he walks five kilometres every morning."],
+["Lily","That's a great example of technology enabling people. But the debate becomes more troubling when we talk about upgrading healthy people, not just treating illness."],
+["Mert","You mean designer babies? Parents choosing their child's intelligence or eye colour?"],
+["Lily","Exactly. Critics worry that only rich families could afford these upgrades. Then intelligence and health would become a privilege that people inherit, just like money."],
+["Mert","And there might be unforeseen consequences, too. We don't fully understand how genes work together. Change one, and you might cause a problem that nobody expected."],
+["Lily","That's what my biology professor said. She told us that a famous experiment in 2018 had been stopped because the scientist hadn't followed basic safety rules. Many researchers wish it had never happened, because it made the public afraid of the whole field."],
+["Mert","So where do you stand, Lily?"],
+["Lily","I think treating diseases is fine. But I don't think large corporations should decide what a better human is."],
+["Mert","I agree. Whether it's nature or nurture, I think our shortcomings are part of what makes us human. That's all for today. Thanks for listening!"]]}];
+
+/* [script, stem, options (first correct), key tr/en/ar] */
+const LQ=[
+[0,"According to Dr Kaya, an ethical dilemma arises when…",["both choices seem equally right or equally wrong","you have to break the law","a friend tells you a lie","there is only one possible choice"],["'A dilemma arises when you have two choices and both of them seem wrong, or both seem right.' İkilem = iki seçeneğin de eşit derecede doğru ya da yanlış görünmesi.","'A dilemma arises when you have two choices and both of them seem wrong, or both seem right.'","'A dilemma arises when you have two choices and both of them seem wrong, or both seem right.' المعضلة: خياران يبدوان متساويين."]],
+[0,"The 'utility' approach judges an action by…",["how useful it is for most people","whether it follows a moral rule","whether it is legal","how the person feels afterwards"],["'utility, which means the usefulness of an action. If an action makes most people happier, it's the right one.' Kural (principles) ikinci yaklaşım.","'utility, which means the usefulness of an action. If an action makes most people happier, it's the right one.' Rules are the second approach.","'utility … the usefulness of an action'. أما القواعد فهي النهج الثاني."]],
+[0,"What does Dr Kaya say about the two approaches?",["Neither of them works perfectly alone","The utility approach is always better","The principles approach is easier to use","Her students should choose one rule"],["'Honestly, neither of them works perfectly on its own.' Ayrıca 'I wish there were one' diyor: tek bir kural yok.","'Honestly, neither of them works perfectly on its own.' She also says 'I wish there were one': there is no single rule.","'neither of them works perfectly on its own'. وتقول أيضًا 'I wish there were one'."]],
+[0,"The student discovered that the brand's factory workers earned…",["less than two dollars a day","about two hundred dollars a month","less than ten dollars a day","nothing at all"],["'workers earned less than two dollars a day'. Sayılar dinlemede sık sorulur; rakamı not al.","'workers earned less than two dollars a day'. Numbers are often tested, so note them down.","'workers earned less than two dollars a day'. الأرقام تُسأل كثيرًا."]],
+[0,"What did the student say about her past purchases?",["She wouldn't have bought the clothes if she had known earlier","She would buy them again because they were cheap","She wished the clothes had been more expensive","She had always known about the factories"],["'if she had known earlier, she would never have bought those clothes': 3. tip koşul, geçmişte bilmiyordu.","'if she had known earlier, she would never have bought those clothes': a third conditional, she did not know.","'if she had known earlier, she would never have bought those clothes': شرط ثالث."]],
+[0,"How many students had signed the letter within a month?",["more than three hundred","about thirty","more than a thousand","exactly two hundred"],["'Within a month, more than three hundred students had signed her letter.'","'Within a month, more than three hundred students had signed her letter.'","'Within a month, more than three hundred students had signed her letter.'"]],
+[0,"According to Dr Kaya, a hypocrite is someone who…",["criticises others for something he does himself","cannot be completely consistent","changes his behaviour after learning the facts","never checks where things come from"],["'A hypocrite criticises other people for something he does himself.' Tutarsız olmak (inconsistent) ikiyüzlülükle aynı şey değil, diyor.","'A hypocrite criticises other people for something he does himself.' Being inconsistent is not the same thing, she says.","'A hypocrite criticises other people for something he does himself.'"]],
+[0,"Dr Kaya's final advice is to ask yourself whether…",["you would be happy if everyone knew what you had done","the action is legal in your country","most people would make the same choice","you would regret it in ten years"],["'would I be happy if everyone knew what I had done?' 2. tip koşul + past perfect.","'would I be happy if everyone knew what I had done?' A second conditional with the past perfect.","'would I be happy if everyone knew what I had done?'"]],
+[1,"What is transhumanism, according to Lily?",["the idea that technology could help humans go beyond their natural limits","the study of how humans aged in the past","a new medical treatment for children","a movement against modern technology"],["'technology could help humans transcend their natural limitations'. transcend = go beyond (Unit 6 kelimesi).","'technology could help humans transcend their natural limitations'. transcend = go beyond (a Unit 6 word).","'transcend their natural limitations'. transcend = go beyond."]],
+[1,"What was the average lifespan a hundred years ago?",["around forty-five years","over eighty years","around sixty years","a hundred and fifty years"],["'A hundred years ago, the average lifespan was around forty-five years.' 80 bugünkü, 150 gelecekteki tahmin.","'A hundred years ago, the average lifespan was around forty-five years.' 80 is today; 150 is a future estimate.","'around forty-five years'. الثمانون اليوم، والمئة والخمسون تقدير مستقبلي."]],
+[1,"How does Mert first react to the idea of living to 150?",["He isn't sure he would want to","He is very excited about it","He thinks it is scientifically impossible","He says his grandfather wants it"],["'Honestly, I'm not sure I'd want to. If I lived that long, I'd probably get bored.'","'Honestly, I'm not sure I'd want to. If I lived that long, I'd probably get bored.'","'I'm not sure I'd want to. If I lived that long, I'd probably get bored.'"]],
+[1,"What does Mert say about his grandfather?",["A heart implant has greatly improved his life","He refuses to have an implant","He climbs stairs to stay young","He works in a hospital"],["'My grandfather has a heart implant, and it has completely changed his life… Now he walks five kilometres every morning.'","'My grandfather has a heart implant, and it has completely changed his life… Now he walks five kilometres every morning.'","'a heart implant … completely changed his life'."]],
+[1,"Why do critics worry about 'designer babies'?",["Only rich families might afford the upgrades","The babies would be less intelligent","Parents would not want to choose","Doctors would refuse to do it"],["'Critics worry that only rich families could afford these upgrades.' privilege = ayrıcalık.","'Critics worry that only rich families could afford these upgrades.' privilege = a special advantage.","'only rich families could afford these upgrades'. privilege = امتياز."]],
+[1,"What does Mert mean by 'unforeseen consequences'?",["problems that nobody expected","results that scientists planned","costs that families have to pay","laws that governments make"],["Hemen ardından açıklıyor: 'you might cause a problem that nobody expected'. unforeseen = öngörülemeyen.","He explains it straight away: 'you might cause a problem that nobody expected'.","يشرحها مباشرة: 'a problem that nobody expected'."]],
+[1,"Why was the 2018 experiment stopped, according to Lily's professor?",["The scientist hadn't followed basic safety rules","The public had protested in the streets","The money had run out","The results had been published too early"],["'had been stopped because the scientist hadn't followed basic safety rules': past perfect, önce kurallar çiğnendi.","'had been stopped because the scientist hadn't followed basic safety rules': past perfect, the rules were broken first.","'because the scientist hadn't followed basic safety rules'."]],
+[1,"What is Lily's final opinion?",["Treating diseases is fine, but corporations shouldn't define a 'better' human","All gene editing should be banned","Everyone should have the right to upgrade","Corporations know best what humans need"],["'I think treating diseases is fine. But I don't think large corporations should decide what a better human is.'","'I think treating diseases is fine. But I don't think large corporations should decide what a better human is.'","'treating diseases is fine … corporations should not decide'."]]
+];
+
+const PT3META={
+tr:{lead:"M2 B2 Progress Test 3: 21 Aralık Pazartesi, 13:35–14:05 (1. ders, son 30 dakika), yüz yüze. 13:35'ten sonra sınava alınmaz, telafisi yok. Unit 6 (Ethics) + Unit 1–4 kelimeleri, dinleme ve past perfect, conditionals type 2 & 3, wish clauses.",facts:[["25","soru"],["×4","puan çarpanı"],["30","dakika"],["Yok","telafi sınavı"]],scope:[["While Listening","Kaydı dinlerken soruları cevapla · iki özgün kayıt (radyo röportajı, öğrenci podcast'i)"],["Vocabulary","Unit 6 Ethics (Ch. 1 Ethical Dilemmas · Ch. 2 Transhumanism) · Önceki kelime listeleri: Unit 1, 2, 3, 4"],["UOE","Past perfect · Conditionals type 2 & 3 (ve karışık tip) · Wish clauses (wish / if only)"]]},
+en:{lead:"M2 B2 Progress Test 3: Monday 21 December, 13:35–14:05 (1st lesson, last 30 minutes), face-to-face. No entry after 13:35 and no make-up. Unit 6 (Ethics) + Units 1–4 vocabulary, listening, and the past perfect, conditionals type 2 & 3 and wish clauses.",facts:[["25","questions"],["×4","score multiplier"],["30","minutes"],["None","make-up exams"]],scope:[["While Listening","Answer while you listen · two original recordings (a radio interview, a student podcast)"],["Vocabulary","Unit 6 Ethics (Ch. 1 Ethical Dilemmas · Ch. 2 Transhumanism) · Previous wordlists: Units 1, 2, 3, 4"],["UOE","Past perfect · Conditionals type 2 & 3 (and mixed) · Wish clauses (wish / if only)"]]},
+ar:{lead:"اختبار التقدّم 3 (M2 B2): الاثنين 21 ديسمبر، 13:35–14:05 (الحصة الأولى، آخر 30 دقيقة)، حضوريًا. لا يُسمح بالدخول بعد 13:35 ولا يوجد اختبار تعويضي. مفردات الوحدة 6 (Ethics) والوحدات 1–4، الاستماع، والماضي التام والشرط الثاني والثالث وجمل wish.",facts:[["25","سؤالًا"],["×4","معامل الدرجة"],["30","دقيقة"],["لا يوجد","اختبار تعويضي"]],scope:[["While Listening","أجب أثناء الاستماع · تسجيلان أصليان (مقابلة إذاعية، بودكاست طلابي)"],["Vocabulary","الوحدة 6 Ethics (الفصل 1 Ethical Dilemmas · الفصل 2 Transhumanism) · قوائم سابقة: الوحدات 1، 2، 3، 4"],["UOE","الماضي التام · الشرط الثاني والثالث (والمختلط) · جمل wish / if only"]]}
+};
+
+Object.assign(UI.tr,{tagH:"Dinleme",exP3:"25 soru: dinleme (5), kelime (Unit 6 + Unit 1–4), kelime formu ve kalıplar, past perfect · conditionals · wish",pk5:"Unit 6 · Unit 1–4 tekrarı · Dinleme · Past perfect, conditionals, wish",lPlay:"Dinle",lPause:"Duraklat",lResume:"Devam et",lRe:"Baştan",lSpeed:"Hız",lLine:"cümle",lTr:"Transcript (önce dinle, sonra aç)",lHint:"Sınavda kaydı dinlerken cevaplarsın. Önce soruları oku, sonra Dinle'ye bas. Gerçek sınavdaki gibi en fazla iki kez dinlemeye çalış.",lNo:"Tarayıcın sesli okumayı desteklemiyor. Metni açıp okuyarak çalış.",lPlays:"dinleme"});
+Object.assign(UI.en,{tagH:"Listening",exP3:"25 questions: listening (5), vocabulary (Unit 6 + Units 1–4), word forms and collocations, past perfect · conditionals · wish",pk5:"Unit 6 · Units 1–4 review · Listening · Past perfect, conditionals, wish",lPlay:"Listen",lPause:"Pause",lResume:"Resume",lRe:"Restart",lSpeed:"Speed",lLine:"line",lTr:"Transcript (listen first, then open)",lHint:"In the exam you answer while you listen. Read the questions first, then press Listen. Try to listen no more than twice, as in the real test.",lNo:"Your browser cannot read text aloud. Open the transcript and study from the text.",lPlays:"plays"});
+Object.assign(UI.ar,{tagH:"الاستماع",exP3:"25 سؤالًا: استماع (5)، مفردات (الوحدة 6 + الوحدات 1–4)، صيغ الكلمات والمتلازمات، الماضي التام · الشرط · wish",pk5:"الوحدة 6 · مراجعة الوحدات 1–4 · استماع · الماضي التام، الشرط، wish",lPlay:"استمع",lPause:"إيقاف مؤقت",lResume:"متابعة",lRe:"من البداية",lSpeed:"السرعة",lLine:"جملة",lTr:"النص (استمع أولًا ثم افتحه)",lHint:"في الاختبار تجيب أثناء الاستماع. اقرأ الأسئلة أولًا ثم اضغط استمع. حاول ألا تستمع أكثر من مرتين كما في الاختبار الحقيقي.",lNo:"متصفحك لا يدعم القراءة الصوتية. افتح النص وادرس منه.",lPlays:"مرات الاستماع"});
+UI.tr.modes.listen="Dinleme";UI.en.modes.listen="Listening";UI.ar.modes.listen="الاستماع";
+
+const GRAM3={
+tr:`<div class="box warn2"><b>Bu sayfayı nasıl okumalısın?</b> Sırayla oku: past perfect, conditionals'ın ve wish'in temelidir. Yeşil çizgili örnekler <b>doğru</b>, kırmızı ve üstü çizili örnekler <b>yanlış</b>. Her bölümün sonundaki "Sık yapılan hata" kutuları sınavda puan kaybettiren şeylerdir.</div>
+
+<h3>0. Önce fiilin 3. hali (V3)</h3>
+<p>Bu sınavdaki üç konunun üçü de <b>V3</b> (past participle) kullanır. Düzenli fiillerde V2 ile aynıdır (finished, changed); düzensizlerde ezberlemek gerekir:</p>
+<table><tr><th>V1</th><th>V2</th><th>V3</th></tr>
+<tr><td>${E("go")}</td><td>${E("went")}</td><td>${E("<b>gone</b>")}</td></tr>
+<tr><td>${E("see")}</td><td>${E("saw")}</td><td>${E("<b>seen</b>")}</td></tr>
+<tr><td>${E("fly")}</td><td>${E("flew")}</td><td>${E("<b>flown</b>")}</td></tr>
+<tr><td>${E("take")}</td><td>${E("took")}</td><td>${E("<b>taken</b>")}</td></tr>
+<tr><td>${E("foresee")}</td><td>${E("foresaw")}</td><td>${E("<b>foreseen</b>")}</td></tr></table>
+${X('y','had <b>gone</b> · would have <b>taken</b>')}${X('n','had went · would have took')}
+
+<h3>1. Past perfect (had + V3)</h3>
+<p><b>Ne zaman?</b> Geçmişte iki olay var ve hangisinin <b>önce</b> olduğunu göstermek istiyoruz. Önce olan → <b>had + V3</b>, sonra olan → <b>simple past</b>. Türkçede genelde <b>-mıştı</b>: gitmişti, başlamıştı.</p>
+${X('y','When I got to the station, the train <b>had left</b>. (Önce tren gitti, sonra ben vardım.)')}
+${X('y','When I got to the station, the train <b>left</b>. (Ben varınca tren kalktı, gözümün önünde.)')}
+<p class="note">İki cümle de doğru ama <b>anlamları farklı</b>. Sınavda bağlam (so I had to wait for the next one) hangisinin doğru olduğunu söyler.</p>
+<p><b>Yapı:</b></p>
+<table><tr><th>Olumlu</th><th>Olumsuz</th><th>Soru</th></tr>
+<tr><td>${E("She <b>had finished</b>.")}</td><td>${E("She <b>hadn't finished</b>.")}</td><td>${E("<b>Had</b> she <b>finished</b>?")}</td></tr></table>
+<p><b>Past perfect'i çağıran kalıplar:</b></p>
+<ul><li>${E("<b>By the time</b> we arrived, the film <b>had</b> already <b>started</b>.")}</li>
+<li>${E("<b>Before</b> I met him, I <b>had heard</b> a lot about him.")}</li>
+<li>${E("<b>After</b> she <b>had finished</b> her work, she went home.")}</li>
+<li>${E("<b>It was the first time</b> I <b>had seen</b> the sea.")}</li>
+<li>${E("I didn't recognise him because he <b>had changed</b> a lot. (sebep daha önce oldu)")}</li>
+<li>${E("She told me she <b>had sent</b> the report. (aktarılan söz: sent → had sent)")}</li></ul>
+<p><b>Art arda olaylar:</b> biri olur ve hemen ardından diğeri olursa ikisi de simple past:</p>
+${X('y','When the bell rang, the students closed their books and left.')}
+<div class="box warn2"><b>Sık yapılan hata:</b> Geçmişte anlatılan bir hikâyede present perfect (have/has + V3) kullanmak.</div>
+${X('n','When we arrived, the guests have already left.')}${X('y','When we arrived, the guests had already left.')}
+${X('n','It was the first time I saw such a view.')}${X('y','It was the first time I had seen such a view.')}
+
+<h3>2. Second conditional (2. tip): şimdi / gelecekte gerçek dışı</h3>
+<p>Gerçek olmayan ya da çok düşük ihtimalli bir durumu hayal ederiz. Zaman <b>şimdi ya da gelecek</b>, ama fiil geçmiş zaman <b>görünür</b>.</p>
+<table><tr><th>If kısmı</th><th>Ana cümle</th></tr>
+<tr><td>${E("If + <b>past simple</b>")}</td><td>${E("<b>would</b> / could / might + V1")}</td></tr></table>
+${X('y','If I <b>had</b> more money, I <b>would buy</b> a new laptop. (Gerçek: param yok.)')}
+${X('y','If she <b>lived</b> closer, we <b>would see</b> each other more often. (Gerçek: uzakta yaşıyor.)')}
+<p><b>were:</b> be fiili bütün öznelerle <b>were</b> olabilir. Tavsiye kalıbı: ${E("If I <b>were</b> you, I would apologise.")}</p>
+<p><b>1. tip ile farkı:</b> 1. tip gerçek bir ihtimaldir: ${E("If it <b>rains</b>, I <b>will</b> stay home.")} 2. tip hayaldir: ${E("If I <b>won</b> the lottery, I <b>would</b> stop working.")}</p>
+<p><b>unless = if … not:</b> ${E("<b>Unless</b> you study, you won't pass. = If you <b>don't</b> study…")} unless zaten olumsuzdur, yanına not gelmez.</p>
+<div class="box warn2"><b>Sık yapılan hata:</b> if'li kısma will / would koymak ya da iki tipi karıştırmak.</div>
+${X('n','If I would be rich, I would travel the world.')}${X('n','If I were rich, I will travel the world.')}${X('y','If I were rich, I would travel the world.')}
+
+<h3>3. Third conditional (3. tip): geçmişte gerçek dışı</h3>
+<p>Geçmişte olmuş bir şeyi değiştiremeyiz; sadece "öyle olsaydı ne olurdu" diye hayal ederiz. Çoğu zaman <b>pişmanlık</b> ya da eleştiri anlatır.</p>
+<table><tr><th>If kısmı</th><th>Ana cümle</th></tr>
+<tr><td>${E("If + <b>had + V3</b>")}</td><td>${E("<b>would have + V3</b> (could have / might have)")}</td></tr></table>
+${X('y','If I <b>had studied</b> harder, I <b>would have passed</b>. (Gerçek: çalışmadım, geçemedim.)')}
+${X('y','If she <b>hadn\'t missed</b> the bus, she <b>wouldn\'t have been</b> late. (Gerçek: kaçırdı, geç kaldı.)')}
+<p><b>Cümleyi dönüştürme (sınavda sık çıkar):</b> gerçekte olumlu olan olumsuz olur, olumsuz olan olumlu olur:</p>
+${X('y','She didn\'t study, so she failed. → If she <b>had studied</b>, she <b>wouldn\'t have failed</b>.')}
+<p><b>Devrik yapı (resmî):</b> if atılır, had başa gelir: ${E("<b>Had I known</b> about the problem, I would have told you. = If I had known…")}</p>
+<p><b>Kısaltma:</b> ${E("I'd known")} = I <b>had</b> known (if kısmı) · ${E("I'd have known")} = I <b>would</b> have known (ana cümle).</p>
+<div class="box warn2"><b>Sık yapılan hata:</b> if'li kısma would have koymak ya da ana cümlede V3'ü unutmak.</div>
+${X('n','If he would have left earlier, he wouldn\'t have missed the flight.')}${X('n','If he had left earlier, he wouldn\'t have miss the flight.')}${X('y','If he had left earlier, he wouldn\'t have missed the flight.')}
+
+<h3>4. Karışık tip (mixed conditional)</h3>
+<p>Koşul ve sonuç farklı zamanlarda olabilir. Zaman ifadelerine bak (<b>now, last night, yesterday</b>):</p>
+${X('y','If I <b>had accepted</b> that job in London (geçmiş), I <b>would be living</b> there <b>now</b> (şimdi).')}
+${X('y','If she <b>weren\'t</b> so shy (genel olarak), she <b>would have come</b> to the party <b>last night</b> (geçmiş).')}
+
+<h3>5. Wish ve If only</h3>
+<p>wish = keşke. <b>Gerçekte olanın tersini</b> isteriz ve zaman bir adım <b>geriye</b> kayar.</p>
+<table><tr><th>Ne istiyoruz?</th><th>Yapı</th><th>Örnek</th></tr>
+<tr><td>Şimdi farklı olsun</td><td>wish + <b>past simple</b></td><td>${E("I don't have a car. → I wish I <b>had</b> a car.")}</td></tr>
+<tr><td>Şimdi farklı olsun (be)</td><td>wish + <b>were</b></td><td>${E("I wish I <b>were</b> taller.")}</td></tr>
+<tr><td>Yetenek</td><td>wish + <b>could</b> + V1</td><td>${E("I can't swim. → I wish I <b>could</b> swim.")}</td></tr>
+<tr><td>Geçmiş farklı olsaydı (pişmanlık)</td><td>wish + <b>had + V3</b></td><td>${E("I didn't go. → I wish I <b>had gone</b>.")}</td></tr>
+<tr><td>Başkası / durum değişsin (şikâyet)</td><td>wish + kişi + <b>would</b> + V1</td><td>${E("I wish he <b>would stop</b> playing loud music.")}</td></tr></table>
+<p><b>If only</b> = I wish, ama daha güçlü ve duygusal: ${E("<b>If only</b> I hadn't spent so much money!")}</p>
+<div class="box warn2"><b>Sık yapılan hata:</b> wish'ten sonra present ya da will kullanmak, kendin için would kullanmak, anlamı ters çevirmek.</div>
+${X('n','I wish I have a car.')}${X('n','I wish I would know the answer.')}${X('n','I didn\'t call her. I wish I called her yesterday.')}${X('y','I didn\'t call her. I wish I had called her.')}
+${X('n','I don\'t have a car. I wish I didn\'t have a car.')}
+
+<h3>6. Tek tabloda özet</h3>
+<table><tr><th>Zaman</th><th>Conditional</th><th>Wish</th></tr>
+<tr><td>Şimdi / gelecek (gerçek dışı)</td><td>${E("If + past, would + V1")}</td><td>${E("wish + past / could / were")}</td></tr>
+<tr><td>Geçmiş (gerçek dışı)</td><td>${E("If + had V3, would have V3")}</td><td>${E("wish + had V3")}</td></tr>
+<tr><td>Başkasının davranışı</td><td>–</td><td>${E("wish + someone + would + V1")}</td></tr></table>
+
+<h3>7. Sınavda nasıl çözmelisin?</h3>
+<ol><li>Önce <b>zaman ifadesine</b> bak: yesterday, last week, before → geçmiş; now, every day → şimdi.</li>
+<li><b>Gerçek ne?</b> Cümlenin gerçeğini Türkçe söyle (param yok, gitmedim). wish ve conditional'da bunun tersini kurarsın.</li>
+<li>Diğer yarıya bak: ana cümlede <b>would have</b> varsa if kısmı <b>had V3</b>; <b>would</b> varsa <b>past simple</b>.</li>
+<li>Şıklarda <b>V3</b>'ü kontrol et: had went / would have took her zaman yanlıştır.</li></ol>`,
+
+en:`<div class="box warn2"><b>How to use this page:</b> read it in order, because the past perfect is the base for conditionals and wish. Examples with a green line are <b>correct</b>; red, crossed-out examples are <b>wrong</b>. The "Common mistake" boxes are exactly the things that lose marks in the exam.</div>
+
+<h3>0. First, the past participle (V3)</h3>
+<p>All three topics in this test use the <b>past participle</b> (V3). For regular verbs it looks like the past simple (finished, changed); irregular verbs must be learned:</p>
+<table><tr><th>V1</th><th>V2</th><th>V3</th></tr>
+<tr><td>${E("go")}</td><td>${E("went")}</td><td>${E("<b>gone</b>")}</td></tr>
+<tr><td>${E("see")}</td><td>${E("saw")}</td><td>${E("<b>seen</b>")}</td></tr>
+<tr><td>${E("fly")}</td><td>${E("flew")}</td><td>${E("<b>flown</b>")}</td></tr>
+<tr><td>${E("take")}</td><td>${E("took")}</td><td>${E("<b>taken</b>")}</td></tr>
+<tr><td>${E("foresee")}</td><td>${E("foresaw")}</td><td>${E("<b>foreseen</b>")}</td></tr></table>
+${X('y','had <b>gone</b> · would have <b>taken</b>')}${X('n','had went · would have took')}
+
+<h3>1. Past perfect (had + V3)</h3>
+<p><b>When?</b> There are two past actions and we want to show which one happened <b>first</b>. The earlier action → <b>had + V3</b>; the later one → <b>past simple</b>.</p>
+${X('y','When I got to the station, the train <b>had left</b>. (The train left first, then I arrived.)')}
+${X('y','When I got to the station, the train <b>left</b>. (It left as I arrived.)')}
+<p class="note">Both are correct but they <b>mean different things</b>. In the exam, the context (so I had to wait for the next one) tells you which one fits.</p>
+<table><tr><th>Positive</th><th>Negative</th><th>Question</th></tr>
+<tr><td>${E("She <b>had finished</b>.")}</td><td>${E("She <b>hadn't finished</b>.")}</td><td>${E("<b>Had</b> she <b>finished</b>?")}</td></tr></table>
+<p><b>Typical signals:</b></p>
+<ul><li>${E("<b>By the time</b> we arrived, the film <b>had</b> already <b>started</b>.")}</li>
+<li>${E("<b>Before</b> I met him, I <b>had heard</b> a lot about him.")}</li>
+<li>${E("<b>After</b> she <b>had finished</b> her work, she went home.")}</li>
+<li>${E("<b>It was the first time</b> I <b>had seen</b> the sea.")}</li>
+<li>${E("I didn't recognise him because he <b>had changed</b> a lot. (the reason came earlier)")}</li>
+<li>${E("She told me she <b>had sent</b> the report. (reported speech: sent → had sent)")}</li></ul>
+<p><b>Actions in sequence:</b> when one action follows another immediately, both are past simple:</p>
+${X('y','When the bell rang, the students closed their books and left.')}
+<div class="box warn2"><b>Common mistake:</b> using the present perfect (have/has + V3) in a story told in the past.</div>
+${X('n','When we arrived, the guests have already left.')}${X('y','When we arrived, the guests had already left.')}
+${X('n','It was the first time I saw such a view.')}${X('y','It was the first time I had seen such a view.')}
+
+<h3>2. Second conditional: unreal now or in the future</h3>
+<p>We imagine a situation that is not true or very unlikely. The time is <b>now or the future</b>, but the verb <b>looks</b> past.</p>
+<table><tr><th>If-clause</th><th>Main clause</th></tr>
+<tr><td>${E("If + <b>past simple</b>")}</td><td>${E("<b>would</b> / could / might + verb")}</td></tr></table>
+${X('y','If I <b>had</b> more money, I <b>would buy</b> a new laptop. (Reality: I don\'t have the money.)')}
+${X('y','If she <b>lived</b> closer, we <b>would see</b> each other more often. (Reality: she lives far away.)')}
+<p><b>were:</b> be can be <b>were</b> for every subject. For advice: ${E("If I <b>were</b> you, I would apologise.")}</p>
+<p><b>Compared with the first conditional:</b> the first conditional is a real possibility: ${E("If it <b>rains</b>, I <b>will</b> stay home.")} The second is imagined: ${E("If I <b>won</b> the lottery, I <b>would</b> stop working.")}</p>
+<p><b>unless = if … not:</b> ${E("<b>Unless</b> you study, you won't pass. = If you <b>don't</b> study…")} unless is already negative, so don't add not.</p>
+<div class="box warn2"><b>Common mistake:</b> putting will / would in the if-clause, or mixing the two types.</div>
+${X('n','If I would be rich, I would travel the world.')}${X('n','If I were rich, I will travel the world.')}${X('y','If I were rich, I would travel the world.')}
+
+<h3>3. Third conditional: unreal past</h3>
+<p>We cannot change the past; we only imagine a different result. It often expresses <b>regret</b> or criticism.</p>
+<table><tr><th>If-clause</th><th>Main clause</th></tr>
+<tr><td>${E("If + <b>had + V3</b>")}</td><td>${E("<b>would have + V3</b> (could have / might have)")}</td></tr></table>
+${X('y','If I <b>had studied</b> harder, I <b>would have passed</b>. (Reality: I didn\'t study and I failed.)')}
+${X('y','If she <b>hadn\'t missed</b> the bus, she <b>wouldn\'t have been</b> late. (Reality: she missed it and was late.)')}
+<p><b>Rewriting a sentence (common in the exam):</b> positive becomes negative and negative becomes positive:</p>
+${X('y','She didn\'t study, so she failed. → If she <b>had studied</b>, she <b>wouldn\'t have failed</b>.')}
+<p><b>Inversion (formal):</b> drop if and put had first: ${E("<b>Had I known</b> about the problem, I would have told you. = If I had known…")}</p>
+<p><b>Contractions:</b> ${E("I'd known")} = I <b>had</b> known (if-clause) · ${E("I'd have known")} = I <b>would</b> have known (main clause).</p>
+<div class="box warn2"><b>Common mistake:</b> putting would have in the if-clause, or forgetting the V3 in the main clause.</div>
+${X('n','If he would have left earlier, he wouldn\'t have missed the flight.')}${X('n','If he had left earlier, he wouldn\'t have miss the flight.')}${X('y','If he had left earlier, he wouldn\'t have missed the flight.')}
+
+<h3>4. Mixed conditionals</h3>
+<p>The condition and the result can be at different times. Look at the time words (<b>now, last night, yesterday</b>):</p>
+${X('y','If I <b>had accepted</b> that job in London (past), I <b>would be living</b> there <b>now</b> (present).')}
+${X('y','If she <b>weren\'t</b> so shy (in general), she <b>would have come</b> to the party <b>last night</b> (past).')}
+
+<h3>5. Wish and If only</h3>
+<p>With wish we want the <b>opposite of reality</b>, and the tense moves one step <b>back</b>.</p>
+<table><tr><th>What we want</th><th>Form</th><th>Example</th></tr>
+<tr><td>A different present</td><td>wish + <b>past simple</b></td><td>${E("I don't have a car. → I wish I <b>had</b> a car.")}</td></tr>
+<tr><td>A different present (be)</td><td>wish + <b>were</b></td><td>${E("I wish I <b>were</b> taller.")}</td></tr>
+<tr><td>Ability</td><td>wish + <b>could</b> + verb</td><td>${E("I can't swim. → I wish I <b>could</b> swim.")}</td></tr>
+<tr><td>A different past (regret)</td><td>wish + <b>had + V3</b></td><td>${E("I didn't go. → I wish I <b>had gone</b>.")}</td></tr>
+<tr><td>Someone else should change (complaint)</td><td>wish + person + <b>would</b> + verb</td><td>${E("I wish he <b>would stop</b> playing loud music.")}</td></tr></table>
+<p><b>If only</b> = I wish, but stronger and more emotional: ${E("<b>If only</b> I hadn't spent so much money!")}</p>
+<div class="box warn2"><b>Common mistake:</b> a present tense or will after wish, would about yourself, or reversing the meaning.</div>
+${X('n','I wish I have a car.')}${X('n','I wish I would know the answer.')}${X('n','I didn\'t call her. I wish I called her yesterday.')}${X('y','I didn\'t call her. I wish I had called her.')}
+${X('n','I don\'t have a car. I wish I didn\'t have a car.')}
+
+<h3>6. Summary table</h3>
+<table><tr><th>Time</th><th>Conditional</th><th>Wish</th></tr>
+<tr><td>Now / future (unreal)</td><td>${E("If + past, would + verb")}</td><td>${E("wish + past / could / were")}</td></tr>
+<tr><td>Past (unreal)</td><td>${E("If + had V3, would have V3")}</td><td>${E("wish + had V3")}</td></tr>
+<tr><td>Someone else's behaviour</td><td>–</td><td>${E("wish + someone + would + verb")}</td></tr></table>
+
+<h3>7. How to answer in the exam</h3>
+<ol><li>Find the <b>time word</b> first: yesterday, last week, before → past; now, every day → present.</li>
+<li>Ask <b>what the reality is</b> (I have no money, I didn't go). With wish and conditionals you build the opposite.</li>
+<li>Check the other half: <b>would have</b> in the main clause → <b>had V3</b> after if; <b>would</b> → <b>past simple</b>.</li>
+<li>Check the <b>V3</b> in the options: had went / would have took are always wrong.</li></ol>`,
+
+ar:`<div class="box warn2"><b>كيف تقرأ هذه الصفحة؟</b> اقرأها بالترتيب، فالماضي التام هو أساس الشرط و wish. الأمثلة ذات الخط الأخضر <b>صحيحة</b>، والحمراء المشطوبة <b>خاطئة</b>. صناديق "خطأ شائع" هي ما يُفقدك الدرجات في الاختبار.</div>
+
+<h3>0. أولًا: التصريف الثالث (V3)</h3>
+<p>المواضيع الثلاثة في هذا الاختبار تستخدم <b>التصريف الثالث</b>. في الأفعال المنتظمة يشبه الماضي البسيط (finished)، أما الشاذة فيجب حفظها:</p>
+<table><tr><th>V1</th><th>V2</th><th>V3</th></tr>
+<tr><td>${E("go")}</td><td>${E("went")}</td><td>${E("<b>gone</b>")}</td></tr>
+<tr><td>${E("see")}</td><td>${E("saw")}</td><td>${E("<b>seen</b>")}</td></tr>
+<tr><td>${E("fly")}</td><td>${E("flew")}</td><td>${E("<b>flown</b>")}</td></tr>
+<tr><td>${E("take")}</td><td>${E("took")}</td><td>${E("<b>taken</b>")}</td></tr>
+<tr><td>${E("foresee")}</td><td>${E("foresaw")}</td><td>${E("<b>foreseen</b>")}</td></tr></table>
+${X('y','had <b>gone</b> · would have <b>taken</b>')}${X('n','had went · would have took')}
+
+<h3>1. الماضي التام (had + V3)</h3>
+<p><b>متى؟</b> عندما يوجد حدثان في الماضي ونريد أن نبيّن أيّهما وقع <b>أولًا</b>. الحدث الأسبق ← <b>had + V3</b>، واللاحق ← <b>الماضي البسيط</b>.</p>
+${X('y','When I got to the station, the train <b>had left</b>. (غادر القطار أولًا ثم وصلت.)')}
+${X('y','When I got to the station, the train <b>left</b>. (غادر لحظة وصولي.)')}
+<p class="note">الجملتان صحيحتان لكن <b>المعنى مختلف</b>. السياق في الاختبار (so I had to wait for the next one) يحدّد الإجابة.</p>
+<table><tr><th>مثبت</th><th>منفي</th><th>سؤال</th></tr>
+<tr><td>${E("She <b>had finished</b>.")}</td><td>${E("She <b>hadn't finished</b>.")}</td><td>${E("<b>Had</b> she <b>finished</b>?")}</td></tr></table>
+<p><b>كلمات تدل عليه:</b></p>
+<ul><li>${E("<b>By the time</b> we arrived, the film <b>had</b> already <b>started</b>.")}</li>
+<li>${E("<b>Before</b> I met him, I <b>had heard</b> a lot about him.")}</li>
+<li>${E("<b>After</b> she <b>had finished</b> her work, she went home.")}</li>
+<li>${E("<b>It was the first time</b> I <b>had seen</b> the sea.")}</li>
+<li>${E("I didn't recognise him because he <b>had changed</b> a lot.")}</li>
+<li>${E("She told me she <b>had sent</b> the report.")} (الكلام المنقول: sent → had sent)</li></ul>
+<p><b>أحداث متتالية:</b> إذا وقع حدث بعد آخر مباشرة نستخدم الماضي البسيط في الاثنين:</p>
+${X('y','When the bell rang, the students closed their books and left.')}
+<div class="box warn2"><b>خطأ شائع:</b> استخدام المضارع التام (have/has + V3) في قصة تُروى في الماضي.</div>
+${X('n','When we arrived, the guests have already left.')}${X('y','When we arrived, the guests had already left.')}
+${X('n','It was the first time I saw such a view.')}${X('y','It was the first time I had seen such a view.')}
+
+<h3>2. الشرط الثاني: غير حقيقي في الحاضر أو المستقبل</h3>
+<p>نتخيّل وضعًا غير حقيقي أو بعيد الاحتمال. الزمن <b>حاضر أو مستقبل</b>، لكن الفعل <b>يبدو</b> ماضيًا.</p>
+<table><tr><th>جملة if</th><th>الجملة الرئيسية</th></tr>
+<tr><td>${E("If + <b>past simple</b>")}</td><td>${E("<b>would</b> / could / might + verb")}</td></tr></table>
+${X('y','If I <b>had</b> more money, I <b>would buy</b> a new laptop.')}
+<p class="note">الواقع: ليس لديّ المال.</p>
+${X('y','If she <b>lived</b> closer, we <b>would see</b> each other more often.')}
+<p><b>were:</b> يمكن أن يكون be بصيغة <b>were</b> مع كل الضمائر. للنصيحة: ${E("If I <b>were</b> you, I would apologise.")}</p>
+<p><b>الفرق عن الشرط الأول:</b> الأول احتمال حقيقي: ${E("If it <b>rains</b>, I <b>will</b> stay home.")} والثاني خيالي: ${E("If I <b>won</b> the lottery, I <b>would</b> stop working.")}</p>
+<p><b>unless = if … not:</b> ${E("<b>Unless</b> you study, you won't pass.")} — unless منفية أصلًا فلا نضيف not.</p>
+<div class="box warn2"><b>خطأ شائع:</b> وضع will / would في جملة if أو خلط النوعين.</div>
+${X('n','If I would be rich, I would travel the world.')}${X('n','If I were rich, I will travel the world.')}${X('y','If I were rich, I would travel the world.')}
+
+<h3>3. الشرط الثالث: ماضٍ غير حقيقي</h3>
+<p>لا نستطيع تغيير الماضي، بل نتخيّل نتيجة مختلفة. يعبّر غالبًا عن <b>الندم</b> أو النقد.</p>
+<table><tr><th>جملة if</th><th>الجملة الرئيسية</th></tr>
+<tr><td>${E("If + <b>had + V3</b>")}</td><td>${E("<b>would have + V3</b> (could have / might have)")}</td></tr></table>
+${X('y','If I <b>had studied</b> harder, I <b>would have passed</b>.')}
+<p class="note">الواقع: لم أدرس ولم أنجح.</p>
+${X('y','If she <b>hadn\'t missed</b> the bus, she <b>wouldn\'t have been</b> late.')}
+<p><b>إعادة صياغة الجملة (شائعة في الاختبار):</b> المثبت يصبح منفيًا والمنفي مثبتًا:</p>
+${X('y','She didn\'t study, so she failed. → If she <b>had studied</b>, she <b>wouldn\'t have failed</b>.')}
+<p><b>القلب (أسلوب رسمي):</b> نحذف if ونقدّم had: ${E("<b>Had I known</b> about the problem, I would have told you.")}</p>
+<p><b>الاختصار:</b> ${E("I'd known")} = I <b>had</b> known · ${E("I'd have known")} = I <b>would</b> have known.</p>
+<div class="box warn2"><b>خطأ شائع:</b> وضع would have في جملة if أو نسيان V3 في الجملة الرئيسية.</div>
+${X('n','If he would have left earlier, he wouldn\'t have missed the flight.')}${X('n','If he had left earlier, he wouldn\'t have miss the flight.')}${X('y','If he had left earlier, he wouldn\'t have missed the flight.')}
+
+<h3>4. الشرط المختلط</h3>
+<p>قد يكون الشرط والنتيجة في زمنين مختلفين. انتبه لكلمات الزمن (<b>now, last night, yesterday</b>):</p>
+${X('y','If I <b>had accepted</b> that job in London, I <b>would be living</b> there <b>now</b>.')}
+${X('y','If she <b>weren\'t</b> so shy, she <b>would have come</b> to the party <b>last night</b>.')}
+
+<h3>5. wish و If only</h3>
+<p>مع wish نتمنى <b>عكس الواقع</b>، ويرجع الزمن خطوة <b>إلى الوراء</b>.</p>
+<table><tr><th>ماذا نريد؟</th><th>الصيغة</th><th>مثال</th></tr>
+<tr><td>حاضر مختلف</td><td>wish + <b>past simple</b></td><td>${E("I don't have a car. → I wish I <b>had</b> a car.")}</td></tr>
+<tr><td>حاضر مختلف (be)</td><td>wish + <b>were</b></td><td>${E("I wish I <b>were</b> taller.")}</td></tr>
+<tr><td>القدرة</td><td>wish + <b>could</b> + verb</td><td>${E("I can't swim. → I wish I <b>could</b> swim.")}</td></tr>
+<tr><td>ماضٍ مختلف (ندم)</td><td>wish + <b>had + V3</b></td><td>${E("I didn't go. → I wish I <b>had gone</b>.")}</td></tr>
+<tr><td>أن يتغيّر شخص آخر (شكوى)</td><td>wish + شخص + <b>would</b> + verb</td><td>${E("I wish he <b>would stop</b> playing loud music.")}</td></tr></table>
+<p><b>If only</b> = I wish لكن أقوى وأكثر عاطفة: ${E("<b>If only</b> I hadn't spent so much money!")}</p>
+<div class="box warn2"><b>خطأ شائع:</b> المضارع أو will بعد wish، أو would عن نفسك، أو عكس المعنى.</div>
+${X('n','I wish I have a car.')}${X('n','I wish I would know the answer.')}${X('n','I didn\'t call her. I wish I called her yesterday.')}${X('y','I didn\'t call her. I wish I had called her.')}
+${X('n','I don\'t have a car. I wish I didn\'t have a car.')}
+
+<h3>6. ملخص في جدول</h3>
+<table><tr><th>الزمن</th><th>الشرط</th><th>wish</th></tr>
+<tr><td>الحاضر / المستقبل (غير حقيقي)</td><td>${E("If + past, would + verb")}</td><td>${E("wish + past / could / were")}</td></tr>
+<tr><td>الماضي (غير حقيقي)</td><td>${E("If + had V3, would have V3")}</td><td>${E("wish + had V3")}</td></tr>
+<tr><td>سلوك شخص آخر</td><td>–</td><td>${E("wish + someone + would + verb")}</td></tr></table>
+
+<h3>7. كيف تجيب في الاختبار؟</h3>
+<ol><li>ابحث أولًا عن <b>كلمة الزمن</b>: yesterday, last week, before ← ماضٍ؛ now, every day ← حاضر.</li>
+<li>اسأل: <b>ما هو الواقع؟</b> مع wish والشرط تبني عكسه.</li>
+<li>انظر إلى النصف الآخر: <b>would have</b> في الرئيسية ← <b>had V3</b> بعد if؛ <b>would</b> ← <b>ماضٍ بسيط</b>.</li>
+<li>تحقّق من <b>V3</b> في الخيارات: had went / would have took خطأ دائمًا.</li></ol>`
+};
+
 /* ---------- EXAMS IN THE MODULE: add each new pack here ---------- */
 const _e=id=>EXTRA.find(p=>p.id===id);const _u=(...a)=>{const s=new Set();return a.flat().filter(v=>!s.has(v.w)&&s.add(v.w))};
 const PACKS=[
@@ -1525,7 +1956,7 @@ const PACKS=[
 {id:'u4c1',type:'set',name:{tr:'Unit 4 · Chapter 1',en:'Unit 4 · Chapter 1',ar:'الوحدة 4 · الفصل 1'},desc:'pk4',V:V4,F:F4,L:L4,G:[],GRAM:null,meta:U4META,chn:{'U4 C1':'The Future'}},
 ...EXTRA.filter(p=>p.id!=='u3c2'),
 {id:'pt2',type:'pt',name:{tr:'Progress Test 2',en:'Progress Test 2',ar:'اختبار التقدّم 2'},desc:'pk2',V:_u(V3,_e('u3c2').V,V4,_e('u4c2').V,V1),F:[...F3,..._e('u3c2').F,...F4,..._e('u4c2').F,...F1],L:[...L3,..._e('u3c2').L,...L4,..._e('u4c2').L,...L1],G:G2,GRAM:GRAM2,gt:'noun clauses',meta:PT2META,RD:true,exK:'exP2',notes:Object.assign({},_e('u3c2').notes,_e('u4c2').notes),chn:{'U3 C1.1':'Social Issues 1','U3 C1.2':'Social Issues 2','U3 C2':'Privacy','U4 C1':'The Future','U4 C2':'Consciousness','U1 C1':'Fandom','U1 C2':'Esports','U2 C1':'Memory','U2 C2':'Anxiety'}},
-{id:'pt3',type:'pt',soon:true,name:{tr:'Progress Test 3',en:'Progress Test 3',ar:'اختبار التقدّم 3'}},
+{id:'pt3',type:'pt',name:{tr:'Progress Test 3',en:'Progress Test 3',ar:'اختبار التقدّم 3'},desc:'pk5',V:_u(_e('u6c1').V,_e('u6c2').V,V1,V3,_e('u3c2').V,V4,_e('u4c2').V),F:[..._e('u6c1').F,..._e('u6c2').F,...F1,...F3,..._e('u3c2').F,...F4],L:[..._e('u6c1').L,..._e('u6c2').L,...L1,...L3,..._e('u3c2').L,...L4,..._e('u4c2').L],G:G3,GRAM:GRAM3,gt:'past perfect · conditionals · wish',meta:PT3META,LQ:true,exK:'exP3',notes:Object.assign({},_e('u3c2').notes,_e('u4c2').notes,_e('u6c1').notes,_e('u6c2').notes),chn:{'U6 C1':'Ethical Dilemmas','U6 C2':'Transhumanism','U1 C1':'Fandom','U1 C2':'Esports','U2 C1':'Memory','U2 C2':'Anxiety','U3 C1.1':'Social Issues 1','U3 C1.2':'Social Issues 2','U3 C2':'Privacy','U4 C1':'The Future','U4 C2':'Consciousness'}},
 {id:'eom',type:'eom',soon:true,note:'addw',name:{tr:'End of Module',en:'End of Module',ar:'نهاية الوحدة'}},
 {id:'prof',type:'prof',soon:true,note:'addw',name:{tr:'Proficiency',en:'Proficiency',ar:'الكفاءة'}}
 ];
@@ -1632,8 +2063,8 @@ function qG(i){const[stem,os]=G[i];
 const opts=shuffle(os.map(([w,r],j)=>({txt:w,ok:j===0,why:()=>`<b dir="ltr">${esc(w)}</b> — ${R[r][LI[lang]]}`})));
 return{id:'G:'+i,tag:'tagG',sub:P&&P.gt,stem,opts,full:stem.includes('___')&&!stem.includes('?')?stem.replace('___',os[0][0]):''}}
 function fromId(id){const[k,r]=[id[0],id.slice(2)];if(k==='V')return VM[r]?qV(VM[r]):null;const i=+r;
-return k==='R'&&P.RD&&RD[i]?qR(i):k==='F'&&F[i]?qF(i):k==='L'&&L[i]?qL(i):k==='G'&&G[i]?qG(i):null}
-const mix=()=>P.RD?mixRD():!V.length?shuffle(idx(G,25).map(qG)):G.length?shuffle([...idx(V,10).map(i=>qV(V[i])),...idx(F,4).map(qF),...idx(L,3).map(qL),...idx(G,8).map(qG)]):(()=>{const f=Math.min(6,F.length),l=Math.min(8,L.length),v=Math.min(V.length,25-f-l);return shuffle([...idx(V,v).map(i=>qV(V[i])),...idx(F,f).map(qF),...idx(L,l).map(qL)])})();
+return k==='H'&&P.LQ&&LQ[i]?qH(i):k==='R'&&P.RD&&RD[i]?qR(i):k==='F'&&F[i]?qF(i):k==='L'&&L[i]?qL(i):k==='G'&&G[i]?qG(i):null}
+const mix=()=>P.LQ?mixLQ():P.RD?mixRD():!V.length?shuffle(idx(G,25).map(qG)):G.length?shuffle([...idx(V,10).map(i=>qV(V[i])),...idx(F,4).map(qF),...idx(L,3).map(qL),...idx(G,8).map(qG)]):(()=>{const f=Math.min(6,F.length),l=Math.min(8,L.length),v=Math.min(V.length,25-f-l);return shuffle([...idx(V,v).map(i=>qV(V[i])),...idx(F,f).map(qF),...idx(L,l).map(qL)])})();
 const stemHTML=s=>esc(s).replace('___','<u></u>');
 const optHTML=(q,cls)=>q.opts.map((o,i)=>`<button class="opt ${cls(o,i)}" data-i="${i}" dir="ltr"><span class="k">${'ABCD'[i]}</span><span>${esc(o.txt)}</span></button>`).join('');
 function qR(i){const[p,ty,stem,hl,os,key]=RD[i];
@@ -1642,8 +2073,44 @@ return{id:'R:'+i,tag:'tagR',sub:RP[p].title,stem,opts,full:'',pass:{p,hl}}}
 function mixRD(){const p=Math.random()<.5?0:1,ri=shuffle(RD.map((_,i)=>i).filter(i=>RD[i][0]===p)).slice(0,5).sort((a,b)=>a-b);
 const nw=V.filter(v=>!/^U[12] /.test(v.ch)),ow=V.filter(v=>/^U[12] /.test(v.ch));
 return [...ri.map(qR),...shuffle([...shuffle(nw).slice(0,6).map(qV),...shuffle(ow).slice(0,3).map(qV),...idx(F,2).map(qF),...idx(L,2).map(qL),...idx(G,7).map(qG)])]}
-function passHTML(q){if(!q.pass)return'';const{p,hl}=q.pass,T=RP[p];return `<details class="pass" open dir="ltr"><summary>${esc(T.title)}</summary>${T.paras.map((x,j)=>{let h=esc(x);if(hl&&h.includes(esc(hl)))h=h.replace(esc(hl),`<mark>${esc(hl)}</mark>`);return `<p><b>${'ABCDE'[j]}</b> ${h}</p>`}).join('')}</details>`}
+function passHTML(q){if(q.listen!==undefined)return listenHTML(q);if(!q.pass)return'';const{p,hl}=q.pass,T=RP[p];return `<details class="pass" open dir="ltr"><summary>${esc(T.title)}</summary>${T.paras.map((x,j)=>{let h=esc(x);if(hl&&h.includes(esc(hl)))h=h.replace(esc(hl),`<mark>${esc(hl)}</mark>`);return `<p><b>${'ABCDE'[j]}</b> ${h}</p>`}).join('')}</details>`}
 function whyHTML(q,p){return `<ul class="why">${q.opts.map((o,i)=>`<li class="${o.ok?'ok':''} ${i===p&&!o.ok?'mine':''}"><span class="ic">${o.ok?'✓':'✗'}</span><span>${o.why()}</span></li>`).join('')}</ul>`}
+
+/* ---------- listening: browser voice player for PT3 ---------- */
+const LS={p:-1,i:0,on:false,rate:1,plays:{},tok:0};
+function lVoices(){try{return speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang))}catch(e){return[]}}
+function lStop(){LS.tok++;LS.on=false;try{if(canSay)speechSynthesis.cancel()}catch(e){}}
+function lNext(tok){if(tok!==LS.tok||!LS.on)return;const T=LP[LS.p];
+if(LS.i>=T.lines.length){LS.on=false;LS.i=0;LS.plays[LS.p]=(LS.plays[LS.p]||0)+1;lUpd();return}
+const[sp,tx]=T.lines[LS.i],si=Math.max(0,T.sp.indexOf(sp)),vs=lVoices();
+try{const u=new SpeechSynthesisUtterance(tx);u.lang='en-GB';u.rate=.92*LS.rate;u.pitch=si?0.8:1.12;
+if(vs.length){const gb=vs.filter(v=>/GB/i.test(v.lang)),us=vs.filter(v=>/US/i.test(v.lang)),pool=si?(us.length?us:vs):(gb.length?gb:vs);u.voice=pool[si&&pool.length>1&&pool===vs?1:0];if(u.voice)u.lang=u.voice.lang}
+u.onend=()=>{if(tok!==LS.tok)return;LS.i++;setTimeout(()=>lNext(tok),280)};
+u.onerror=()=>{if(tok!==LS.tok)return;LS.on=false;lUpd()};
+speechSynthesis.speak(u)}catch(e){LS.on=false}
+lUpd()}
+function lPlay(p){if(!canSay)return;if(LS.p!==p){lStop();LS.p=p;LS.i=0}
+if(LS.on){lStop();lUpd();return}
+try{speechSynthesis.cancel()}catch(e){}LS.on=true;lNext(++LS.tok)}
+function lRestart(p){lStop();LS.p=p;LS.i=0;lPlay(p)}
+function lUpd(){document.querySelectorAll('.lp').forEach(el=>{const p=+el.dataset.p,T=LP[p],cur=LS.p===p;
+const b=el.querySelector('.lp-go');if(b)b.textContent=cur&&LS.on?'❚❚ '+t('lPause'):'▶ '+(cur&&LS.i>0?t('lResume'):t('lPlay'));
+const s=el.querySelector('.lp-s');if(s)s.textContent=`${cur?Math.min(LS.i+(LS.on?1:0),T.lines.length):0}/${T.lines.length} ${t('lLine')} · ${LS.plays[p]||0} ${t('lPlays')}`;
+el.querySelectorAll('.lp-line').forEach((ln,j)=>ln.classList.toggle('cur',cur&&LS.on&&j===LS.i))})}
+function listenHTML(q){const p=q.listen,T=LP[p];if(LS.p!==p&&LS.on)lStop();queueMicrotask(lUpd);
+return `<div class="pass lp" data-p="${p}" dir="ltr"><div class="lp-top"><b>${esc(T.title)}</b><span class="muted">${T.sp.map(esc).join(' · ')}</span></div>
+${canSay?`<div class="row lp-ctl"><button class="btn pri sm lp-go">▶ ${t('lPlay')}</button><button class="btn sm lp-re">↺ ${t('lRe')}</button><label class="lp-rt">${t('lSpeed')} <select class="lp-rate">${[.8,.9,1,1.1].map(r=>`<option value="${r}" ${r===LS.rate?'selected':''}>${r}×</option>`).join('')}</select></label><span class="muted lp-s"></span></div><p class="muted lp-h" dir="auto">${t('lHint')}</p>`:`<p class="muted" dir="auto">${t('lNo')}</p>`}
+<details ${canSay?'':'open'}><summary dir="auto">${t('lTr')}</summary>${T.lines.map(([s,x])=>`<p class="lp-line"><b>${esc(s)}:</b> ${esc(x)}</p>`).join('')}</details></div>`}
+document.addEventListener('click',e=>{const g=e.target.closest('.lp-go');if(g){lPlay(+g.closest('.lp').dataset.p);return}
+const r=e.target.closest('.lp-re');if(r)lRestart(+r.closest('.lp').dataset.p)});
+document.addEventListener('change',e=>{if(e.target.matches('.lp-rate'))LS.rate=+e.target.value});
+window.addEventListener('hashchange',lStop);
+function qH(i){const[p,stem,os,key]=LQ[i];
+const opts=shuffle(os.map((w,j)=>({txt:w,ok:j===0,why:()=>j===0?`<b dir="ltr">${esc(w)}</b> — ${key[LI[lang]]}`:`<b dir="ltr">${esc(w)}</b> — ${R.H_WRONG[LI[lang]]}`})));
+return{id:'H:'+i,tag:'tagH',sub:LP[p].title,stem,opts,full:'',listen:p}}
+function mixLQ(){const p=Math.random()<.5?0:1,hi=shuffle(LQ.map((_,i)=>i).filter(i=>LQ[i][0]===p)).slice(0,5).sort((a,b)=>a-b);
+const nw=V.filter(v=>/^U6 /.test(v.ch)),ow=V.filter(v=>!/^U6 /.test(v.ch));
+return [...hi.map(qH),...shuffle([...shuffle(nw).slice(0,6).map(qV),...shuffle(ow).slice(0,3).map(qV),...idx(F,2).map(qF),...idx(L,2).map(qL),...idx(G,7).map(qG)])]}
 
 /* ---------- mistake bank ---------- */
 const mist=()=>P?st.get(pk('pp_mist'),[]):[];
@@ -1659,9 +2126,9 @@ $('#mc').addEventListener('click',()=>{st.set(pk('pp_mist'),[]);renderMist();ren
 /* ---------- practice ---------- */
 let mode='mix',Q=[],qi=0,score=0,pick=-1,wr=[];
 function makeSet(){
-Q=mode==='vocab'?idx(V,25).map(i=>qV(V[i])):mode==='forms'?idx(F,25).map(qF):mode==='lex'?idx(L,25).map(qL):mode==='gram'?idx(G,25).map(qG):mode==='read'?shuffle(RD.map((_,i)=>qR(i))):mode==='mist'?shuffle(mist()).map(fromId).filter(Boolean):mix();
+Q=mode==='vocab'?idx(V,25).map(i=>qV(V[i])):mode==='forms'?idx(F,25).map(qF):mode==='lex'?idx(L,25).map(qL):mode==='gram'?idx(G,25).map(qG):mode==='read'?shuffle(RD.map((_,i)=>qR(i))):mode==='listen'?LQ.map((_,i)=>qH(i)):mode==='mist'?shuffle(mist()).map(fromId).filter(Boolean):mix();
 qi=0;score=0;pick=-1;wr=[];renderQ()}
-function renderTF(){const M={...t('modes')};if(!G.length)delete M.gram;if(!P.RD)delete M.read;if(!V.length){delete M.vocab;delete M.mix}if(!F.length)delete M.forms;if(!L.length)delete M.lex;if(mode==='mist')M.mist=t('mMode');
+function renderTF(){const M={...t('modes')};if(!G.length)delete M.gram;if(!P.RD)delete M.read;if(!P.LQ)delete M.listen;if(!V.length){delete M.vocab;delete M.mix}if(!F.length)delete M.forms;if(!L.length)delete M.lex;if(mode==='mist')M.mist=t('mMode');
 $('#tf').innerHTML=Object.entries(M).map(([k,l])=>`<button class="${k===mode?'on':''}" data-m="${k}">${l}</button>`).join('');$('#kbd2').innerHTML=t('kbd2')}
 $('#tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;renderTF();makeSet()});
 function renderQ(){
