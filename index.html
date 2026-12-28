@@ -225,7 +225,7 @@ td .ex{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:16px}
 .qhead{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut);margin-bottom:10px;flex-wrap:wrap}
 .qhead b{color:var(--ink);font-weight:600}
 .stem{font:500 21px/1.45 Newsreader,Georgia,serif;margin:0 0 16px}
-.stem u{text-decoration:none;display:inline-block;min-width:80px;border-bottom:1.5px solid var(--ink);margin:0 4px}
+.stem u,.rev summary u{text-decoration:none;display:inline-block;min-width:80px;border-bottom:1.5px solid var(--ink);margin:0 4px}
 .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;margin:8px 0;min-height:50px;font-size:16px;transition:border-color .15s}
 .opt:hover{border-color:var(--mut)}
 .opt .k{flex:none;width:26px;height:26px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--mut)}
@@ -2085,9 +2085,149 @@ R.MEAN_REV2=["Olumlu / olumsuz ters. Koşulda gerçekte olanın tersini söyleri
 
 /* topic of every grammar question in the pack: 0 relative 1 noun 2 past perfect 3 conditionals 4 wish 5 modals */
 const GNAME=["Relative clauses","Noun clauses","Past perfect","Conditionals 2 & 3","Wish / If only","Modals"];
-const GALL=[...G1,...G2,...G3,...G5,...G6,...G7,...G8,...G9,...G10];
+/* ---------- MOST CONFUSED POINTS · 100 questions (wish time, 2nd or 3rd conditional, where/which, past modals, noun clauses) ---------- */
+Object.assign(R,{
+Q_WLATE:["would, birinin bundan sonra davranışını değiştirmesini istemek içindir. Burada olay geçmişte bitmiş → had + V3.","would is for wanting someone to change what they do from now on. Here the event is finished → had + V3.","would لتمنّي تغيّر سلوك شخص من الآن فصاعدًا. الحدث هنا انتهى ← had + V3."],
+Q_NOTPAST:["Bu cümle geçmişi değil, şimdiyi, geneli ya da geleceği anlatıyor. Geçmiş için had + V3 aranır.","This sentence is about now, the future or things in general, not the past. For the past, look for had + V3.","هذه الجملة عن الحاضر أو المستقبل أو العموم وليست عن الماضي. للماضي ابحث عن had + V3."],
+Q_MIX_IF:["Koşul geçmişte olmuş bir olay → if kısmında had + V3 gerekir. Sonuç şimdiki zamanda olsa bile bu değişmez.","The condition is a past event → the if-clause needs had + V3, even when the result is about now.","الشرط حدث في الماضي ← نحتاج had + V3 في جملة if حتى لو كانت النتيجة في الحاضر."],
+Q_MIX_MAIN:["Sonuç kısmında would gerekir. Sonuç şimdiyle ilgili olduğu için would + V1.","The result needs would. It is about now, so use would + base verb.","تحتاج النتيجة إلى would. وهي عن الحاضر، لذا would + فعل مجرد."],
+Q_PLACE:["Boşluktan sonraki cümle tam: özne de nesne de var, eksik olan yalnızca 'orada' anlamı → where.","The clause after the blank is complete. Only the idea of 'there' is missing → where.","الجملة بعد الفراغ كاملة، والناقص فقط معنى 'هناك' ← where."],
+Q_OBJ:["Boşluktan sonraki fiilin nesnesi eksik (visited … neyi?). Yer adı olsa bile eksik nesnenin yerini which tutar.","The verb after the blank has no object (visited … what?). Even with a place, which fills the missing object.","الفعل بعد الفراغ ينقصه مفعول به. حتى مع الأماكن، which تحلّ محلّ المفعول."],
+Q_WHERE_OBJ:["where = orada / in which. Ama buradaki fiilin nesnesi eksik ve where nesne olamaz. Test: 'I visited there' değil 'I visited it' → which.","where = there / in which. But this verb needs an object, and where cannot be an object. Test: 'I visited it', so → which.","where = هناك. لكن الفعل هنا يحتاج إلى مفعول به، ولا يمكن أن تكون where مفعولًا ← which."],
+Q_SUBJ:["Boşluktan hemen sonra fiil geliyor, yani özne eksik. Öznenin yerini which tutar.","A verb comes straight after the blank, so the subject is missing. which is the subject.","يأتي فعل بعد الفراغ مباشرة، أي أن الفاعل ناقص، وwhich هي الفاعل."],
+Q_WHERE_SUBJ:["where özne olamaz. Boşluktan sonraki fiilin bir özneye ihtiyacı var → which.","where cannot be a subject. The verb after the blank needs one → which.","لا يمكن أن تكون where فاعلًا. الفعل بعد الفراغ يحتاج إلى فاعل ← which."],
+Q_PREPEND:["Cümlenin sonunda 'in' var ve 'in' nesnesini bekliyor → which … in. 'in' olmasaydı where gerekirdi.","The clause ends with 'in', and 'in' needs an object → which … in. Without 'in' you would need where.","تنتهي الجملة بـ in التي تحتاج إلى مفعول ← which … in. بدون in نستخدم where."],
+Q_WHEN_OBJ:["when = o zamanda. Ama spent fiilinin nesnesi eksik ('we spent it') → which / that.","when = at that time. But spent has no object ('we spent it') → which / that.","when = في ذلك الوقت. لكن spent ينقصه المفعول ← which / that."],
+Q_CANTX:["can't have + V3 = 'eminim, olmadı' (tahmin). Burada olay gerçekten oldu ve pişmanlık ya da eleştiri var → shouldn't have + V3.","can't have + V3 = 'I'm sure it did not happen' (a guess). Here it did happen, and we regret or criticise it → shouldn't have + V3.","can't have + V3 = 'متأكد أنه لم يحدث'. هنا الحدث وقع فعلًا ونندم عليه أو ننتقده ← shouldn't have + V3."],
+Q_SHX:["shouldn't have + V3 = 'oldu ama yanlıştı' (pişmanlık, eleştiri). Burada kanıta bakıp 'olmuş olamaz' diyoruz → can't have + V3.","shouldn't have + V3 = 'it happened, but it was wrong'. Here we use evidence to say it did not happen → can't have + V3.","shouldn't have + V3 = 'حدث وكان خطأ'. هنا نستنتج من الدليل أنه لم يحدث ← can't have + V3."],
+Q_GUESS:["Bu, geçmiş hakkında bir tahmin. Cümlede ise pişmanlık ya da eleştiri var → should / shouldn't have + V3.","This is a guess about the past. The sentence shows regret or criticism → should / shouldn't have + V3.","هذا تخمين عن الماضي، بينما الجملة تعبّر عن ندم أو نقد ← should / shouldn't have + V3."]
+});
+const HARD={
+4:[/* wish */
+["We live in a very small flat. I wish we ___ in a bigger one.",[["lived","W_PRES_OK"],["live","W_PRESENT"],["had lived","W_PRESTIME"],["will live","W_WILL"]]],
+["I don't speak Spanish. I wish I ___ Spanish.",[["spoke","W_PRES_OK"],["speak","W_PRESENT"],["had spoken","W_PRESTIME"],["would speak","W_WOULD_SELF"]]],
+["My hair is straight. I wish it ___ curly.",[["were","W_WERE_OK"],["is","W_PRESENT"],["had been","W_PRESTIME"],["will be","W_WILL"]]],
+["Kerem isn't here today. I wish he ___ here.",[["were","W_WERE_OK"],["is","W_PRESENT"],["had been","W_PRESTIME"],["weren't","MEAN_REV"]]],
+["I have to get up at six every day. I wish I ___ get up so early.",[["didn't have to","W_PRES_OK"],["don't have to","W_PRESENT"],["hadn't had to","W_PRESTIME"],["won't have to","W_WILL"]]],
+["I don't know her phone number. I wish I ___ it.",[["knew","W_PRES_OK"],["know","W_PRESENT"],["had known","W_PRESTIME"],["would know","W_WOULD_SELF"]]],
+["Our teacher gives us homework every weekend. I wish she ___ us so much homework.",[["didn't give","W_PRES_OK"],["doesn't give","W_PRESENT"],["hadn't given","W_PRESTIME"],["won't give","W_WILL"]]],
+["I can't drive, so I always take the bus. I wish I ___ drive.",[["could","W_COULD_OK"],["can","W_PRESENT"],["will","W_WILL"],["couldn't","MEAN_REV"]]],
+["She is an only child. She wishes she ___ a brother or a sister.",[["had","W_PRES_OK"],["has","W_PRESENT"],["had had","W_PRESTIME"],["will have","W_WILL"]]],
+["I'm afraid of flying. I wish I ___ afraid of it.",[["weren't","W_WERE_OK"],["am not","W_PRESENT"],["hadn't been","W_PRESTIME"],["wouldn't be","W_WOULD_SELF"]]],
+["My brother never knocks on my door. I wish he ___ before he comes in.",[["would knock","W_WOULD_OK"],["knocks","W_PRESENT"],["had knocked","W_PRESTIME"],["will knock","W_WILL"]]],
+["The people upstairs are shouting again. I wish they ___ quiet.",[["would be","W_WOULD_OK"],["are","W_PRESENT"],["had been","W_PRESTIME"],["will be","W_WILL"]]],
+["You always interrupt me when I'm speaking. I wish you ___ that.",[["wouldn't do","W_WOULD_OK"],["don't do","W_PRESENT"],["hadn't done","W_PRESTIME"],["won't do","W_WILL"]]],
+["My flatmate leaves her dirty plates in the sink every day. I wish she ___ them.",[["would wash","W_WOULD_OK"],["washes","W_PRESENT"],["had washed","W_PRESTIME"],["will wash","W_WILL"]]],
+["Ali always drives too fast when I'm in the car. I wish he ___ more slowly.",[["would drive","W_WOULD_OK"],["drives","W_PRESENT"],["had driven","W_PRESTIME"],["will drive","W_WILL"]]],
+["That dog barks all night, every night. I wish it ___.",[["would stop","W_WOULD_OK"],["stops","W_PRESENT"],["had stopped","W_PRESTIME"],["will stop","W_WILL"]]],
+["I ate too much last night. I wish I ___ so much.",[["hadn't eaten","W_PAST_OK"],["didn't eat","W_PASTTIME"],["wouldn't eat","W_WOULD_SELF"],["haven't eaten","PP_PRES"]]],
+["We took a taxi yesterday and it cost a fortune. I wish we ___ the bus.",[["had taken","W_PAST_OK"],["took","W_PASTTIME"],["would take","W_WOULD_SELF"],["have taken","PP_PRES"]]],
+["I sold my old guitar two years ago. Now I wish I ___ it.",[["hadn't sold","W_PAST_OK"],["didn't sell","W_PASTTIME"],["don't sell","W_PRESENT"],["wouldn't sell","W_WOULD_SELF"]]],
+["She left last night without a word. I wish she ___ goodbye.",[["had said","W_PAST_OK"],["said","W_PASTTIME"],["would say","Q_WLATE"],["says","W_PRESENT"]]],
+["If only I ___ the email before I sent it! It was full of mistakes.",[["had checked","IFONLY_OK"],["checked","W_PASTTIME"],["would check","W_WOULD_SELF"],["have checked","PP_PRES"]]],
+["Nobody told me about the party last Saturday. I wish somebody ___ me.",[["had told","W_PAST_OK"],["told","W_PASTTIME"],["would tell","Q_WLATE"],["tells","W_PRESENT"]]],
+["I was rude to my father yesterday. I wish I ___ more polite.",[["had been","W_PAST_OK"],["were","W_PASTTIME"],["would be","W_WOULD_SELF"],["have been","PP_PRES"]]],
+["We didn't book a table, and the restaurant was full. If only we ___ one!",[["had booked","IFONLY_OK"],["booked","W_PASTTIME"],["would book","W_WOULD_SELF"],["book","W_PRESENT"]]],
+["\"I regret not studying medicine.\" = I wish I ___ medicine.",[["had studied","W_PAST_OK"],["studied","W_PASTTIME"],["hadn't studied","MEAN_REV"],["would study","W_WOULD_SELF"]]],
+["It's a pity you missed the concert last night. I wish you ___ there.",[["had been","W_PAST_OK"],["were","W_PASTTIME"],["would be","Q_WLATE"],["are","W_PRESENT"]]]
+],
+3:[/* conditionals: now or past? */
+["I don't have a passport. If I ___ one, I would go abroad this summer.",[["had","C2_OK"],["had had","C2_TIME"],["have","C2_PRES"],["would have","C2_IFWOULD"]]],
+["He smokes a lot. If he ___, he would feel much better.",[["didn't smoke","C2_OK"],["hadn't smoked","C2_TIME"],["doesn't smoke","C2_PRES"],["wouldn't smoke","C2_IFWOULD"]]],
+["I'm quite short. If I ___ taller, I would join the basketball team.",[["were","C2_WERE_OK"],["had been","C2_TIME"],["am","C2_PRES"],["would be","C2_IFWOULD"]]],
+["She doesn't like fish. If she ___ it, we would go to that new restaurant tonight.",[["liked","C2_OK"],["had liked","C2_TIME"],["likes","C2_PRES"],["would like","C2_IFWOULD"]]],
+["I ___ to him if I were you. He looks really sad today.",[["would talk","C2_OK"],["would have talked","C2_TIME"],["will talk","C2_WILL"],["talked","C2_MAIN"]]],
+["If I knew the answer, I ___ you right now, but I have no idea.",[["would tell","C2_OK"],["would have told","C2_TIME"],["will tell","C2_WILL"],["told","C2_MAIN"]]],
+["We don't have a garden. If we had one, we ___ breakfast there every morning.",[["would have","C2_OK"],["would have had","C2_TIME"],["will have","C2_WILL"],["had","C2_MAIN"]]],
+["My laptop is very old. If it ___ newer, this game would run without any problems.",[["were","C2_WERE_OK"],["had been","C2_TIME"],["is","C2_PRES"],["would be","C2_IFWOULD"]]],
+["What ___ if you lost your phone on holiday?",[["would you do","C2_OK"],["would you have done","C2_TIME"],["will you do","C2_WILL"],["did you do","C2_MAIN"]]],
+["My cousins live abroad. If they ___ here, we would see them every weekend.",[["lived","C2_OK"],["had lived","C2_TIME"],["live","C2_PRES"],["would live","C2_IFWOULD"]]],
+["Most people in this town speak English. If they ___ it, tourists would have problems.",[["didn't speak","C2_OK"],["hadn't spoken","C2_TIME"],["don't speak","C2_PRES"],["wouldn't speak","C2_IFWOULD"]]],
+["Ece has three jobs, so she is always busy. If she ___ only one, she could see her friends more often.",[["had","C2_OK"],["had had","C2_TIME"],["has","C2_PRES"],["would have","C2_IFWOULD"]]],
+["We got lost because we didn't have a map. If we ___ a map, we wouldn't have got lost.",[["had had","C3_OK"],["had","C3_IF"],["would have had","C3_IF"],["have had","PP_PRES"]]],
+["The team played badly last night. If they had trained more, they ___ the game.",[["would have won","C3_OK"],["would win","C3_MAIN"],["will win","C3_MAIN"],["won","C3_MAIN"]]],
+["He didn't set an alarm, so he missed his flight. If he had set an alarm, he ___ his flight.",[["wouldn't have missed","C3_OK"],["wouldn't miss","C3_MAIN"],["won't miss","C3_MAIN"],["would have missed","MEAN_REV2"]]],
+["I didn't see you at the party. If I ___ you, I would have said hello.",[["had seen","C3_OK"],["saw","C3_IF"],["would have seen","C3_IF"],["have seen","PP_PRES"]]],
+["Last week's exam was very hard. If it ___ easier, more students would have passed.",[["had been","C3_OK"],["were","C3_IF"],["would have been","C3_IF"],["has been","PP_PRES"]]],
+["She ___ the job if she had spoken better English at the interview.",[["would have got","C3_OK"],["would get","C3_MAIN"],["will get","C3_MAIN"],["had got","C3_MAIN"]]],
+["If you had called me last night, I ___ you.",[["would have helped","C3_OK"],["would help","C3_MAIN"],["will help","C3_MAIN"],["would have help","C3_FORM"]]],
+["The old library burned down in 1950. If the firefighters ___ sooner, they would have saved it.",[["had arrived","C3_OK"],["arrived","C3_IF"],["would have arrived","C3_IF"],["have arrived","PP_PRES"]]],
+["___ they seen the weather report, they would have stayed at home that day.",[["Had","INV_OK"],["If","INV_IF"],["Did","INV_DID"],["Would","C3_IF"]]],
+["What ___ if you had missed the last train that night?",[["would you have done","C3_OK"],["would you do","C3_MAIN"],["will you do","C3_MAIN"],["did you do","C3_MAIN"]]],
+["Murat forgot his wallet, so I paid for dinner. If he ___ it, he would have paid.",[["hadn't forgotten","C3_OK"],["didn't forget","C3_IF"],["wouldn't have forgotten","C3_IF"],["had forgotten","MEAN_REV2"]]],
+["\"We arrived late because there was a lot of traffic.\" = If there ___ so much traffic, we would have arrived on time.",[["hadn't been","C3_OK"],["weren't","C3_IF"],["wouldn't have been","C3_IF"],["had been","MEAN_REV2"]]],
+["I never learned to cook. If I had learned, I ___ better meals for myself now.",[["would make","MIX_OK"],["would have made","MIX_NOW"],["will make","C2_WILL"],["had made","Q_MIX_MAIN"]]],
+["He broke his leg last week. If he ___ it, he would be playing with us now.",[["hadn't broken","MIX_OK"],["didn't break","Q_MIX_IF"],["wouldn't have broken","Q_MIX_IF"],["hasn't broken","PP_PRES"]]],
+["Which sentence is about NOW?",[["If I had time, I would help you.","C2_OK"],["If I had had time, I would have helped you.","C2_TIME"],["Had I had time, I would have helped you.","C2_TIME"],["I wish I had had more time.","W_PRESTIME"]]],
+["Which sentence is about the PAST?",[["If we had left earlier, we would have caught the bus.","C3_OK"],["If we left earlier, we would catch the bus.","Q_NOTPAST"],["If we leave earlier, we will catch the bus.","Q_NOTPAST"],["I wish we left earlier every day.","Q_NOTPAST"]]]
+],
+0:[/* where or which? */
+["Paris, ___ I visited in May, was full of tourists.",[["which","Q_OBJ"],["where","Q_WHERE_OBJ"],["that","THAT_COMMA"],["when","WHEN_ONLY"]]],
+["Paris, ___ I met my best friend, is my favourite city.",[["where","Q_PLACE"],["which","COMPLETE"],["that","THAT_COMMA"],["whose","NO_POSS"]]],
+["Cappadocia, ___ attracts millions of visitors, is famous for its balloons.",[["which","Q_SUBJ"],["where","Q_WHERE_SUBJ"],["that","THAT_COMMA"],["who","WHO_ONLY"]]],
+["Cappadocia, ___ we took a balloon tour, is an unforgettable place.",[["where","Q_PLACE"],["which","COMPLETE"],["that","THAT_COMMA"],["when","WHEN_ONLY"]]],
+["The café ___ we usually meet is closed today.",[["where","Q_PLACE"],["which","COMPLETE"],["when","WHEN_ONLY"],["whose","NO_POSS"]]],
+["The café ___ my aunt owns is closed today.",[["which","Q_OBJ"],["where","Q_WHERE_OBJ"],["who","WHO_ONLY"],["whose","NO_POSS"]]],
+["The village ___ my father grew up has only fifty houses.",[["where","Q_PLACE"],["which","COMPLETE"],["that","COMPLETE"],["when","WHEN_ONLY"]]],
+["The village ___ my father left in 1980 has only fifty houses.",[["which","Q_OBJ"],["where","Q_WHERE_OBJ"],["who","WHO_ONLY"],["when","WHEN_ONLY"]]],
+["The house ___ we lived in as children has been sold.",[["which","Q_PREPEND"],["where","PREP_WHERE"],["who","WHO_ONLY"],["whose","NO_POSS"]]],
+["The house ___ we lived as children has been sold.",[["where","Q_PLACE"],["which","COMPLETE"],["who","WHO_ONLY"],["whose","NO_POSS"]]],
+["Izmir, ___ my grandparents live, is by the sea.",[["where","Q_PLACE"],["which","COMPLETE"],["that","THAT_COMMA"],["whose","NO_POSS"]]],
+["Izmir, ___ I love more than any other city, is by the sea.",[["which","Q_OBJ"],["where","Q_WHERE_OBJ"],["that","THAT_COMMA"],["whose","NO_POSS"]]],
+["The library in ___ I study is open until midnight.",[["which","PREP_WHICH"],["where","PREP_WHERE"],["that","PREP_THAT"],["who","WHO_ONLY"]]],
+["The museum ___ opened last month is free for students.",[["which","Q_SUBJ"],["where","Q_WHERE_SUBJ"],["who","WHO_ONLY"],["whose","NO_POSS"]]],
+["The museum ___ we saw the old coins is free for students.",[["where","Q_PLACE"],["which","COMPLETE"],["when","WHEN_ONLY"],["whose","NO_POSS"]]],
+["The summer ___ we spent in Bodrum was the best of my life.",[["which","Q_OBJ"],["when","Q_WHEN_OBJ"],["where","WHERE_ONLY"],["who","WHO_ONLY"]]],
+["Choose the correct sentence.",[["London, which I visited last year, was expensive.","Q_OBJ"],["London, where I visited last year, was expensive.","Q_WHERE_OBJ"],["London, that I visited last year, was expensive.","THAT_COMMA"],["London, which I visited it last year, was expensive.","J_REPEAT"]]],
+["Choose the correct sentence.",[["Ankara, where I was born, is the capital.","Q_PLACE"],["Ankara, which I was born, is the capital.","COMPLETE"],["Ankara, where I was born in, is the capital.","PREP_WHERE"],["Ankara, that I was born in, is the capital.","THAT_COMMA"]]]
+],
+5:[/* past modals: regret or guess? */
+["My stomach hurts. I ___ three hamburgers for lunch.",[["shouldn't have eaten","M_ADVNP"],["can't have eaten","Q_CANTX"],["should have eaten","MX_NEG"],["shouldn't eat","MX_NOW"]]],
+["The cake is still whole. The children ___ any of it.",[["can't have eaten","M_CANTP"],["shouldn't have eaten","Q_SHX"],["must have eaten","MX_NEG"],["can't eat","MX_NOW"]]],
+["I'm so tired today. I ___ to bed so late last night.",[["shouldn't have gone","M_ADVNP"],["can't have gone","Q_CANTX"],["should have gone","MX_NEG"],["shouldn't go","MX_NOW"]]],
+["You ___ me up at five! It wasn't important at all.",[["shouldn't have woken","M_ADVNP"],["can't have woken","Q_CANTX"],["should have woken","MX_NEG"],["shouldn't wake","MX_NOW"]]],
+["Selin's coat, bag and keys are still here. She ___ home.",[["can't have gone","M_CANTP"],["shouldn't have gone","Q_SHX"],["must have gone","MX_NEG"],["can't go","MX_NOW"]]],
+["We missed the start of the film. We ___ home earlier.",[["should have left","M_ADVP"],["must have left","Q_GUESS"],["shouldn't have left","MX_NEG"],["should leave","MX_NOW"]]],
+["His eyes are red and he keeps yawning. He ___ well last night.",[["can't have slept","M_CANTP"],["shouldn't have slept","Q_SHX"],["must have slept","MX_NEG"],["can't sleep","MX_NOW"]]],
+["This soup is far too salty. You ___ so much salt in it.",[["shouldn't have put","M_ADVNP"],["can't have put","Q_CANTX"],["should have put","MX_NEG"],["shouldn't put","MX_NOW"]]],
+["I got a bad mark because I didn't revise. I ___ more.",[["should have revised","M_ADVP"],["must have revised","Q_GUESS"],["shouldn't have revised","MX_NEG"],["should revise","MX_NOW"]]],
+["The front door was wide open when we got home. Somebody ___ to close it.",[["must have forgotten","M_SUREP"],["should have forgotten","MX_ADV"],["can't have forgotten","MX_NEG"],["must forget","MX_NOW"]]],
+["\"It was a mistake to lend him money.\" = I ___ him money.",[["shouldn't have lent","M_ADVNP"],["can't have lent","Q_CANTX"],["should have lent","MX_NEG"],["shouldn't lend","MX_NOW"]]],
+["\"I'm sure he didn't write this essay himself.\" = He ___ this essay himself.",[["can't have written","M_CANTP"],["shouldn't have written","Q_SHX"],["must have written","MX_NEG"],["can't write","MX_NOW"]]],
+["\"It was wrong of her to read your messages.\" = She ___ your messages.",[["shouldn't have read","M_ADVNP"],["can't have read","Q_CANTX"],["must have read","Q_GUESS"],["should have read","MX_NEG"]]],
+["Which sentence shows REGRET about the past?",[["I shouldn't have said that.","M_ADVNP"],["I can't have said that.","Q_CANTX"],["I might have said that.","Q_GUESS"],["I must have said that.","Q_GUESS"]]]
+],
+1:[/* noun clauses: whether to, word order */
+["I can't decide ___ to buy the red shoes or the blue ones.",[["whether","INF_WHETHER_OK"],["if","INF_IF"],["that","INF_THAT"],["what","MEANING_WH"]]],
+["She hasn't told us ___ she is coming or not.",[["whether","WHETHER_ORNOT_OK"],["that","THAT_YN"],["what","WHAT_COMPLETE"],["who","MEANING_WH"]]],
+["We were talking about ___ to sell the car or keep it.",[["whether","INF_WHETHER_OK"],["if","WHETHER_PREP"],["that","INF_THAT"],["what","MEANING_WH"]]],
+["He is wondering ___ to accept the job or stay at university.",[["whether","INF_WHETHER_OK"],["if","INF_IF"],["that","INF_THAT"],["what","MEANING_WH"]]],
+["Do you know ___?",[["where the station is","WO_OK"],["where is the station","WO"],["where does the station is","NODO"],["where the station","NOVERB"]]],
+["Can you tell me ___?",[["what time it is","WO_OK"],["what time is it","WO"],["what time does it is","NODO"],["what time it","NOVERB"]]],
+["I don't remember ___.",[["who that woman is","WO_OK"],["who is that woman","WO"],["who does that woman is","NODO"],["who that woman","NOVERB"]]],
+["Could you tell me ___?",[["how much this costs","WO_OK"],["how much does this cost","NODO"],["how much costs this","WO"],["how much this cost","AGREE"]]],
+["Nobody knows ___ the party so early.",[["why she left","WO_OK"],["why did she leave","NODO"],["why left she","WO"],["why does she left","NODO"]]],
+["I'm looking for a bank. Do you know ___ near here?",[["if there is one","IFOK"],["is there one","DIRECT"],["if is there one","WO"],["that there is one","THAT_YN"]]],
+["I asked him ___.",[["where he lived","TENSE_OK"],["where did he live","NODO"],["where does he live","NODO"],["where lived he","WO"]]],
+["I have no idea ___.",[["whose bag this is","WO_OK"],["whose bag is this","WO"],["whose is this bag","WO"],["whose bag this","NOVERB"]]],
+["___ to tell her the truth is a difficult decision.",[["Whether","INF_WHETHER_OK"],["If","INF_IF"],["That","INF_THAT"],["Who","MEANING_WH"]]],
+["Choose the correct sentence.",[["I don't know who those people are.","WO_OK"],["I don't know who are those people.","WO"],["I don't know who do those people are.","NODO"],["I don't know who those people.","NOVERB"]]]
+]};
+const HK=Object.keys(HARD),G11=HK.flatMap(k=>HARD[k]);
+const GALL=[...G1,...G2,...G3,...G5,...G6,...G7,...G8,...G9,...G10,...G11];/* add new grammar at the END: saved mistakes use the index */
+const HARD0=GALL.length-G11.length;
 const g3t=g=>{const c=g[1][0][1];return /^(PP|PS)/.test(c)?2:/^(W_|IFONLY)/.test(c)?4:3};
-const GTOP=[...G1.map(()=>0),...G2.map(()=>1),...G3.map(g3t),...G5.map(()=>5),...G6.map(()=>0),...G7.map(()=>1),...G8.map(()=>2),...G9.map(()=>3),...G10.map(()=>4)];
+const GTOP=[...G1.map(()=>0),...G2.map(()=>1),...G3.map(g3t),...G5.map(()=>5),...G6.map(()=>0),...G7.map(()=>1),...G8.map(()=>2),...G9.map(()=>3),...G10.map(()=>4),...HK.flatMap(k=>HARD[k].map(()=>+k))];
+/* lesson: the six points that get mixed up most */
+const HARDL=(()=>{const T={
+tr:["En çok karışan 6 nokta","Önce ilk cümlenin zamanına bak: olay <b>şimdi</b> mi, <b>geçmişte bitti</b> mi? Wish ve if sorularının çoğu bununla çözülür.",["Durum","Doğru yapı","Nasıl ayırt edilir?"],
+["Şimdiki durumdan şikâyet. İpucu: don't, isn't, every day","Geçmişte bitmiş olay, pişmanlık. İpucu: didn't, yesterday, last …","Başkasının sinir eden alışkanlığı. Kendin için kullanılmaz","Şimdi gerçek dışı → would + V1","Geçmişte olmadı → would have + V3","Fiilin nesnesi eksikse which. 'I visited it' denir, 'visited there' denmez","Cümle tamsa where. 'I was born there' denir","Oldu ama yanlıştı: pişmanlık","Eminim, olmadı: tahmin","İki seçenek + to → whether. if ya da that olmaz","İçerideki soruda düz sıra: özne + fiil"]],
+en:["The 6 points that get mixed up most","First check the time of the first sentence: is it true <b>now</b>, or did it <b>finish in the past</b>? That solves most wish and if questions.",["Situation","Correct form","How to tell"],
+["Unhappy about now. Clues: don't, isn't, every day","Regret about a finished event. Clues: didn't, yesterday, last …","Somebody else's annoying habit. Never about yourself","Unreal now → would + base verb","Did not happen in the past → would have + V3","The verb has no object → which. We say 'I visited it', not 'visited there'","The clause is complete → where. We say 'I was born there'","It happened, but it was wrong: regret","I'm sure it did not happen: a guess","Two choices + to → whether, never if or that","A question inside a sentence keeps normal order: subject + verb"]],
+ar:["أكثر 6 نقاط يقع فيها الخلط","انظر أولًا إلى زمن الجملة الأولى: هل الأمر صحيح <b>الآن</b> أم <b>انتهى في الماضي</b>؟ هذا يحلّ معظم أسئلة wish وif.",["الحالة","الصيغة الصحيحة","كيف تميّز؟"],
+["عدم رضا عن الحاضر. الدليل: don't, isn't, every day","ندم على حدث انتهى. الدليل: didn't, yesterday, last …","عادة مزعجة لشخص آخر، ولا تُستخدم عن نفسك","غير حقيقي الآن ← would + المصدر","لم يحدث في الماضي ← would have + V3","الفعل ينقصه مفعول به ← which","الجملة كاملة ← where","حدث وكان خطأ: ندم","متأكد أنه لم يحدث: تخمين","خياران + to ← whether وليس if أو that","السؤال داخل الجملة يأخذ الترتيب العادي: فاعل + فعل"]]};
+const rows=[["wish · now","I wish I <b>had</b> a car."],["wish · past","I wish I <b>had gone</b> yesterday."],["wish · habit","I wish he <b>would stop</b> it."],["if · now","If I <b>were</b> you, I <b>wouldn't take</b> it."],["if · past","If he <b>had played</b>, we <b>would have won</b>."],["which","Istanbul, <b>which</b> I visited, was amazing."],["where","Istanbul, <b>where</b> I was born, is huge."],["shouldn't have","I <b>shouldn't have eaten</b> all that chocolate."],["can't have","He <b>can't have eaten</b> it. The box is full."],["whether to","We haven't decided <b>whether to</b> stay."],["word order","Do you know who that man <b>is</b>?"]];
+return Object.fromEntries(Object.entries(T).map(([l,x])=>[l,`<h2>${x[0]}</h2><div class="box warn2">${x[1]}</div><table class="stack"><thead><tr>${x[2].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td dir="ltr"><b>${r[0]}</b></td><td>${E(r[1])}</td><td>${x[3][i]}</td></tr>`).join('')}</tbody></table>`]))})();
 
 /* mixed cloze, five options as on the revision sheets */
 const CZ2=[
@@ -2384,7 +2524,7 @@ const EOMROWS=[
 ["Deduction now: modal + V1","She <b>must be</b> at work. · She <b>can't be</b> at home."],
 ["Deduction past: modal + have + V3","He <b>must have left</b>. · He <b>can't have left</b>."]
 ];
-const GRAM4=Object.fromEntries(['tr','en','ar'].map((l,i)=>{const X4=EOMX[l];return[l,`<h2>${X4.sum}</h2><p>${X4.sumP}</p>
+const GRAM4=Object.fromEntries(['tr','en','ar'].map((l,i)=>{const X4=EOMX[l];return[l,`${HARDL[l]}<h2>${X4.sum}</h2><p>${X4.sumP}</p>
 <table class="stack eomt"><thead><tr>${X4.th.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${EOMROWS.map((r,j)=>`<tr><td dir="ltr"><b>${r[0]}</b></td><td dir="ltr"><span class="eomx">${r[1]}</span></td><td>${X4.trap[j]}</td></tr>`).join('')}</tbody></table>
 <h3>${X4.decH}</h3><ol>${X4.dec.map(x=>`<li>${x}</li>`).join('')}</ol>
 <h3>${X4.full}</h3>${[GRAM1,GRAM2,GRAM3,GRAM5].map((g,j)=>`<details class="scope2 eomd"><summary dir="ltr">${X4.l[j]}</summary>${g[l]}</details>`).join('')}`]}));
@@ -2977,9 +3117,11 @@ else if('neww' in d){WS.w=idx(WR.prompts,3);WS.ask=-1;renderWS()}
 else if('news' in d){sStop();WS.s=idx(SPC,2);WS.done=-1;renderWS()}
 else if(d.sp!==undefined){const k=+d.sp,on=WS.cur===k;sStop();WS.done=-1;if(!on){WS.cur=k;WS.ph='p';WS.end=Date.now()+30000;sTI=setInterval(sTick,250)}renderWS()}});
 window.addEventListener('hashchange',()=>{if(WS&&WS.cur>=0)sStop()});
-let gtop=-1;
-const gchips=()=>P&&P.EOM&&mode==='gram'?`<span class="gsub">${[[-1,t('all')],...GNAME.map((n,i)=>[i,n])].map(([i,n])=>`<button class="${i===gtop?'on':''}" data-g="${i}" ${i<0?'':'dir="ltr"'}>${n}</button>`).join('')}</span>`:'';
-const gramSet=()=>P.EOM&&gtop>=0?shuffle(seq(G.length).filter(i=>GTOP[i]===gtop)).slice(0,25).map(qG):idx(G,25).map(qG);
+let gtop=-1;const HARDC=99;
+/* unseen questions first, so four sets of 25 cover all 100 */
+const hardSet=()=>{const all=G11.map((_,i)=>HARD0+i);let seen=st.get(pk('pp_hard'),[]).filter(i=>all.includes(i));if(seen.length>=all.length)seen=[];const left=shuffle(all.filter(i=>!seen.includes(i))),s=left.slice(0,25);st.set(pk('pp_hard'),[...seen,...s]);return shuffle(s)};
+const gchips=()=>P&&P.EOM&&mode==='gram'?`<span class="gsub">${[[-1,t('all')],[HARDC,`${{tr:'En çok karışanlar',en:'Most confused',ar:'الأكثر خلطًا'}[lang]} · ${G11.length}`],...GNAME.map((n,i)=>[i,n])].map(([i,n])=>`<button class="${i===gtop?'on':''}" data-g="${i}" ${i<0||i===HARDC?'':'dir="ltr"'}>${n}</button>`).join('')}</span>`:'';
+const gramSet=()=>P.EOM&&gtop===HARDC?hardSet().map(qG):P.EOM&&gtop>=0?shuffle(seq(G.length).filter(i=>GTOP[i]===gtop)).slice(0,25).map(qG):idx(G,25).map(qG);
 
 /* ---------- render + bind ---------- */
 function renderWriting(){const sec=(location.hash.match(/^#writing-(\w+)/)||[])[1]||'plan';WQ={};
